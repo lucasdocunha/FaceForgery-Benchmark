@@ -129,6 +129,8 @@ def _balanced_sampler(dataset: RobustMoEDataset, seed: int) -> WeightedRandomSam
 
 
 def compute_metrics(y_true: np.ndarray, probs: np.ndarray, threshold: float = 0.5) -> Dict:
+    if np.isnan(probs).any():
+        probs = np.nan_to_num(probs, nan=0.5)
     y_pred = (probs >= threshold).astype(int)
     auc = float(roc_auc_score(y_true, probs)) if len(np.unique(y_true)) > 1 else 0.5
     acc = float(accuracy_score(y_true, y_pred))
@@ -179,10 +181,13 @@ def evaluate_moe(
     y_trues: List[int] = []
     p_fakes: List[float] = []
 
+    use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+    amp_dtype = torch.bfloat16 if use_bf16 else torch.float16
+
     with torch.no_grad():
         for batch in loader:
             x, y = batch[0].to(device), batch[1]
-            with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
+            with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                 logits = model(x)
             probs = torch.softmax(logits.float(), dim=-1)[:, 1].cpu().numpy()
             y_trues.extend(y.numpy().tolist())
@@ -301,10 +306,15 @@ def train_moe(
     )
 
     # 3. Otimizador, Critério e Scheduler
-    optimizer = AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
+    effective_lr = min(lr, 0.0001) if family == "dino" else lr
+    optimizer = AdamW(model.parameters(), lr=effective_lr, weight_decay=1e-4)
     criterion = nn.CrossEntropyLoss()
     scheduler = ReduceLROnPlateau(optimizer, mode="max", factor=0.5, patience=2)
-    scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
+
+    use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+    amp_dtype = torch.bfloat16 if use_bf16 else torch.float16
+    use_scaler = (device.type == "cuda" and not use_bf16)
+    scaler = torch.amp.GradScaler("cuda", enabled=use_scaler)
 
     best_val_auc = -1.0
     best_val_th = 0.5
@@ -325,7 +335,7 @@ def train_moe(
             x, y = x.to(device), y.to(device)
             optimizer.zero_grad(set_to_none=True)
 
-            with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
+            with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                 moe_logits, routing_weights, expert_logits = model(x, return_details=True)
 
                 # Loss Principal Ensemble
@@ -342,11 +352,16 @@ def train_moe(
                 # Loss Total Ponderada
                 total_loss = loss_moe + 0.2 * loss_indiv + 0.01 * loss_balance
 
-            scaler.scale(total_loss).backward()
-            scaler.unscale_(optimizer)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            scaler.step(optimizer)
-            scaler.update()
+            if use_scaler:
+                scaler.scale(total_loss).backward()
+                scaler.unscale_(optimizer)
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                scaler.step(optimizer)
+                scaler.update()
+            else:
+                total_loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                optimizer.step()
 
             train_losses.append(total_loss.detach().item())
 

@@ -111,6 +111,7 @@ class MoERouter(nn.Module):
         self.top_k = min(top_k, num_experts)
 
         hidden_dim = max(64, min(256, (num_experts * feature_dim) // 4))
+        self.norm = nn.LayerNorm(num_experts * feature_dim)
         self.gate = nn.Sequential(
             nn.Linear(num_experts * feature_dim, hidden_dim),
             nn.GELU(),
@@ -119,6 +120,7 @@ class MoERouter(nn.Module):
         )
 
     def forward(self, concat_features: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+        concat_features = self.norm(concat_features)
         gate_logits = self.gate(concat_features)
 
         if self.routing_mode == "top_k" and self.top_k < self.num_experts:
@@ -238,6 +240,7 @@ class MultiDomainMoE(nn.Module):
         # weights: [B, K], expert_logits: K x [B, 2]
         stacked_logits = torch.stack(expert_logits, dim=1)  # [B, K, 2]
         moe_logits = (weights.unsqueeze(-1) * stacked_logits).sum(dim=1)  # [B, 2]
+        moe_logits = torch.clamp(moe_logits, min=-30.0, max=30.0)
 
         if return_details:
             return moe_logits, weights, expert_logits
