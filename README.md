@@ -320,15 +320,15 @@ uv run pytest -v
 If you use this codebase or benchmark in your research, please cite our paper:
 
 ```bibtex
-@article{cunha2026benchmarking,
+@inproceedings{cunha2026benchmarking,
   title = {Benchmarking Spatial, Spectral, and Self-Supervised Cues for Face Forgery Detection under Realistic Degradation},
   author = {Lucas {Cunha} and Lucas {Sotomaior} and Lucas {Gasperin} and Beatriz {Caldas} and Eduardo {Pianovski} and Rayson {Laroca}},
   year = {2026},
-  journal = {Conference on Graphics, Patterns and Images (SIBGRAPI)},
+  booktitle = {Conference on Graphics, Patterns and Images (SIBGRAPI)},
   volume = {},
   number = {},
   pages = {1-6},
-  doi = {},
+  doi = {10.1109/SIBGRAPI72550.2026.11799187},
   issn = {},
 }
 ```
