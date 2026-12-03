@@ -1,0 +1,45 @@
+% Tabela consolidada: Fusão Lateral (Zero-Conv, FiLM, Multi-Branch) vs. Baselines e MoE (seed 42)
+\begin{table*}[!t]
+\centering
+\caption{Comparativo de fusão multidomínio sobre backbones pré-treinados congelados (\textit{Zero-Conv}, \textit{FiLM} e \textit{Multi-Branch}), direção inversa (\textit{SRM/Freq-only} + RGB) e \textit{Mixture of Experts} (MoE) treinado do zero (ROC-AUC em \%, semente~42). $\Delta$ indica a queda Test$-$Test-Hard (menor é melhor). Em \textbf{negrito}, o melhor resultado global de cada coluna.}
+\label{tab:fusao_lateral_moe}
+\scriptsize\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}ll ccccccc@{}}
+\toprule
+Grupo / Backbone Base & Modelo / Ramo Auxiliar & Test & Test-Hard & $\Delta$ & DF-40 & Celeb-DF V. & FF++ V. & Média~5 \\
+\midrule
+CLIP RGB$^\dagger$ & Baseline sem fusão & 90,66 & 84,59 & 6,07 & 81,60 & 65,61 & 71,08 & 78,71 \\
+ & \textbf{Zero-Conv + FFT Magnitude} & \textbf{91,40} & \textbf{85,82} & \textbf{5,58} & \textbf{83,05} & \textbf{72,85} & \textbf{79,19} & \textbf{82,46} \\
+ & FiLM + FFT High-Pass & 91,32 & 85,45 & 5,88 & 81,24 & 69,45 & 77,66 & 81,02 \\
+ & Zero-Conv + SRM Only & 91,28 & 85,17 & 6,11 & 79,90 & 70,31 & 77,57 & 80,84 \\
+ & Zero-Conv + Fourier All + SRM & 92,04 & 85,61 & 6,43 & 80,02 & 66,27 & 75,21 & 79,83 \\
+ & Zero-Conv + FFT Phase & 91,46 & 85,20 & 6,25 & 80,74 & 67,21 & 74,16 & 79,75 \\
+ & Zero-Conv + FFT High-Pass & 91,80 & 85,42 & 6,38 & 79,06 & 65,45 & 74,01 & 79,15 \\
+\midrule
+DINOv3 RGB$^\dagger$ & Baseline sem fusão & 91,74 & 82,77 & 8,98 & 77,68 & 65,87 & 62,47 & 76,11 \\
+ & Zero-Conv + FFT High-Pass & 92,78 & 83,74 & 9,03 & 82,55 & 67,74 & 65,44 & 78,45 \\
+ & Zero-Conv + SRM Only & 92,25 & 83,52 & 8,74 & 81,41 & 65,98 & 66,93 & 78,02 \\
+ & Zero-Conv + FFT Magnitude & 92,47 & 83,90 & 8,57 & 80,26 & 66,64 & 65,56 & 77,77 \\
+ & Zero-Conv + FFT Phase & 92,01 & 84,28 & 7,73 & 79,38 & 66,92 & 65,25 & 77,57 \\
+ & Zero-Conv + Fourier All + SRM & 92,47 & 83,97 & 8,50 & 82,40 & 65,11 & 63,74 & 77,54 \\
+ & FiLM + FFT High-Pass & 92,69 & 84,38 & 8,32 & 82,37 & 66,60 & 64,35 & 78,08 \\
+ & FiLM + FFT Phase & 92,63 & 84,51 & 8,12 & 81,83 & 65,95 & 64,20 & 77,82 \\
+ & FiLM + Fourier All + SRM & 92,69 & 84,53 & 8,16 & 81,98 & 66,10 & 63,48 & 77,76 \\
+ & FiLM + FFT Magnitude & 92,26 & 84,27 & 7,98 & 81,67 & 63,93 & 62,72 & 76,97 \\
+ & FiLM + SRM Only & 92,56 & 84,22 & 8,35 & 79,66 & 63,30 & 62,40 & 76,43 \\
+ & Multi-Branch 2 (HP + SRM) & 92,72 & 84,37 & 8,35 & 80,30 & 66,60 & 65,36 & 77,87 \\
+ & Multi-Branch 3 (Mag + HP + SRM) & 91,86 & 83,15 & 8,71 & 80,89 & 64,39 & 62,09 & 76,48 \\
+ & Multi-Branch 4 (All + SRM sep.) & 91,72 & 83,44 & 8,28 & 78,50 & 65,85 & 66,83 & 77,27 \\
+\midrule
+Direção Inversa & DINOv3 SRM-only$^\dagger$ + RGB (Zero-Conv) & 82,04 & 71,89 & 10,15 & 62,73 & 75,89 & 69,04 & 72,32 \\
+ & ResNet-18 SRM-only$^\dagger$ + RGB (Zero-Conv) & 82,30 & 71,63 & 10,67 & 66,86 & 68,74 & 67,71 & 71,45 \\
+ & DINOv3 Magnitude + RGB (Zero-Conv) & 73,36 & 67,62 & 5,74 & 50,55 & 66,93 & 67,60 & 65,21 \\
+ & DINOv3 High-Pass + RGB (Zero-Conv) & 74,56 & 66,32 & 8,24 & 54,18 & 63,45 & 67,52 & 65,20 \\
+ & DINOv3 SRM+FreqAll$^\dagger$ + RGB (Zero-Conv) & 70,14 & 59,85 & 10,29 & 53,82 & 66,11 & 65,07 & 63,00 \\
+\midrule
+MoE (do zero) & MobileNet MoE-6 (s42) & 80,12 & 66,65 & 13,46 & 69,08 & 70,75 & 72,89 & 71,90 \\
+ & DINO MoE-4 (s123) & 75,81 & 66,99 & 8,82 & 60,36 & 58,76 & 63,73 & 65,13 \\
+\bottomrule
+\end{tabular}
+\end{table*}
