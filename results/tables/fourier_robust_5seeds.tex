@@ -1,0 +1,23 @@
+% Tabela consolidada: Data Augmentation Robusto no Domínio de Fourier (5 sementes)
+\begin{table*}[!t]
+\centering
+\caption{Resultados consolidados de treinamento com \textit{Data Augmentation} estocástica no domínio de Fourier (\texttt{finetune\_robust}, média $\pm$ desvio padrão em ROC-AUC \% sobre 5 sementes: 42, 123, 2024, 7, 2025). $\Delta$ indica a queda Test$-$Test-Hard (menor é melhor).}
+\label{tab:fourier_robust_5seeds}
+\scriptsize\renewcommand{\arraystretch}{0.98}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}ll ccccccc@{}}
+\toprule
+Arquitetura & Representação (Early Fusion + DA) & Test & Test-Hard & $\Delta$ & DF-40 & Celeb-DF V. & FF++ V. & Média~5 \\
+\midrule
+CLIP ViT-B/16 & RGB + FFT Mag (4ch) & 86,73 $\pm$ 0,73 & 81,42 $\pm$ 0,70 & 5,31 $\pm$ 0,84 & 77,94 $\pm$ 1,91 & 58,05 $\pm$ 3,14 & 69,22 $\pm$ 0,83 & 74,67 $\pm$ 0,74 \\
+DINOv3 ConvNeXt-Base & RGB + FFT Mag (4ch) & 87,36 $\pm$ 1,23 & 76,99 $\pm$ 1,39 & 10,37 $\pm$ 0,88 & 70,72 $\pm$ 2,71 & 70,29 $\pm$ 3,44 & 64,23 $\pm$ 2,27 & 73,92 $\pm$ 1,55 \\
+ResNet-18 & RGB + FFT Mag (4ch) & 83,00 $\pm$ 0,60 & 74,81 $\pm$ 0,62 & 8,19 $\pm$ 0,57 & 68,72 $\pm$ 1,61 & 60,42 $\pm$ 1,25 & 64,78 $\pm$ 1,08 & 70,35 $\pm$ 0,59 \\
+Xception & RGB + FFT Mag (4ch) & 73,97 $\pm$ 0,87 & 67,87 $\pm$ 0,68 & 6,10 $\pm$ 0,31 & 68,66 $\pm$ 1,32 & 56,67 $\pm$ 1,76 & 61,18 $\pm$ 0,38 & 65,67 $\pm$ 0,50 \\
+\midrule
+DINOv3 ConvNeXt-Base & RGB + SRM + FFT Mag (7ch) & 84,72 $\pm$ 0,63 & 74,24 $\pm$ 1,37 & 10,48 $\pm$ 1,04 & 68,19 $\pm$ 2,79 & 71,09 $\pm$ 2,75 & 63,46 $\pm$ 2,64 & 72,34 $\pm$ 1,53 \\
+DINOv3 ConvNeXt-Base & RGB + SRM + Fourier All (9ch) & 77,27 $\pm$ 0,88 & 68,59 $\pm$ 0,54 & 8,69 $\pm$ 0,62 & 58,56 $\pm$ 3,05 & 65,94 $\pm$ 5,65 & 67,56 $\pm$ 1,02 & 67,58 $\pm$ 1,59 \\
+DINOv3 ConvNeXt-Base & SRM + Fourier All (6ch, s/ RGB) & 68,49 $\pm$ 0,47 & 58,37 $\pm$ 0,51 & 10,11 $\pm$ 0,40 & 54,45 $\pm$ 4,21 & 66,04 $\pm$ 2,35 & 64,63 $\pm$ 1,11 & 62,40 $\pm$ 1,26 \\
+DINOv3 ConvNeXt-Base & FFT Mag (1ch) & 61,17 $\pm$ 10,09 & 53,22 $\pm$ 4,06 & 7,95 $\pm$ 6,06 & 52,86 $\pm$ 4,02 & 52,91 $\pm$ 4,78 & 54,07 $\pm$ 2,87 & 54,85 $\pm$ 4,10 \\
+\bottomrule
+\end{tabular}
+\end{table*}
