@@ -10,6 +10,8 @@ FOURIER_CHANNELS = {
     "none": 3, "magnitude": 1, "phase": 1, "complex": 2,
     "concat": 4, "frequency_3": 1, "concat_frequency": 7,
     "srm": 6, "srm_only": 3, "dtcwt": 9,
+    "srm_fourier": 7, "srm_fourier_all": 9,
+    "srm_only_fourier": 4, "srm_only_fourier_all": 6,
 }
 
 # Artefato gravado por Trainer.fit() em <run_dir>/results/ e lido por
@@ -79,8 +81,8 @@ class TrainingConfig:
             raise ValueError(f"Unknown model family: {self.model_family}")
         if self.fourier_mode not in FOURIER_CHANNELS:
             raise ValueError(f"Unknown Fourier mode: {self.fourier_mode}")
-        if self.regime not in {"scratch", "finetune"}:
-            raise ValueError("regime must be scratch or finetune")
+        if self.regime not in {"scratch", "finetune", "finetune_robust", "scratch_robust"}:
+            raise ValueError("regime must be scratch, finetune, finetune_robust, or scratch_robust")
         if self.epochs < 1 or self.batch_size < 1 or self.num_workers < 0:
             raise ValueError("epochs/batch_size must be positive and num_workers non-negative")
         if self.early_stop_patience < 1:

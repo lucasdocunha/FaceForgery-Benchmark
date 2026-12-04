@@ -7,6 +7,7 @@ from torchvision import transforms
 import os
 import torch
 from typing import Literal
+from src.forensics.srm import extract_srm_residuals
 
 # Cada modo define como o tensor de saída é montado a partir da imagem RGB.
 # FFT: grayscale (luminância) → fft2 → fftshift; canais de saída variam conforme o modo.
@@ -18,6 +19,12 @@ FourierMode = Literal[
     "concat",  # RGB (3) + magnitude FFT normalizada (1) empilhados; 4 canais.
     "frequency_3",  # Magnitude FFT com máscara passa-alta (enfatiza altas frequências); 1 canal.
     "concat_frequency",  # RGB (3) + magnitude + fase + passa-alta (3×1 canal); 6 canais.
+    "srm",  # RGB (3) + SRM (3); 6 canais.
+    "srm_only",  # Apenas SRM (3); 3 canais.
+    "srm_fourier",  # RGB (3) + SRM (3) + Magnitude FFT (1); 7 canais.
+    "srm_fourier_all",  # RGB (3) + SRM (3) + Mag (1) + Fase (1) + Passa-alta (1); 9 canais.
+    "srm_only_fourier",  # Apenas SRM (3) + Magnitude FFT (1); 4 canais sem RGB.
+    "srm_only_fourier_all",  # Apenas SRM (3) + Mag (1) + Fase (1) + Passa-alta (1); 6 canais sem RGB.
 ]
 
 # Ordem fixa para benchmarks (sem nomes duplicados para o mesmo tensor).
@@ -31,6 +38,10 @@ ALL_FOURIER_MODES: tuple[FourierMode, ...] = (
     "concat_frequency",
     "srm",
     "srm_only",
+    "srm_fourier",
+    "srm_fourier_all",
+    "srm_only_fourier",
+    "srm_only_fourier_all",
     "dtcwt",
 )
 
@@ -38,6 +49,9 @@ ALL_FOURIER_MODES: tuple[FourierMode, ...] = (
 FOURIER_CHANNELS = {
     "none": 3, "magnitude": 1, "phase": 1, "complex": 2,
     "concat": 4, "frequency_3": 1, "concat_frequency": 6,
+    "srm": 6, "srm_only": 3, "dtcwt": 9,
+    "srm_fourier": 7, "srm_fourier_all": 9,
+    "srm_only_fourier": 4, "srm_only_fourier_all": 6,
 }
 
 
@@ -66,10 +80,17 @@ def encode_pil_image(img: Image.Image, fourier: FourierMode, image_size: int) ->
     highpass = channel(np.log1p(np.abs(spectrum) * mask))
     scale = max(float(np.abs(spectrum).max()), 1e-8)
     complex_value = torch.from_numpy(np.stack((spectrum.real/scale, spectrum.imag/scale)).astype(np.float32))
+    with torch.no_grad():
+        srm_res = extract_srm_residuals(rgb.unsqueeze(0)).squeeze(0)
     values = {
         "none": rgb, "magnitude": magnitude, "phase": phase, "complex": complex_value,
         "concat": torch.cat((rgb, magnitude)), "frequency_3": highpass,
         "concat_frequency": torch.cat((rgb, magnitude, phase, highpass)),
+        "srm": torch.cat((rgb, srm_res)), "srm_only": srm_res,
+        "srm_fourier": torch.cat((rgb, srm_res, magnitude)),
+        "srm_fourier_all": torch.cat((rgb, srm_res, magnitude, phase, highpass)),
+        "srm_only_fourier": torch.cat((srm_res, magnitude)),
+        "srm_only_fourier_all": torch.cat((srm_res, magnitude, phase, highpass)),
     }
     return torch.nan_to_num(values[fourier], nan=0.0, posinf=1.0, neginf=-1.0)
 
@@ -198,6 +219,53 @@ class ImageDataset(Dataset):
                 dim=0,
             )
             output = torch.cat([image, fft], dim=0)
+
+        elif self.fourier == "srm":
+            with torch.no_grad():
+                res = extract_srm_residuals(image.unsqueeze(0)).squeeze(0)
+            output = torch.cat([image, res], dim=0)
+
+        elif self.fourier == "srm_only":
+            with torch.no_grad():
+                output = extract_srm_residuals(image.unsqueeze(0)).squeeze(0)
+
+        elif self.fourier == "srm_fourier":
+            with torch.no_grad():
+                res = extract_srm_residuals(image.unsqueeze(0)).squeeze(0)
+            fft = self.frequency_normalize(self._fft_magnitude(img_tensor))
+            output = torch.cat([image, res, fft], dim=0)
+
+        elif self.fourier == "srm_fourier_all":
+            with torch.no_grad():
+                res = extract_srm_residuals(image.unsqueeze(0)).squeeze(0)
+            fft = torch.cat(
+                [
+                    self.frequency_normalize(self._fft_magnitude(img_tensor)),
+                    self.frequency_normalize(self._fft_phase(img_tensor)),
+                    self.frequency_normalize(self._fft_highpass(img_tensor)),
+                ],
+                dim=0,
+            )
+            output = torch.cat([image, res, fft], dim=0)
+
+        elif self.fourier == "srm_only_fourier":
+            with torch.no_grad():
+                res = extract_srm_residuals(image.unsqueeze(0)).squeeze(0)
+            fft = self.frequency_normalize(self._fft_magnitude(img_tensor))
+            output = torch.cat([res, fft], dim=0)
+
+        elif self.fourier == "srm_only_fourier_all":
+            with torch.no_grad():
+                res = extract_srm_residuals(image.unsqueeze(0)).squeeze(0)
+            fft = torch.cat(
+                [
+                    self.frequency_normalize(self._fft_magnitude(img_tensor)),
+                    self.frequency_normalize(self._fft_phase(img_tensor)),
+                    self.frequency_normalize(self._fft_highpass(img_tensor)),
+                ],
+                dim=0,
+            )
+            output = torch.cat([res, fft], dim=0)
 
         else:
             raise ValueError(f"Modo de Fourier inválido: {self.fourier}")

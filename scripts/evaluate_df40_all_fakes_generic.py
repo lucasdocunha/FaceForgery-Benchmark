@@ -107,6 +107,22 @@ class GenericDF40Dataset(Dataset):
                 out = out[:6]
             return out
 
+        elif self.fourier_mode == "srm_fourier":
+            from src.forensics.srm import extract_srm_residuals
+            gray = 0.2989 * img_tensor[0] + 0.5870 * img_tensor[1] + 0.1140 * img_tensor[2]
+            fshift = torch.fft.fftshift(torch.fft.fft2(gray))
+            mag = torch.log1p(torch.abs(fshift))
+            span = mag.max() - mag.min()
+            norm_mag = torch.zeros_like(mag) if span < 1e-8 else (mag - mag.min()) / span
+            t_mag = self.freq_norm(norm_mag.unsqueeze(0))
+            with torch.no_grad():
+                res = extract_srm_residuals(rgb_norm.unsqueeze(0)).squeeze(0)
+            return torch.cat([rgb_norm, res, t_mag], dim=0)
+
+        elif self.fourier_mode in ("srm_fourier_all", "srm_only_fourier", "srm_only_fourier_all"):
+            from src.data.data import encode_pil_image
+            return encode_pil_image(img_rgb, self.fourier_mode, self.img_size)
+
         return rgb_norm
 
 
