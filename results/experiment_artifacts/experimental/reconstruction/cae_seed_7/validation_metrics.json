@@ -1,0 +1,50 @@
+{
+  "n": 147363,
+  "n_real": 59082,
+  "n_fake": 88281,
+  "auc": 0.5162778670222637,
+  "average_precision": 0.6128067744466413,
+  "balanced_accuracy": 0.5160147349519062,
+  "eer": 0.48580102173740675,
+  "eer_threshold": 0.041891153844847984,
+  "eer_method": "piecewise-linear ROC crossing FPR=FNR; diagnostic only",
+  "eer_status": "defined",
+  "f1": 0.4968596497171313,
+  "f1_policy": "fake is positive; zero division returns zero",
+  "accuracy": 0.49606753391285463,
+  "brier": 0.5486983336465855,
+  "log_loss": 1.9158953506235161,
+  "ece_10_equal_width": 0.5555707424499108,
+  "threshold": 0.044848497956991196,
+  "tn": 36435,
+  "fp": 22647,
+  "fn": 51614,
+  "tp": 36667,
+  "confusion_matrix": [
+    [
+      36435,
+      22647
+    ],
+    [
+      51614,
+      36667
+    ]
+  ],
+  "confusion_matrix_normalized": [
+    [
+      0.6166852848583325,
+      0.38331471514166754
+    ],
+    [
+      0.5846558149545202,
+      0.41534418504547976
+    ]
+  ],
+  "confusion_axes": "rows true, columns predicted; [real, fake]",
+  "fpr": 0.38331471514166754,
+  "tpr": 0.41534418504547976,
+  "auc_status": "defined",
+  "purpose": "source-validation development",
+  "threshold_policy": "youden",
+  "score_semantics": "bounded mean raw-RGB L1; larger is faker; not probability calibration"
+}

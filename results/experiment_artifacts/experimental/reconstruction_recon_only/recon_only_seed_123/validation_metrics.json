@@ -1,0 +1,50 @@
+{
+  "n": 147363,
+  "n_real": 59082,
+  "n_fake": 88281,
+  "auc": 0.7060759578545128,
+  "average_precision": 0.7748501022208832,
+  "balanced_accuracy": 0.6494340215137436,
+  "eer": 0.3508125346703674,
+  "eer_threshold": 0.814676523680706,
+  "eer_method": "piecewise-linear ROC crossing FPR=FNR; diagnostic only",
+  "eer_status": "defined",
+  "f1": 0.6840429668513658,
+  "f1_policy": "fake is positive; zero division returns zero",
+  "accuracy": 0.6471027327076675,
+  "brier": 0.2592270126617251,
+  "log_loss": 1.0179227414973973,
+  "ece_10_equal_width": 0.2067440020343205,
+  "threshold": 0.8305941224098206,
+  "tn": 39065,
+  "fp": 20017,
+  "fn": 31987,
+  "tp": 56294,
+  "confusion_matrix": [
+    [
+      39065,
+      20017
+    ],
+    [
+      31987,
+      56294
+    ]
+  ],
+  "confusion_matrix_normalized": [
+    [
+      0.6611996885684304,
+      0.3388003114315697
+    ],
+    [
+      0.3623316455409431,
+      0.6376683544590569
+    ]
+  ],
+  "confusion_axes": "rows true, columns predicted; [real, fake]",
+  "fpr": 0.3388003114315697,
+  "tpr": 0.6376683544590569,
+  "auc_status": "defined",
+  "purpose": "source-validation development",
+  "threshold_policy": "youden",
+  "score_semantics": "softmax class 1 is fake"
+}

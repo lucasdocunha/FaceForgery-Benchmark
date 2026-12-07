@@ -1,0 +1,394 @@
+{
+  "frame": {
+    "n": 16,
+    "n_real": 8,
+    "n_fake": 8,
+    "auc": 0.6796875,
+    "average_precision": 0.6646645021645021,
+    "balanced_accuracy": 0.6875,
+    "eer": 0.3125,
+    "eer_threshold": 0.600164920091629,
+    "eer_method": "piecewise-linear ROC crossing FPR=FNR; diagnostic only",
+    "eer_status": "defined",
+    "f1": 0.7368421052631579,
+    "f1_policy": "fake is positive; zero division returns zero",
+    "accuracy": 0.6875,
+    "brier": 0.23056724515335125,
+    "log_loss": 0.646966019664054,
+    "ece_10_equal_width": 0.11308059468865395,
+    "threshold": 0.5467381477355957,
+    "tn": 4,
+    "fp": 4,
+    "fn": 1,
+    "tp": 7,
+    "confusion_matrix": [
+      [
+        4,
+        4
+      ],
+      [
+        1,
+        7
+      ]
+    ],
+    "confusion_matrix_normalized": [
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.125,
+        0.875
+      ]
+    ],
+    "confusion_axes": "rows true, columns predicted; [real, fake]",
+    "fpr": 0.5,
+    "tpr": 0.875,
+    "auc_status": "defined",
+    "threshold_policy": "frozen source-validation youden"
+  },
+  "calibration": {
+    "schema": "faceforgery-research-v1",
+    "model_sha256": "11346e02bd926c7a923f080f92f5b958aa8b699881e825c55bcccbb31bf22de3",
+    "source_manifest_sha256": "2f49361fd8f9a7e355a54979f7c6e4a32642282b70134a3904ad34cbce8a5b54",
+    "source_dataset": "mffi",
+    "selection_split": "val",
+    "label_convention": "fake-is-1",
+    "checkpoint_class1": "fake",
+    "frame_threshold": 0.5467381477355957,
+    "policy": "youden",
+    "method": "maximum validation youden; smallest threshold tie break",
+    "input_contract": {
+      "kind": "native-vlm",
+      "bundle_sha256": "2c01aed9b0e923cb5cc43a5aa155ee240910b7294131e69ec9936f2ccf89c24a",
+      "checkpoint_class1": "fake",
+      "image_input": "raw-RGB-PIL",
+      "processor_files_sha256": "f9b879936e1eef1b1e28bb2b2ebcc6da0fe5144abd81ad5748ac3a2b79649e40",
+      "processor_overrides": {
+        "max_image_edge": 512,
+        "do_image_splitting": false
+      },
+      "score_contract": {
+        "policy": "sum-label-logprob-exclude-eos-v1",
+        "labels": [
+          "Real",
+          "Fake"
+        ],
+        "label_token_ids": [
+          [
+            7988
+          ],
+          [
+            44634
+          ]
+        ],
+        "eos_in_score": false,
+        "eos_in_training": true,
+        "label_convention": "fake-is-1",
+        "prompt": "Classify the face image as authentic or manipulated. Answer with exactly Real or Fake.",
+        "max_length": 256
+      }
+    },
+    "input_contract_sha256": "d82fe754040d51321cfdcd915a9bc61f22efca21d6fc86ac6ab9aceb03c150cb"
+  },
+  "label_convention": "fake-is-1",
+  "primary_unit": "frame",
+  "primary": {
+    "n": 16,
+    "n_real": 8,
+    "n_fake": 8,
+    "auc": 0.6796875,
+    "average_precision": 0.6646645021645021,
+    "balanced_accuracy": 0.6875,
+    "eer": 0.3125,
+    "eer_threshold": 0.600164920091629,
+    "eer_method": "piecewise-linear ROC crossing FPR=FNR; diagnostic only",
+    "eer_status": "defined",
+    "f1": 0.7368421052631579,
+    "f1_policy": "fake is positive; zero division returns zero",
+    "accuracy": 0.6875,
+    "brier": 0.23056724515335125,
+    "log_loss": 0.646966019664054,
+    "ece_10_equal_width": 0.11308059468865395,
+    "threshold": 0.5467381477355957,
+    "tn": 4,
+    "fp": 4,
+    "fn": 1,
+    "tp": 7,
+    "confusion_matrix": [
+      [
+        4,
+        4
+      ],
+      [
+        1,
+        7
+      ]
+    ],
+    "confusion_matrix_normalized": [
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.125,
+        0.875
+      ]
+    ],
+    "confusion_axes": "rows true, columns predicted; [real, fake]",
+    "fpr": 0.5,
+    "tpr": 0.875,
+    "auc_status": "defined",
+    "threshold_policy": "frozen source-validation youden"
+  },
+  "scope": "min-dataset-smoke",
+  "zero_shot": {
+    "n": 16,
+    "n_real": 8,
+    "n_fake": 8,
+    "auc": 0.65625,
+    "average_precision": 0.6760732323232322,
+    "balanced_accuracy": 0.5625,
+    "eer": 0.4375,
+    "eer_threshold": 0.5923179388046265,
+    "eer_method": "piecewise-linear ROC crossing FPR=FNR; diagnostic only",
+    "eer_status": "defined",
+    "f1": 0.6666666666666666,
+    "f1_policy": "fake is positive; zero division returns zero",
+    "accuracy": 0.5625,
+    "brier": 0.23561769551289463,
+    "log_loss": 0.657149698501817,
+    "ece_10_equal_width": 0.1060215663164854,
+    "threshold": 0.5,
+    "tn": 2,
+    "fp": 6,
+    "fn": 1,
+    "tp": 7,
+    "confusion_matrix": [
+      [
+        2,
+        6
+      ],
+      [
+        1,
+        7
+      ]
+    ],
+    "confusion_matrix_normalized": [
+      [
+        0.25,
+        0.75
+      ],
+      [
+        0.125,
+        0.875
+      ]
+    ],
+    "confusion_axes": "rows true, columns predicted; [real, fake]",
+    "fpr": 0.75,
+    "tpr": 0.875,
+    "auc_status": "defined"
+  },
+  "training": {
+    "run_dir": "/media/ssd2/lucas.ocunha/models-tcc/experimental/vlm/vlm_smol_seed_123",
+    "history": [
+      {
+        "epoch": 0,
+        "global_step": 2,
+        "train_loss": 3.547214686870575,
+        "components": {
+          "answer_nll": 3.547214686870575
+        },
+        "validation": {
+          "n": 16,
+          "n_real": 8,
+          "n_fake": 8,
+          "auc": 0.6796875,
+          "average_precision": 0.6646645021645021,
+          "balanced_accuracy": 0.5625,
+          "eer": 0.3125,
+          "eer_threshold": 0.600164920091629,
+          "eer_method": "piecewise-linear ROC crossing FPR=FNR; diagnostic only",
+          "eer_status": "defined",
+          "f1": 0.6666666666666666,
+          "f1_policy": "fake is positive; zero division returns zero",
+          "accuracy": 0.5625,
+          "brier": 0.23056724515335125,
+          "log_loss": 0.646966019664054,
+          "ece_10_equal_width": 0.11308059468865395,
+          "threshold": 0.5,
+          "tn": 2,
+          "fp": 6,
+          "fn": 1,
+          "tp": 7,
+          "confusion_matrix": [
+            [
+              2,
+              6
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "confusion_matrix_normalized": [
+            [
+              0.25,
+              0.75
+            ],
+            [
+              0.125,
+              0.875
+            ]
+          ],
+          "confusion_axes": "rows true, columns predicted; [real, fake]",
+          "fpr": 0.75,
+          "tpr": 0.875,
+          "auc_status": "defined"
+        }
+      },
+      {
+        "epoch": 1,
+        "global_step": 4,
+        "train_loss": 3.0665321350097656,
+        "components": {
+          "answer_nll": 3.0665321350097656
+        },
+        "validation": {
+          "n": 16,
+          "n_real": 8,
+          "n_fake": 8,
+          "auc": 0.6328125,
+          "average_precision": 0.6560973748473748,
+          "balanced_accuracy": 0.5625,
+          "eer": 0.4375,
+          "eer_threshold": 0.5999773740768433,
+          "eer_method": "piecewise-linear ROC crossing FPR=FNR; diagnostic only",
+          "eer_status": "defined",
+          "f1": 0.6666666666666666,
+          "f1_policy": "fake is positive; zero division returns zero",
+          "accuracy": 0.5625,
+          "brier": 0.24252491621404226,
+          "log_loss": 0.6714260661899886,
+          "ece_10_equal_width": 0.11601710692048073,
+          "threshold": 0.5,
+          "tn": 2,
+          "fp": 6,
+          "fn": 1,
+          "tp": 7,
+          "confusion_matrix": [
+            [
+              2,
+              6
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "confusion_matrix_normalized": [
+            [
+              0.25,
+              0.75
+            ],
+            [
+              0.125,
+              0.875
+            ]
+          ],
+          "confusion_axes": "rows true, columns predicted; [real, fake]",
+          "fpr": 0.75,
+          "tpr": 0.875,
+          "auc_status": "defined"
+        }
+      }
+    ],
+    "runtime_seconds": 6.467318203300238,
+    "peak_vram_bytes": 592099840,
+    "peak_rss_kib": 1763200,
+    "trainable_parameters": 460800,
+    "epochs_completed": 2,
+    "global_step": 4,
+    "best_epoch": 0,
+    "best_metric": 0.6796875
+  },
+  "model": {
+    "stored_parameters": 256484928,
+    "adapter_targets": [
+      "model.text_model.layers.0.self_attn.q_proj",
+      "model.text_model.layers.0.self_attn.v_proj",
+      "model.text_model.layers.1.self_attn.q_proj",
+      "model.text_model.layers.1.self_attn.v_proj",
+      "model.text_model.layers.2.self_attn.q_proj",
+      "model.text_model.layers.2.self_attn.v_proj",
+      "model.text_model.layers.3.self_attn.q_proj",
+      "model.text_model.layers.3.self_attn.v_proj",
+      "model.text_model.layers.4.self_attn.q_proj",
+      "model.text_model.layers.4.self_attn.v_proj",
+      "model.text_model.layers.5.self_attn.q_proj",
+      "model.text_model.layers.5.self_attn.v_proj",
+      "model.text_model.layers.6.self_attn.q_proj",
+      "model.text_model.layers.6.self_attn.v_proj",
+      "model.text_model.layers.7.self_attn.q_proj",
+      "model.text_model.layers.7.self_attn.v_proj",
+      "model.text_model.layers.8.self_attn.q_proj",
+      "model.text_model.layers.8.self_attn.v_proj",
+      "model.text_model.layers.9.self_attn.q_proj",
+      "model.text_model.layers.9.self_attn.v_proj",
+      "model.text_model.layers.10.self_attn.q_proj",
+      "model.text_model.layers.10.self_attn.v_proj",
+      "model.text_model.layers.11.self_attn.q_proj",
+      "model.text_model.layers.11.self_attn.v_proj",
+      "model.text_model.layers.12.self_attn.q_proj",
+      "model.text_model.layers.12.self_attn.v_proj",
+      "model.text_model.layers.13.self_attn.q_proj",
+      "model.text_model.layers.13.self_attn.v_proj",
+      "model.text_model.layers.14.self_attn.q_proj",
+      "model.text_model.layers.14.self_attn.v_proj",
+      "model.text_model.layers.15.self_attn.q_proj",
+      "model.text_model.layers.15.self_attn.v_proj",
+      "model.text_model.layers.16.self_attn.q_proj",
+      "model.text_model.layers.16.self_attn.v_proj",
+      "model.text_model.layers.17.self_attn.q_proj",
+      "model.text_model.layers.17.self_attn.v_proj",
+      "model.text_model.layers.18.self_attn.q_proj",
+      "model.text_model.layers.18.self_attn.v_proj",
+      "model.text_model.layers.19.self_attn.q_proj",
+      "model.text_model.layers.19.self_attn.v_proj",
+      "model.text_model.layers.20.self_attn.q_proj",
+      "model.text_model.layers.20.self_attn.v_proj",
+      "model.text_model.layers.21.self_attn.q_proj",
+      "model.text_model.layers.21.self_attn.v_proj",
+      "model.text_model.layers.22.self_attn.q_proj",
+      "model.text_model.layers.22.self_attn.v_proj",
+      "model.text_model.layers.23.self_attn.q_proj",
+      "model.text_model.layers.23.self_attn.v_proj",
+      "model.text_model.layers.24.self_attn.q_proj",
+      "model.text_model.layers.24.self_attn.v_proj",
+      "model.text_model.layers.25.self_attn.q_proj",
+      "model.text_model.layers.25.self_attn.v_proj",
+      "model.text_model.layers.26.self_attn.q_proj",
+      "model.text_model.layers.26.self_attn.v_proj",
+      "model.text_model.layers.27.self_attn.q_proj",
+      "model.text_model.layers.27.self_attn.v_proj",
+      "model.text_model.layers.28.self_attn.q_proj",
+      "model.text_model.layers.28.self_attn.v_proj",
+      "model.text_model.layers.29.self_attn.q_proj",
+      "model.text_model.layers.29.self_attn.v_proj"
+    ],
+    "dtype": "bfloat16",
+    "quantization": "none",
+    "quantized_decoder_modules": [],
+    "parameter_storage_by_dtype": {
+      "torch.bfloat16": {
+        "stored_numel": 256484928,
+        "storage_bytes": 512969856
+      },
+      "torch.float32": {
+        "stored_numel": 460800,
+        "storage_bytes": 1843200
+      }
+    },
+    "storage_count_policy": "actual parameter tensor storage after PEFT preparation; 4-bit packed counts are not original model parameter counts"
+  }
+}

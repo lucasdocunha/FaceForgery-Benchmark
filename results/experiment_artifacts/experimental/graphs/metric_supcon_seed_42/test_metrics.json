@@ -1,0 +1,50 @@
+{
+  "n": 181947,
+  "n_real": 77602,
+  "n_fake": 104345,
+  "auc": 0.9208779609693761,
+  "average_precision": 0.9431473670348066,
+  "balanced_accuracy": 0.8279461765061216,
+  "eer": 0.14799942498442667,
+  "eer_threshold": 0.4265632680399359,
+  "eer_method": "piecewise-linear ROC crossing FPR=FNR; diagnostic only",
+  "eer_status": "defined",
+  "f1": 0.8098592711134575,
+  "f1_policy": "fake is positive; zero division returns zero",
+  "accuracy": 0.8099721347425349,
+  "brier": 0.18130556505637893,
+  "log_loss": 0.5528212781811146,
+  "ece_10_equal_width": 0.2530663895058079,
+  "threshold": 0.5289084315299988,
+  "tn": 73740,
+  "fp": 3862,
+  "fn": 30713,
+  "tp": 73632,
+  "confusion_matrix": [
+    [
+      73740,
+      3862
+    ],
+    [
+      30713,
+      73632
+    ]
+  ],
+  "confusion_matrix_normalized": [
+    [
+      0.9502332414113038,
+      0.04976675858869617
+    ],
+    [
+      0.2943408883990608,
+      0.7056591116009392
+    ]
+  ],
+  "confusion_axes": "rows true, columns predicted; [real, fake]",
+  "fpr": 0.04976675858869617,
+  "tpr": 0.7056591116009392,
+  "auc_status": "defined",
+  "evaluation_split": "test",
+  "threshold_frozen": 0.5289084315299988,
+  "inference_seconds": 1.868715338408947
+}

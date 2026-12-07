@@ -1,0 +1,62 @@
+{
+  "n": 147363,
+  "n_real": 59082,
+  "n_fake": 88281,
+  "auc": 0.8013012394882928,
+  "average_precision": 0.8747394507099755,
+  "balanced_accuracy": 0.7301022982082013,
+  "eer": 0.28026077860310245,
+  "eer_threshold": 0.0034101128522081286,
+  "eer_method": "piecewise-linear ROC crossing FPR=FNR; diagnostic only",
+  "eer_status": "defined",
+  "f1": 0.7222977058047236,
+  "f1_policy": "fake is positive; zero division returns zero",
+  "accuracy": 0.7101239795606767,
+  "brier": 0.361535145874546,
+  "log_loss": 2.1065617444318363,
+  "ece_10_equal_width": 0.373572039310393,
+  "threshold": 0.01016965787857771,
+  "tn": 49093,
+  "fp": 9989,
+  "fn": 32728,
+  "tp": 55553,
+  "confusion_matrix": [
+    [
+      49093,
+      9989
+    ],
+    [
+      32728,
+      55553
+    ]
+  ],
+  "confusion_matrix_normalized": [
+    [
+      0.8309298940455638,
+      0.1690701059544362
+    ],
+    [
+      0.37072529762916145,
+      0.6292747023708386
+    ]
+  ],
+  "confusion_axes": "rows true, columns predicted; [real, fake]",
+  "fpr": 0.1690701059544362,
+  "tpr": 0.6292747023708386,
+  "auc_status": "defined",
+  "purpose": "source-validation development",
+  "threshold_policy": "youden",
+  "auc_ci": {
+    "estimate": 0.8013012394882928,
+    "lower": 0.7988330580902787,
+    "upper": 0.8034437733082295,
+    "confidence": 0.95,
+    "requested_draws": 200,
+    "valid_draws": 200,
+    "groups": 147363,
+    "seed": 2024,
+    "quantity": "auc",
+    "method": "paired percentile cluster bootstrap",
+    "limitation": "Conditional on these trained checkpoints and supplied groups; not across-seed uncertainty or causal evidence."
+  }
+}

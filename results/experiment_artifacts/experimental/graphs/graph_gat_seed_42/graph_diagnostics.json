@@ -1,0 +1,13 @@
+{
+  "nodes": 524429,
+  "directed_neighbor_edges": 5244290,
+  "transition_nnz": 5768719,
+  "degree_min": 11,
+  "degree_max": 11,
+  "degree_mean": 11.0,
+  "weak_components": 1,
+  "mean_neighbor_cosine": 0.9551334977149963,
+  "observed_label_edges": 5244290,
+  "observed_label_homophily": 0.9865920839617947,
+  "hidden_labels_used": false
+}

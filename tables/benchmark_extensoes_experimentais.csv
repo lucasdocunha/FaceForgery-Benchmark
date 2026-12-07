@@ -1,0 +1,26 @@
+categoria,experimento,seed,val_n,val_auc,val_acc,val_f1,test_clean_n,test_clean_auc,test_clean_acc,test_clean_f1,test_hard_auc,celeb_frame_auc,celeb_video_auc,df40_p1_auc,observacoes
+Graphs / Metric Learning,graph_gat,42,147363,0.9944898965476603,0.9653780121197315,0.9709962025604293,181947,0.9180910408079134,0.8174908077627001,0.82175619025126,,,,,MFFI test integral (181.947 imagens); DINO feature graph/SupCon
+Graphs / Metric Learning,metric_supcon,42,147363,0.9952424103371358,0.9697210290235676,0.9745075186251657,181947,0.9208779609693761,0.8099721347425349,0.8098592711134575,,,,,MFFI test integral (181.947 imagens); DINO feature graph/SupCon
+Reconstruction (CAE Anomaly),cae_reconstruction_error,123,147363,0.517144709090678,0.48744257378039263,0.464964723882923,,,,,,,,,Autoencoder convolucional treinado apenas em reais (erro de reconstrução)
+Reconstruction (CAE Anomaly),cae_reconstruction_error,2024,147363,0.5168981692402375,0.5000101789458684,0.5107959525137439,,,,,,,,,Autoencoder convolucional treinado apenas em reais (erro de reconstrução)
+Reconstruction (CAE Anomaly),cae_reconstruction_error,2025,147363,0.5169716348973816,0.4900823137422555,0.4741162720713281,,,,,,,,,Autoencoder convolucional treinado apenas em reais (erro de reconstrução)
+Reconstruction (CAE Anomaly),cae_reconstruction_error,42,147363,0.5170009359578807,0.4979472459165462,0.5025416207202603,,,,,,,,,Autoencoder convolucional treinado apenas em reais (erro de reconstrução)
+Reconstruction (CAE Anomaly),cae_reconstruction_error,7,147363,0.5162778670222637,0.49606753391285463,0.4968596497171313,,,,,,,,,Autoencoder convolucional treinado apenas em reais (erro de reconstrução)
+Reconstruction (ResNet-18 Recon-Only),resnet18_recon_only,123,147363,0.7060759578545128,0.6471027327076675,0.6840429668513658,,,,,,0.5131499228905045,0.5204560475875744,0.43807150888450014,Classificador ResNet-18 sobre imagem reconstruída pelo CAE
+Reconstruction (ResNet-18 Recon-Only),resnet18_recon_only,2024,147363,0.7080605493254284,0.6482631325366611,0.6853590875152515,,,,,,0.5393621575971213,0.5606906807666887,0.43479397034441863,Classificador ResNet-18 sobre imagem reconstruída pelo CAE
+Reconstruction (ResNet-18 Recon-Only),resnet18_recon_only,2025,147363,0.7085454626179615,0.6480595536192939,0.6853068778253087,,,,,,0.5356004993757802,0.537128222075347,0.43266626320220936,Classificador ResNet-18 sobre imagem reconstruída pelo CAE
+Reconstruction (ResNet-18 Recon-Only),resnet18_recon_only,42,147363,0.7033673631745914,0.6446529997353474,0.6822878430278062,,,,,,0.49762814863773225,0.5294613350958361,0.45059895336802847,Classificador ResNet-18 sobre imagem reconstruída pelo CAE
+Reconstruction (ResNet-18 Recon-Only),resnet18_recon_only,7,147363,0.7057165365739191,0.6446869295549086,0.6790368653989971,,,,,,0.532490857016964,0.557080304031725,0.4587777487171421,Classificador ResNet-18 sobre imagem reconstruída pelo CAE
+Self-Blended Images (SBI),sbi_synthetic_fakes,123,147363,0.8153040281039773,0.7249173808893684,0.7388769719339607,,,,,,,,,Treino com pseudo-fakes SBI sobre rostos reais do MFFI
+Self-Blended Images (SBI),sbi_synthetic_fakes,2024,147363,0.8013012394882928,0.7101239795606767,0.7222977058047236,,,,,,,,,Treino com pseudo-fakes SBI sobre rostos reais do MFFI
+Self-Blended Images (SBI),sbi_synthetic_fakes,2025,147363,0.8060555830639922,0.7187692975848754,0.7349293558558847,,,,,,,,,Treino com pseudo-fakes SBI sobre rostos reais do MFFI
+Self-Blended Images (SBI),sbi_synthetic_fakes,42,147363,0.828476674838727,0.7392221928163786,0.75721027792344,,,,,,,,,Treino com pseudo-fakes SBI sobre rostos reais do MFFI
+Self-Blended Images (SBI),sbi_synthetic_fakes,7,147363,0.7978607692005066,0.7026662052211207,0.710330420065846,,,,,,,,,Treino com pseudo-fakes SBI sobre rostos reais do MFFI
+VLM (SmolVLM LoRA),vlm_smol_seed_123,123,16,0.6796875,0.6875,0.7368421052631579,,,,,,,,,Piloto limitado (n=16 frames val)
+VLM (SmolVLM LoRA),vlm_smol_seed_2024,2024,16,0.7890625,0.75,0.7777777777777778,,,,,,,,,Piloto limitado (n=16 frames val)
+VLM (SmolVLM LoRA),vlm_smol_seed_2025,2025,16,0.5390625,0.625,0.625,,,,,,,,,Piloto limitado (n=16 frames val)
+VLM (SmolVLM LoRA),vlm_smol_seed_42,42,16,0.65625,0.6875,0.7619047619047619,,,,,,,,,Piloto limitado (n=16 frames val)
+VLM (SmolVLM LoRA),vlm_smol_seed_7,7,16,0.90625,0.875,0.8888888888888888,,,,,,,,,Piloto limitado (n=16 frames val)
+VLM (Qwen2.5-VL-3B LoRA),qwen3b_lora_seed_123,123,64,0.83935546875,0.796875,0.8169014084507042,,,,,,,,,Piloto limitado (n=64 frames val)
+VLM (Qwen2.5-VL-3B LoRA),qwen3b_lora_seed_42,42,64,0.75732421875,0.734375,0.711864406779661,,,,,,,,,Piloto limitado (n=64 frames val)
+MoE Preliminar (ssd2),moe_frequency_concat_frequency_scratch_robust,42,,0.7753067065294683,0.6957648799223686,0.7013224076479797,181947,0.6777899896416997,0.6029997746596536,0.5817986023864801,0.571821740234866,,,,Protótipo inicial MoE Frequência do zero (anterior à campanha K=3..6)
