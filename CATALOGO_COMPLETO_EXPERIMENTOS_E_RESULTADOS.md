@@ -28,13 +28,11 @@
 
 | Destaque (Família / Modo / Regime) | N | Test Limpo AUC / Revoc. | Test-Hard 182k AUC / Revoc. | Celeb-DF Víd. AUC / Revoc. | DF-40 P1 AUC / Revoc. Cal. |
 | :--- | :-: | :---: | :---: | :---: | :---: |
-| **DINOv3 RGB+SRM (`finetune_robust`)** | 5 | 92,28% / 77,31% | **85,15%** / 65,67% | 75,54% / —* | 80,80% / 76,56% |
+| **DINOv3 RGB+SRM (`finetune_robust`)** | 5 | 92,28% / 73,74% | **85,15%** / 63,37% | 75,54% / **96,24%** | 80,80% / 77,41% |
 | **CLIP RGB (`finetune_robust`)** | 6 | 90,74% / 73,70% | 84,55% / 62,93% | 66,97% / 73,48% | **81,43%** / 79,27% |
 | **DINOv3 RGB (`finetune_robust`)** | 6 | 92,65% / 77,33% | 84,50% / 62,09% | 65,57% / 79,17% | 77,46% / 78,24% |
 | **CLIP RGB+SRM (`finetune_robust`)** | 5 | 89,58% / 70,11% | 83,48% / 60,21% | 65,29% / 71,76% | 80,98% / 74,35% |
 | **DINOv3 RGB (`finetune` limpo)** | 6 | **93,39%** / 80,82% | 73,70% / 59,03% | 72,40% / 88,97% | 72,08% / 72,22% |
-
-*\*Patch de revocação Celeb-DF para os 46 modelos `srm`/`srm_only` do ssd2 em execução no job SLURM `617`/`618`.*
 
 ---
 

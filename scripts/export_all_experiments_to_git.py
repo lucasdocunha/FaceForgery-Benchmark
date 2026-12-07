@@ -434,10 +434,10 @@ def export_df40_trained() -> list[dict[str, Any]]:
                 "celeb_video_recall": pr.get("celeb_video_recall", ""),
                 "mffi_test_auc": data.get("mffi_test", {}).get("auc", ""),
                 "mffi_test_acc": data.get("mffi_test", {}).get("acc", ""),
-                "mffi_test_recall_5k": pr.get("mffi_clean_5k_recall", ""),
+                "mffi_test_recall": pr.get("mffi_clean_recall", ""),
                 "mffi_test_hard_auc": data.get("mffi_test_d", {}).get("auc", ""),
                 "mffi_test_hard_acc": data.get("mffi_test_d", {}).get("acc", ""),
-                "mffi_test_hard_recall_5k": pr.get("mffi_hard_5k_recall", ""),
+                "mffi_test_hard_recall": pr.get("mffi_hard_recall", ""),
             }
         )
 
@@ -445,8 +445,8 @@ def export_df40_trained() -> list[dict[str, Any]]:
         "experiment", "model_family", "fourier_mode", "train_dataset", "threshold",
         "df40_test_auc", "df40_test_acc", "df40_test_recall", "df40_test_f1",
         "celeb_frame_auc", "celeb_frame_recall", "celeb_video_auc", "celeb_video_acc", "celeb_video_recall",
-        "mffi_test_auc", "mffi_test_acc", "mffi_test_recall_5k",
-        "mffi_test_hard_auc", "mffi_test_hard_acc", "mffi_test_hard_recall_5k",
+        "mffi_test_auc", "mffi_test_acc", "mffi_test_recall",
+        "mffi_test_hard_auc", "mffi_test_hard_acc", "mffi_test_hard_recall",
     ]
     write_csv(TABLES_DIR / "benchmark_df40_trained_cross_dataset.csv", fieldnames, rows)
     return rows
