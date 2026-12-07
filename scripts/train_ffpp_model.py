@@ -332,7 +332,8 @@ def train_ffpp(
         with torch.no_grad():
             for bx, by, _ in celeb_loader:
                 bx = bx.to(device)
-                with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
+                amp_dtype = torch.bfloat16 if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32
+                with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                     lg = model(bx)
                 pr = torch.softmax(lg.float(), dim=-1)[:, 1].cpu().numpy()
                 y_c.extend(by.numpy().tolist())
@@ -354,7 +355,8 @@ def train_ffpp(
         with torch.no_grad():
             for bx, by, _ in df40_loader:
                 bx = bx.to(device)
-                with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
+                amp_dtype = torch.bfloat16 if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32
+                with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                     lg = model(bx)
                 pr = torch.softmax(lg.float(), dim=-1)[:, 1].cpu().numpy()
                 y_d.extend(by.numpy().tolist())
@@ -373,7 +375,8 @@ def train_ffpp(
         with torch.no_grad():
             for bx, by, _ in mffi_loader:
                 bx = bx.to(device)
-                with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
+                amp_dtype = torch.bfloat16 if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32
+                with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                     lg = model(bx)
                 pr = torch.softmax(lg.float(), dim=-1)[:, 1].cpu().numpy()
                 y_m.extend(by.numpy().tolist())
@@ -390,7 +393,8 @@ def train_ffpp(
         with torch.no_grad():
             for bx, by, _ in mffi_h_loader:
                 bx = bx.to(device)
-                with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
+                amp_dtype = torch.bfloat16 if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32
+                with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                     lg = model(bx)
                 pr = torch.softmax(lg.float(), dim=-1)[:, 1].cpu().numpy()
                 y_h.extend(by.numpy().tolist())

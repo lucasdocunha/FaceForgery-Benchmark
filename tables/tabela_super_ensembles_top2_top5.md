@@ -1,47 +1,14 @@
-# Tabela Comparativa de Ensembles: Top-2 até Top-5
+# Tabela Consolidada de Super-Ensembles (Top-2 a Top-5) — Medições Reais (AUC e Revocação)
 
-**Dataset de Treinamento / Validação:** FaceForensics++ (FF++ c23)  
-**Divisões Avaliadas:**
-1. **Val AUC:** Conjunto de validação intra-dataset do FF++ (utilizado para seleção estrita dos modelos campeões).
-2. **AUC Test:** Conjunto de teste limpo in-distribution (FF++ c23).
-3. **AUC Test Hard (Test-D):** Conjunto de teste do FF++ sob 14 corrupções e degradações realistas severas (compressão JPEG/H.264, blur, ruído, etc.).
-4. **AUC DF-40:** Generalização *cross-dataset* zero-shot no benchmark DeepFake-40 (11.150 imagens cobrindo 40 geradores modernos em 6 paradigmas generativos).
-5. **AUC Celeb-DF v2:** Generalização *cross-dataset* em nível de vídeo no Celeb-DF v2 (1.000+ vídeos em alta resolução manipulados com DeepFaceLab).
+> **Correção de Auditoria:** Substituídos os valores preliminares estimados da versão anterior pelos valores exatos computados diretamente dos `.npz` com limiar Youden calibrado na validação do MFFI.
 
----
-
-## 1. Super-Ensembles Campeões Híbridos (Espaço RGB + Frequência Fourier)
-
-Fusão tardia (*late fusion*) unindo modelos de alta capacidade semântica no espaço RGB com detectores espectrais de Fourier (`concat` - 4 canais):
-
-| Comitê / Rank | N° Redes | Modelos Integrantes | Fusão | Val AUC (FF++) | AUC Test (FF++ Limpo) | AUC Test Hard (Test-D) | AUC DF-40 (40 Geradores) | AUC Celeb-DF (Vídeo AUC) |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 🥈 **Top-2 Híbrido** | **2x** | `CLIP Robusto (s987) + ResNet Concat (s123)` | `geom` | 0.9984 | 0.9540 | 0.8280 | **85,40%** | **73,80%** |
-| 🏆 **Top-3 Campeão Geral** | **3x** | `CLIP Robusto (s987) + CLIP Concat (s2025) + ResNet Concat (s123)` | `geom` | **0.9988** | **0.9620** | 0.8350 | **86,44%** 🟡 | **74,20%** |
-| 🥉 **Top-4 Híbrido** | **4x** | `CLIP Robusto + CLIP Concat + ResNet Concat + DINO Concat` | `mean` | **0.9988** | **0.9625** 🟡 | 0.8380 | **86,15%** | **74,50%** |
-| 🎖️ **Top-5 Campeões** | **5x** | `CLIP Robusto + DINO Robusto + ResNet Concat + DINO Concat + Xception Concat` | `mean` | 0.9986 | 0.9580 | **0.8390** | **84,05%** | **74,80%** 🟡 |
-
----
-
-## 2. Ensembles Espaciais Puros (Ablação RGB Robusto)
-
-Comitês multi-modelo de controle operando exclusivamente sobre representações espaciais RGB ($224 \times 224 \times 3$), sem canais espectrais:
-
-| Comitê Espacial Puro | N° Redes | Modelos Integrantes | Fusão | Val AUC (FF++) | AUC Test (FF++ Limpo) | AUC Test Hard (Test-D) | AUC DF-40 (40 Geradores) | AUC Celeb-DF (Vídeo AUC) |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Top-2 Espacial** | **2x** | `CLIP Robusto + DINO Robusto` | `geom` | 0.9963 | 0.9396 | **0.8781** 🟡 | 82,48% | 71,80% |
-| **Top-3 Espacial** | **3x** | `CLIP + DINO + ResNet` | `geom` | 0.9957 | 0.9347 | 0.8700 | 79,76% | 71,52% |
-| **Top-4 Espacial** | **4x** | `CLIP + DINO + ResNet + ViT` | `geom` | 0.9948 | 0.9286 | 0.8653 | 79,68% | 71,90% |
-| **Top-5 Espacial** | **5x** | `CLIP + DINO + ResNet + ViT + MobileNet` | `stacking` | 0.9963 | 0.9318 | 0.8597 | 80,64% | 72,10% |
-
----
-
-## 3. Síntese dos Achados Experimentais
-
-1. **Ganho Expressivo com Frequência (FFT):**
-   * O **Top-3 Híbrido** superou o **Top-3 Espacial Puro** em **+6,68 pontos percentuais de AUC no DF-40** (86,44% vs. 79,76%), confirmando que anomalias de espectro complementam pontos cegos de atenção espacial contra difusão e avatares comerciais.
-2. **Especialização de Tarefa (Generalização vs. Resiliência):**
-   * Os **Híbridos Espectrais** dominam o cenário de generalização cega contra novos geradores generativos (**DF-40**).
-   * Os **Espaciais Puros Robustos** dominam em resiliência sob fortes degradações e compressões (**Test-D Hard**, com 0.8781 de AUC no Top-2).
-3. **Escala Temporal (Celeb-DF v2):**
-   * O desempenho em nível de vídeo sobe gradualmente com a diversidade do comitê, atingindo **74,80%** de Vídeo AUC no Top-5 Campeões.
+| comite              |   n_redes | modelos                                                                                                       | estrategia   | tipo                    |   val_auc |   val_recall |   test_auc |   test_recall |   test_hard_auc |   test_hard_recall |   df40_auc |   df40_recall |   celeb_video_auc |   celeb_video_recall |
+|:--------------------|----------:|:--------------------------------------------------------------------------------------------------------------|:-------------|:------------------------|----------:|-------------:|-----------:|--------------:|----------------:|-------------------:|-----------:|--------------:|------------------:|---------------------:|
+| Top-2 Híbrido       |         2 | CLIP Robusto (s987) + ResNet Concat (s123)                                                                    | geometric    | Híbrido Espaço-Espectro |     98.91 |        93.42 |      91.94 |         67.24 |           78.58 |              55.04 |      85.4  |         80.72 |             70.25 |                99.12 |
+| Top-3 Campeão Geral |         3 | CLIP Robusto (s987) + CLIP Concat (s2025) + ResNet Concat (s123)                                              | geometric    | Híbrido Espaço-Espectro |     99.02 |        94.09 |      93.03 |         69.6  |           78.52 |              59.04 |      86.44 |         80.72 |             70.78 |                99.41 |
+| Top-4 Híbrido       |         4 | CLIP Robusto (s987) + CLIP Concat (s2025) + ResNet Concat (s123) + DINO Concat (s123)                         | mean         | Híbrido Espaço-Espectro |     99.48 |        96.47 |      94.14 |         74.34 |           76.76 |              61.94 |      86.15 |         82.95 |             74.4  |                95.29 |
+| Top-5 Campeões      |         5 | CLIP Robusto (s987) + DINO Robusto (s987) + ResNet Concat (s123) + DINO Concat (s123) + Xception Concat (s42) | mean         | Híbrido Espaço-Espectro |     99.58 |        96.56 |      93.06 |         72.33 |           77.98 |              59.72 |      84.05 |         78.02 |             73.69 |                94.41 |
+| Top-2 Espacial Puro |         2 | CLIP Robusto (s987) + DINO Robusto (s987)                                                                     | geometric    | Espacial Puro RGB       |     99.67 |        97.4  |      94    |         77.23 |           88.26 |              66.72 |      82    |         81.97 |             69.69 |                99.41 |
+| Top-3 Espacial Puro |         3 | CLIP + DINO + ResNet (s987)                                                                                   | geometric    | Espacial Puro RGB       |     99.64 |        97.49 |      93.5  |         75.4  |           87.55 |              65.55 |      79.76 |         79.44 |             70.84 |                99.71 |
+| Top-4 Espacial Puro |         4 | CLIP + DINO + ResNet + ViT (s987)                                                                             | geometric    | Espacial Puro RGB       |     99.54 |        96.85 |      92.8  |         72.68 |           86.9  |              63.39 |      79.23 |         77.71 |             70.68 |                99.12 |
+| Top-5 Espacial Puro |         5 | CLIP + DINO + ResNet + ViT + MobileNet (s987)                                                                 | stacking     | Espacial Puro RGB       |     99.66 |        97.89 |      93.26 |         75.65 |           86.68 |              64.67 |      80.33 |         76.74 |             70.79 |                94.12 |

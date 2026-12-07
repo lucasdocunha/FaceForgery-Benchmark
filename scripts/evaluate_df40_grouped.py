@@ -229,7 +229,8 @@ def main():
                 else:
                     inp = x
 
-                with torch.amp.autocast("cuda"):
+                amp_dtype = torch.bfloat16 if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32
+                with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                     for idx, lm in enumerate(loaded_models):
                         # Ajuste de canais se necessário
                         m_inp = inp[:, :lm["in_channels"]] if inp.shape[1] > lm["in_channels"] else inp

@@ -183,10 +183,13 @@ def evaluate_model_on_ffpp(
             else:
                 inp = x
 
-            with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
+            amp_dtype = torch.bfloat16 if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32
+            with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                 logits = model(inp)
 
             probs = torch.softmax(logits.float(), dim=-1)[:, 1].cpu().numpy()
+            if np.isnan(probs).any():
+                print(f"   ⚠️ AVISO: {int(np.isnan(probs).sum())} NaNs detectados em {checkpoint_path}")
             probs = np.nan_to_num(probs, nan=0.5)
             all_probs.extend(probs.tolist())
             all_labels.extend(y.numpy().tolist())
@@ -201,38 +204,56 @@ def evaluate_model_on_ffpp(
     })
 
     # Métricas Globais (Frame-level)
+    def _cls_metrics(yt: np.ndarray, yp: np.ndarray) -> dict[str, float]:
+        tp = int(((yt == 1) & (yp == 1)).sum())
+        fp = int(((yt == 0) & (yp == 1)).sum())
+        fn = int(((yt == 1) & (yp == 0)).sum())
+        tn = int(((yt == 0) & (yp == 0)).sum())
+        rec = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+        spec = tn / (tn + fp) if (tn + fp) > 0 else 0.0
+        prec = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+        f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
+        acc = (tp + tn) / max(len(yt), 1)
+        return {"acc": acc, "recall": rec, "specificity": spec, "precision": prec, "f1": f1}
+
     y_true = df_res["label"].to_numpy().astype(int)
     p = df_res["prob"].to_numpy()
     frame_auc = float(roc_auc_score(y_true, p))
     pred_05 = (p >= 0.5).astype(int)
-    acc_05 = float(accuracy_score(y_true, pred_05))
+    m_f05 = _cls_metrics(y_true, pred_05)
+    acc_05 = m_f05["acc"]
 
-    # Acurácia com threshold calibrado da validação original do MFFI
+    # Acurácia e Revocação com threshold calibrado da validação original do MFFI
     thresh = float(run.threshold)
     pred_thr = (p >= thresh).astype(int)
-    acc_calib = float(accuracy_score(y_true, pred_thr))
+    m_fcal = _cls_metrics(y_true, pred_thr)
+    acc_calib = m_fcal["acc"]
 
     # Métricas Globais de Vídeo (Video-level agregando por video_id e method)
     df_vid = df_res.groupby(["video_id", "method"]).agg({"label": "first", "prob": "mean"}).reset_index()
     vid_y = df_vid["label"].to_numpy().astype(int)
     vid_p = df_vid["prob"].to_numpy()
     video_auc = float(roc_auc_score(vid_y, vid_p))
+    m_vcal = _cls_metrics(vid_y, (vid_p >= thresh).astype(int))
+    m_v05 = _cls_metrics(vid_y, (vid_p >= 0.5).astype(int))
 
     # Desagregação por Método (Deepfakes vs Real, Face2Face vs Real, etc.)
     real_mask = df_res["label"] == 0
     p_real = df_res[real_mask]["prob"].to_numpy()
 
-    method_aucs = {}
+    method_aucs: Dict[str, float] = {}
+    method_recalls: Dict[str, float] = {}
     for m in ["Deepfakes", "Face2Face", "FaceSwap", "NeuralTextures"]:
         m_mask = df_res["method"] == m
         if m_mask.sum() > 0:
             p_fake = df_res[m_mask]["prob"].to_numpy()
             y_sub = np.concatenate([np.zeros(len(p_real)), np.ones(len(p_fake))])
             p_sub = np.concatenate([p_real, p_fake])
-            m_auc = float(roc_auc_score(y_sub, p_sub))
-            method_aucs[m] = m_auc
+            method_aucs[m] = float(roc_auc_score(y_sub, p_sub))
+            method_recalls[m] = float((p_fake >= thresh).mean())
         else:
             method_aucs[m] = np.nan
+            method_recalls[m] = np.nan
 
     return {
         "family": run.model_family,
@@ -243,11 +264,25 @@ def evaluate_model_on_ffpp(
         "frame_auc": frame_auc,
         "video_auc": video_auc,
         "acc_05": acc_05,
+        "recall_05": m_f05["recall"],
         "acc_calibrated": acc_calib,
+        "recall_calibrated": m_fcal["recall"],
+        "specificity_calibrated": m_fcal["specificity"],
+        "precision_calibrated": m_fcal["precision"],
+        "f1_calibrated": m_fcal["f1"],
+        "video_acc_calibrated": m_vcal["acc"],
+        "video_recall_calibrated": m_vcal["recall"],
+        "video_specificity_calibrated": m_vcal["specificity"],
+        "video_f1_calibrated": m_vcal["f1"],
+        "video_recall_05": m_v05["recall"],
         "auc_deepfakes": method_aucs.get("Deepfakes", np.nan),
         "auc_face2face": method_aucs.get("Face2Face", np.nan),
         "auc_faceswap": method_aucs.get("FaceSwap", np.nan),
         "auc_neuraltextures": method_aucs.get("NeuralTextures", np.nan),
+        "recall_deepfakes": method_recalls.get("Deepfakes", np.nan),
+        "recall_face2face": method_recalls.get("Face2Face", np.nan),
+        "recall_faceswap": method_recalls.get("FaceSwap", np.nan),
+        "recall_neuraltextures": method_recalls.get("NeuralTextures", np.nan),
     }
 
 
@@ -256,14 +291,16 @@ def main():
     parser.add_argument("--crops_dir", type=str, default="/media/ssd2/datasets/FaceForensics_crops")
     parser.add_argument("--test_csv", type=str, default="data/ffpp/test.csv")
     parser.add_argument("--models_root", type=str, default="/media/ssd2/lucas.ocunha/models-tcc")
-    parser.add_argument("--batch_size", type=int, default=64)
+    parser.add_argument("--batch_size", type=int, default=128)
     parser.add_argument("--num_workers", type=int, default=4)
+    parser.add_argument("--shard", type=int, default=0)
+    parser.add_argument("--total_shards", type=int, default=1)
     parser.add_argument("--out_csv", type=str, default="tables/benchmark_mffi_models_on_ffpp_test.csv")
     parser.add_argument("--out_md", type=str, default="tables/benchmark_mffi_models_on_ffpp_test.md")
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"🚀 Iniciando avaliação FaceForensics++ c23 no device: {device}")
+    print(f"🚀 Iniciando avaliação FaceForensics++ c23 (Shard {args.shard}/{args.total_shards}) no device: {device}")
 
     # Famílias e Modos principais do TCC
     models_roster = [
@@ -291,76 +328,77 @@ def main():
     ]
 
     all_seeds = [42, 123, 2024, 7, 2025]
-    results = []
     models_root = Path(args.models_root)
     crops_dir = Path(args.crops_dir)
     test_csv = Path(args.test_csv)
 
+    tasks = []
     for family, mode, regime in models_roster:
         for seed in all_seeds:
             ckpt_path = models_root / family / mode / regime / f"seed_{seed}" / "weights" / "best.pth"
-            if not ckpt_path.exists():
-                continue
+            if ckpt_path.exists():
+                tasks.append((family, mode, regime, seed, ckpt_path))
 
-            print(f"🔍 Avaliando {family.upper()} | Modo: {mode} | Regime: {regime} | Seed: {seed}...")
-            t0 = time.time()
-            try:
-                res = evaluate_model_on_ffpp(
-                    checkpoint_path=ckpt_path,
-                    csv_path=test_csv,
-                    crops_dir=crops_dir,
-                    device=device,
-                    batch_size=args.batch_size,
-                    num_workers=args.num_workers,
-                )
-                elapsed = time.time() - t0
-                print(f"   [✓] Frame AUC: {res['frame_auc']*100:.2f}% | Video AUC: {res['video_auc']*100:.2f}% | Acc: {res['acc_calibrated']*100:.2f}% ({elapsed:.1f}s)")
-                print(f"       DF: {res['auc_deepfakes']*100:.1f}% | F2F: {res['auc_face2face']*100:.1f}% | FS: {res['auc_faceswap']*100:.1f}% | NT: {res['auc_neuraltextures']*100:.1f}%")
-                results.append(res)
-                # Salva checkpoint intermediário do CSV
-                pd.DataFrame(results).to_csv(args.out_csv, index=False)
-            except Exception as e:
-                print(f"   ❌ Erro ao avaliar {family}/{mode}/seed_{seed}: {e}")
+    my_tasks = [t for i, t in enumerate(tasks) if i % args.total_shards == args.shard]
+    print(f"Total tarefas: {len(tasks)} | Neste shard: {len(my_tasks)}")
+
+    out_csv = Path(args.out_csv)
+    if args.total_shards > 1:
+        out_csv = out_csv.with_name(f"{out_csv.stem}_shard_{args.shard}.csv")
+
+    results = []
+    for idx, (family, mode, regime, seed, ckpt_path) in enumerate(my_tasks, 1):
+        print(f"[{idx}/{len(my_tasks)}] 🔍 Avaliando {family.upper()} | Modo: {mode} | Regime: {regime} | Seed: {seed}...")
+        t0 = time.time()
+        try:
+            res = evaluate_model_on_ffpp(
+                checkpoint_path=ckpt_path,
+                csv_path=test_csv,
+                crops_dir=crops_dir,
+                device=device,
+                batch_size=args.batch_size,
+                num_workers=args.num_workers,
+            )
+            elapsed = time.time() - t0
+            print(
+                f"   [✓] Frame AUC: {res['frame_auc']*100:.2f}% | Video AUC: {res['video_auc']*100:.2f}% | "
+                f"Recall(F/V): {res['recall_calibrated']*100:.2f}% / {res['video_recall_calibrated']*100:.2f}% | "
+                f"Acc: {res['acc_calibrated']*100:.2f}% ({elapsed:.1f}s)"
+            )
+            results.append(res)
+            out_csv.parent.mkdir(parents=True, exist_ok=True)
+            pd.DataFrame(results).to_csv(out_csv, index=False)
+        except Exception as e:
+            print(f"   ❌ Erro ao avaliar {family}/{mode}/seed_{seed}: {e}")
 
     df_out = pd.DataFrame(results)
-    Path(args.out_csv).parent.mkdir(parents=True, exist_ok=True)
-    df_out.to_csv(args.out_csv, index=False)
-    print(f"\n✅ Tabela de métricas salva em: {args.out_csv}")
+    out_csv.parent.mkdir(parents=True, exist_ok=True)
+    df_out.to_csv(out_csv, index=False)
+    print(f"\n✅ Tabela de métricas salva em: {out_csv}")
 
-    # Gerar Markdown formatado
-    df_display = df_out.copy()
-    pct_cols = [
-        "frame_auc", "video_auc", "acc_05", "acc_calibrated",
-        "auc_deepfakes", "auc_face2face", "auc_faceswap", "auc_neuraltextures"
-    ]
-    for col in pct_cols:
-        df_display[col] = df_display[col].apply(lambda x: f"{x*100:.2f}%" if pd.notnull(x) else "N/A")
-
-    df_display = df_display.rename(columns={
-        "family": "Família",
-        "mode": "Representação",
-        "regime": "Regime",
-        "seed": "Seed",
-        "val_threshold": "Thresh MFFI",
-        "frame_auc": "Frame AUC",
-        "video_auc": "Vídeo AUC",
-        "acc_calibrated": "Acurácia (Thresh)",
-        "auc_deepfakes": "AUC Deepfakes",
-        "auc_face2face": "AUC Face2Face",
-        "auc_faceswap": "AUC FaceSwap",
-        "auc_neuraltextures": "AUC NeuralTextures",
-    })
-    cols_order = [
-        "Família", "Representação", "Regime", "Frame AUC", "Vídeo AUC", "Acurácia (Thresh)",
-        "AUC Deepfakes", "AUC Face2Face", "AUC FaceSwap", "AUC NeuralTextures"
-    ]
-    md_table = df_display[cols_order].to_markdown(index=False)
-    with open(args.out_md, "w", encoding="utf-8") as f:
-        f.write("# Benchmark de Modelos Treinados no MFFI avaliados no FaceForensics++ c23 (Test Split)\n\n")
-        f.write(f"Total de amostras avaliadas: 21.000 (4.200 por método across original, Deepfakes, Face2Face, FaceSwap, NeuralTextures).\n\n")
-        f.write(md_table)
-        f.write("\n")
-    print(f"✅ Tabela Markdown salva em: {args.out_md}")
+    if args.total_shards == 1 and not df_out.empty:
+        df_display = df_out.copy()
+        pct_cols = [
+            "frame_auc", "video_auc", "acc_calibrated", "recall_calibrated", "video_recall_calibrated",
+            "auc_deepfakes", "auc_face2face", "auc_faceswap", "auc_neuraltextures",
+        ]
+        for col in pct_cols:
+            df_display[col] = df_display[col].apply(lambda x: f"{x*100:.2f}%" if pd.notnull(x) else "N/A")
+        df_display = df_display.rename(columns={
+            "family": "Família", "mode": "Representação", "regime": "Regime", "seed": "Seed",
+            "frame_auc": "Frame AUC", "video_auc": "Vídeo AUC", "acc_calibrated": "Acurácia",
+            "recall_calibrated": "Revocação (F)", "video_recall_calibrated": "Revocação (V)",
+            "auc_deepfakes": "AUC DF", "auc_face2face": "AUC F2F",
+            "auc_faceswap": "AUC FS", "auc_neuraltextures": "AUC NT",
+        })
+        cols_order = [
+            "Família", "Representação", "Regime", "Seed", "Frame AUC", "Vídeo AUC",
+            "Revocação (F)", "Revocação (V)", "Acurácia", "AUC DF", "AUC F2F", "AUC FS", "AUC NT",
+        ]
+        with open(args.out_md, "w", encoding="utf-8") as f:
+            f.write("# Benchmark de Modelos Treinados no MFFI avaliados no FaceForensics++ c23 (Test Split)\n\n")
+            f.write(df_display[cols_order].to_markdown(index=False) + "\n")
+        print(f"✅ Tabela Markdown salva em: {args.out_md}")
 
 
 if __name__ == "__main__":

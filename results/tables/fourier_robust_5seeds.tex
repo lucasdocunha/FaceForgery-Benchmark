@@ -1,23 +1,23 @@
-% Tabela consolidada: Data Augmentation Robusto no Domínio de Fourier (5 sementes)
+% Tabela consolidada: Data Augmentation Robusto no Domínio de Fourier (5 sementes, Test-Hard INTEGRAL 181.947 + Revocação)
 \begin{table*}[!t]
 \centering
-\caption{Resultados consolidados de treinamento com \textit{Data Augmentation} estocástica no domínio de Fourier (\texttt{finetune\_robust}, média $\pm$ desvio padrão em ROC-AUC \% sobre 5 sementes: 42, 123, 2024, 7, 2025). $\Delta$ indica a queda Test$-$Test-Hard (menor é melhor).}
+\caption{Resultados consolidados de treinamento com \textit{Data Augmentation} estocástica no domínio de Fourier (\texttt{finetune\_robust}, média $\pm$ desvio padrão sobre 5 sementes: 42, 123, 2024, 7, 2025). Test e Test-Hard avaliados na partição integral (181.947 imagens); reportam-se ROC-AUC (\%) e Revocação calibrada (\%, média nos 5 benchmarks). $\Delta$ indica a queda Test$-$Test-Hard em AUC.}
 \label{tab:fourier_robust_5seeds}
 \scriptsize\renewcommand{\arraystretch}{0.98}
-\setlength{\tabcolsep}{3.2pt}
-\begin{tabular}{@{}ll ccccccc@{}}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}ll cccccccc@{}}
 \toprule
-Arquitetura & Representação (Early Fusion + DA) & Test & Test-Hard & $\Delta$ & DF-40 & Celeb-DF V. & FF++ V. & Média~5 \\
+Arquitetura & Representação (Early Fusion + DA) & Test & Test-Hard (182k) & $\Delta$ & DF-40 & Celeb-DF V. & FF++ V. & Média~5 AUC & Média~5 Revoc. \\
 \midrule
-CLIP ViT-B/16 & RGB + FFT Mag (4ch) & 86,73 $\pm$ 0,73 & 81,42 $\pm$ 0,70 & 5,31 $\pm$ 0,84 & 77,94 $\pm$ 1,91 & 58,05 $\pm$ 3,14 & 69,22 $\pm$ 0,83 & 74,67 $\pm$ 0,74 \\
-DINOv3 ConvNeXt-Base & RGB + FFT Mag (4ch) & 87,36 $\pm$ 1,23 & 76,99 $\pm$ 1,39 & 10,37 $\pm$ 0,88 & 70,72 $\pm$ 2,71 & 70,29 $\pm$ 3,44 & 64,23 $\pm$ 2,27 & 73,92 $\pm$ 1,55 \\
-ResNet-18 & RGB + FFT Mag (4ch) & 83,00 $\pm$ 0,60 & 74,81 $\pm$ 0,62 & 8,19 $\pm$ 0,57 & 68,72 $\pm$ 1,61 & 60,42 $\pm$ 1,25 & 64,78 $\pm$ 1,08 & 70,35 $\pm$ 0,59 \\
-Xception & RGB + FFT Mag (4ch) & 73,97 $\pm$ 0,87 & 67,87 $\pm$ 0,68 & 6,10 $\pm$ 0,31 & 68,66 $\pm$ 1,32 & 56,67 $\pm$ 1,76 & 61,18 $\pm$ 0,38 & 65,67 $\pm$ 0,50 \\
+CLIP ViT-B/16 & RGB + FFT Mag (4ch) & 86,73 $\pm$ 0,73 & 80,82 $\pm$ 0,54 & 5,91 $\pm$ 0,70 & 77,94 $\pm$ 1,91 & 58,00 $\pm$ 3,16 & 69,25 $\pm$ 0,81 & 74,55 $\pm$ 0,75 & 77,89 $\pm$ 3,20 \\
+DINOv3 ConvNeXt-Base & RGB + FFT Mag (4ch) & 87,36 $\pm$ 1,23 & 78,31 $\pm$ 1,39 & 9,04 $\pm$ 0,84 & 70,72 $\pm$ 2,71 & 70,28 $\pm$ 3,52 & 64,24 $\pm$ 2,27 & 74,18 $\pm$ 1,57 & 81,56 $\pm$ 3,24 \\
+ResNet-18 & RGB + FFT Mag (4ch) & 83,00 $\pm$ 0,60 & 75,98 $\pm$ 0,39 & 7,02 $\pm$ 0,51 & 68,72 $\pm$ 1,61 & 60,20 $\pm$ 1,26 & 64,67 $\pm$ 1,09 & 70,51 $\pm$ 0,54 & 75,08 $\pm$ 2,24 \\
+Xception & RGB + FFT Mag (4ch) & 73,97 $\pm$ 0,87 & 68,42 $\pm$ 0,64 & 5,55 $\pm$ 0,45 & 68,66 $\pm$ 1,32 & 56,99 $\pm$ 1,75 & 61,25 $\pm$ 0,34 & 65,86 $\pm$ 0,46 & 87,41 $\pm$ 0,85 \\
 \midrule
-DINOv3 ConvNeXt-Base & RGB + SRM + FFT Mag (7ch) & 84,72 $\pm$ 0,63 & 74,24 $\pm$ 1,37 & 10,48 $\pm$ 1,04 & 68,19 $\pm$ 2,79 & 71,09 $\pm$ 2,75 & 63,46 $\pm$ 2,64 & 72,34 $\pm$ 1,53 \\
-DINOv3 ConvNeXt-Base & RGB + SRM + Fourier All (9ch) & 77,27 $\pm$ 0,88 & 68,59 $\pm$ 0,54 & 8,69 $\pm$ 0,62 & 58,56 $\pm$ 3,05 & 65,94 $\pm$ 5,65 & 67,56 $\pm$ 1,02 & 67,58 $\pm$ 1,59 \\
-DINOv3 ConvNeXt-Base & SRM + Fourier All (6ch, s/ RGB) & 68,49 $\pm$ 0,47 & 58,37 $\pm$ 0,51 & 10,11 $\pm$ 0,40 & 54,45 $\pm$ 4,21 & 66,04 $\pm$ 2,35 & 64,63 $\pm$ 1,11 & 62,40 $\pm$ 1,26 \\
-DINOv3 ConvNeXt-Base & FFT Mag (1ch) & 61,17 $\pm$ 10,09 & 53,22 $\pm$ 4,06 & 7,95 $\pm$ 6,06 & 52,86 $\pm$ 4,02 & 52,91 $\pm$ 4,78 & 54,07 $\pm$ 2,87 & 54,85 $\pm$ 4,10 \\
+DINOv3 ConvNeXt-Base & RGB + SRM + FFT Mag (7ch) & 84,72 $\pm$ 0,63 & 75,36 $\pm$ 1,29 & 9,36 $\pm$ 0,94 & 68,19 $\pm$ 2,79 & 70,88 $\pm$ 2,71 & 63,65 $\pm$ 2,65 & 72,56 $\pm$ 1,51 & 80,66 $\pm$ 0,97 \\
+DINOv3 ConvNeXt-Base & RGB + SRM + Fourier All (9ch) & 77,27 $\pm$ 0,88 & 70,38 $\pm$ 0,56 & 6,90 $\pm$ 0,58 & 58,56 $\pm$ 3,05 & 66,07 $\pm$ 5,61 & 67,58 $\pm$ 1,02 & 67,97 $\pm$ 1,55 & 82,55 $\pm$ 1,68 \\
+DINOv3 ConvNeXt-Base & SRM + Fourier All (6ch, s/ RGB) & 68,49 $\pm$ 0,47 & 59,11 $\pm$ 0,34 & 9,37 $\pm$ 0,25 & 54,45 $\pm$ 4,21 & 66,10 $\pm$ 2,30 & 64,54 $\pm$ 1,08 & 62,54 $\pm$ 1,30 & 90,41 $\pm$ 0,84 \\
+DINOv3 ConvNeXt-Base & FFT Mag (1ch) & 61,17 $\pm$ 10,09 & 54,70 $\pm$ 4,30 & 6,47 $\pm$ 5,82 & 52,86 $\pm$ 4,02 & 53,28 $\pm$ 3,52 & 53,50 $\pm$ 3,23 & 55,10 $\pm$ 4,11 & 97,05 $\pm$ 3,14 \\
 \bottomrule
 \end{tabular}
 \end{table*}

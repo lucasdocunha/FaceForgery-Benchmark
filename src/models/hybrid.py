@@ -110,7 +110,7 @@ def build(config) -> nn.Module:
         "base": "convnext_base.dinov3_lvd1689m",
         "large": "convnext_large.dinov3_lvd1689m",
     }
-    pretrained = config.regime == "finetune"
+    pretrained = config.regime.startswith("finetune")
     if pretrained and not config.allow_pretrained:
         raise ValueError("External pretrained DINO weights are disabled")
     backbone = timm.create_model(names[config.model_size], pretrained=pretrained, num_classes=0)

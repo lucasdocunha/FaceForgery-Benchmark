@@ -157,7 +157,8 @@ def evaluate_dataset(
     with torch.no_grad():
         for bx, by, _ in loader:
             bx = bx.to(device, non_blocking=True)
-            with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
+            amp_dtype = torch.bfloat16 if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32
+            with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                 logits = model(bx)
             probs = torch.softmax(logits.float(), dim=-1)[:, 1].cpu().numpy()
             probs = np.nan_to_num(probs, nan=0.5)

@@ -67,7 +67,7 @@ def unfreeze_last_blocks(model: nn.Module, last_n_blocks: int = 3) -> None:
 
 
 def build(config) -> nn.Module:
-    return mobilenet(2, config.in_channels, config.regime == "finetune",
+    return mobilenet(2, config.in_channels, config.regime.startswith("finetune"),
                      config.variant, config.dropout, config.allow_pretrained)
 
 

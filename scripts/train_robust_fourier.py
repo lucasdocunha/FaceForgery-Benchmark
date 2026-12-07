@@ -416,7 +416,8 @@ def eval_celeb_df(model, family, fourier_mode, output_dir, image_size, batch_siz
     with torch.no_grad():
         for batch in loader:
             x, y = batch[0].to(device), batch[1]
-            with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
+            amp_dtype = torch.bfloat16 if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32
+            with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                 logits = model(x)
             probs = torch.softmax(logits.float(), dim=-1)[:, 1].cpu().numpy()
             y_trues.extend(y.numpy().tolist())
@@ -461,7 +462,8 @@ def eval_ffpp(model, family, fourier_mode, output_dir, image_size, batch_size, n
     with torch.no_grad():
         for batch in loader:
             x, y = batch[0].to(device), batch[1]
-            with torch.amp.autocast("cuda", enabled=device.type == "cuda"):
+            amp_dtype = torch.bfloat16 if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32
+            with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                 logits = model(x)
             probs = torch.softmax(logits.float(), dim=-1)[:, 1].cpu().numpy()
             y_trues.extend(y.numpy().tolist())

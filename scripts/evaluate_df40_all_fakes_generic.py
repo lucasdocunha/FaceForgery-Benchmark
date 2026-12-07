@@ -287,7 +287,8 @@ def main():
                 else:
                     inp = x
 
-                with torch.amp.autocast("cuda"):
+                amp_dtype = torch.bfloat16 if (device.type == "cuda" and torch.cuda.is_bf16_supported()) else torch.float32
+                with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=device.type == "cuda"):
                     logits = model(inp)
                 probs = torch.softmax(logits.float(), dim=-1)[:, 1]
                 n_detected_thresh += (probs >= threshold).sum().item()

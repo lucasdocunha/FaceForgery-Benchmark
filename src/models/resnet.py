@@ -57,7 +57,7 @@ def unfreeze_last_blocks(model: nn.Module, train_layer3: bool = False) -> None:
 
 
 def build(config) -> nn.Module:
-    return resnet(2, config.regime == "finetune", config.architecture,
+    return resnet(2, config.regime.startswith("finetune"), config.architecture,
                   config.dropout, config.in_channels, config.allow_pretrained)
 
 

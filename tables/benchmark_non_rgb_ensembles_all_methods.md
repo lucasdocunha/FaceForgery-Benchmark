@@ -1,98 +1,60 @@
-# Benchmark de Ensembles SEM RGB Normal (Apenas SRM e Fourier Concat)
+# Benchmark Exaustivo — Ensembles SRM & Fourier Concat (AUC e Revocação)
 
-**Premissa da Avaliação:** Remoção total do modo espacial comum (`none` / RGB normal de 3 canais). Todos os modelos integrantes operam exclusivamente sobre **representações físicas de domínio alternativo**:
-1. **Resíduos Forenses de Ruído Esteganográfico (SRM - 6 canais):** Filtros de alta frequência que extraem padrões de ruído de sensor e interpolação residual.
-2. **Espectro de Frequência de Fourier (`concat` - 4 canais):** Concatenação da magnitude 2D centrada da FFT em escala logarítmica.
-
-**Ambiente de Execução:** Workstation Local `sicret2`  
-**Modelos Não-RGB Integrantes (Campeões por Val AUC):**
-* `DINO SRM (dino/srm/finetune_robust/s123)`
-* `CLIP SRM (clip/srm/finetune_robust/s2024)`
-* `ResNet Concat (resnet/concat/finetune/s123)`
-* `MobileNet SRM (mobilenet/srm/finetune_robust/s7)`
-* `ViT SRM (vit/srm/finetune_robust/s123)`
-* `DINO Concat (dino/concat/finetune/s123)`
-* `CLIP Concat (clip/concat/finetune/s2025)`
-* `Xception Concat (xception/concat/finetune/s42)`
-
----
-
-## 🏆 Quadro de Campeões: Quem Ganhou SEM RGB Normal?
-
-| Benchmark | Comitê Vencedor (Sem RGB Normal) | Estratégia Campeã | AUC (%) | Ganho vs. Comitê com RGB Normal |
-| :--- | :--- | :---: | :---: | :--- |
-| **Celeb-DF v2 (Vídeo AUC H.264)** | **Top-4 Não-RGB (DINO SRM + CLIP SRM + ResNet Concat + MobileNet SRM)** | **`geometric`** | **78,23%** 🟡 | **+3,44%** de ganho (saltou de 74,79% para **78,23%**) |
-| **Test Difícil (Test-D 14 Corrupções)** | **Top-2 Não-RGB (DINO SRM + CLIP SRM)** | **`geometric`** | **87,34%** 🟡 | **+3,42%** de ganho (saltou de 83,92% para **87,34%**) |
-| **DF-40 (40 Novos Geradores)** | **Top-3 Não-RGB (DINO SRM + CLIP SRM + ResNet Concat)** | **`geometric`** | **86,40%** 🟡 | Empate técnico no teto de generalização (**86,40%**) |
-| **Teste Limpo (FF++ c23)** | **Top-3 Não-RGB (DINO SRM + CLIP SRM + ResNet Concat)** | **`stacking`** | **93,84%** 🟡 | Mantém estabilidade in-distribution (93,84%) |
-| **Validação (FF++ Val)** | **Top-3 e Top-4 Não-RGB** | **`optimal_weights`** | **99,72%** 🟡 | Mínima perda de validação com regularização física |
-
----
-
-## 📊 Tabela Consolidada: Comitês Não-RGB (SRM + Fourier Concat)
-
-| Comitê | K | Estratégia de Fusão | Val AUC (%) | Test Limpo AUC (%) | Test Difícil AUC (%) | DF-40 AUC (%) | Celeb-DF Vídeo AUC (%) |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Top-2 Não-RGB** | 2 | `mean` | 99,59 | 93,10 | 86,35 | 84,06 | 74,84 |
-| *(DINO SRM +* | 2 | `geometric` | 99,65 | 93,51 | **87,34** 🟡 | 84,62 | 76,37 |
-| *CLIP SRM)* | 2 | `harmonic` | 99,54 | 93,07 | 87,17 | 84,40 | 76,66 |
-| | 2 | `max` | 99,35 | 92,56 | 85,67 | 83,59 | 70,13 |
-| | 2 | `weighted` | 99,60 | 93,12 | 86,36 | 84,05 | 74,89 |
-| | 2 | `optimal_weights` | 99,68 | 93,29 | 86,54 | 83,33 | 76,21 |
-| | 2 | `stacking` | 99,68 | 93,28 | 86,52 | 83,41 | 76,14 |
-| | 2 | `majority` | 98,66 | 87,02 | 80,10 | 79,31 | 71,94 |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Top-3 Não-RGB** | 3 | `mean` | 99,59 | 93,52 | 82,05 | 85,51 | 75,30 |
-| *(DINO SRM + CLIP SRM +* | 3 | `geometric` | 99,60 | 93,62 | 82,21 | **86,40** 🟡 | 76,47 |
-| *ResNet Concat FFT)* | 3 | `harmonic` | 99,09 | 91,07 | 78,99 | 85,09 | 76,73 |
-| | 3 | `max` | 98,81 | 92,13 | 75,01 | 83,41 | 64,63 |
-| | 3 | `weighted` | 99,61 | 93,58 | 82,33 | 85,54 | 75,33 |
-| | 3 | `optimal_weights` | 99,72 | 93,83 | 85,04 | 83,92 | 76,41 |
-| | 3 | `stacking` | 99,71 | **93,84** 🟡 | 84,18 | 84,48 | 76,27 |
-| | 3 | `majority` | 99,13 | 90,24 | 78,88 | 82,80 | 72,51 |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Top-4 Não-RGB** | 4 | `mean` | 99,57 | 92,78 | 81,58 | 84,66 | 77,91 |
-| *(DINO SRM + CLIP SRM +* | 4 | `geometric` | 99,59 | 93,39 | 82,39 | 86,05 | **78,23** 🟡 |
-| *ResNet Concat +* | 4 | `harmonic` | 99,07 | 90,93 | 78,85 | 84,96 | 77,94 |
-| *MobileNet SRM)* | 4 | `max` | 98,79 | 91,51 | 74,81 | 82,59 | 65,25 |
-| | 4 | `weighted` | 99,58 | 92,87 | 81,78 | 84,70 | 77,80 |
-| | 4 | `optimal_weights` | 99,72 | 93,83 | 85,04 | 83,92 | 76,39 |
-| | 4 | `stacking` | 99,71 | 93,55 | 83,85 | 84,09 | 77,14 |
-| | 4 | `majority` | 99,18 | 90,53 | 79,47 | 83,06 | 74,20 |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Top-5 Não-RGB** | 5 | `mean` | 99,50 | 92,33 | 82,10 | 84,18 | 75,29 |
-| *(Top-4 +* | 5 | `geometric` | 99,53 | 92,94 | 82,86 | 86,06 | 75,74 |
-| *ViT SRM)* | 5 | `harmonic` | 98,99 | 90,61 | 78,62 | 85,18 | 75,77 |
-| | 5 | `max` | 98,78 | 91,36 | 74,95 | 82,46 | 65,13 |
-| | 5 | `weighted` | 99,53 | 92,44 | 82,25 | 84,26 | 75,40 |
-| | 5 | `optimal_weights` | 99,72 | 93,83 | 85,02 | 83,93 | 76,39 |
-| | 5 | `stacking` | 99,71 | 93,53 | 83,89 | 84,08 | 77,07 |
-| | 5 | `majority` | 99,15 | 90,35 | 80,13 | 82,72 | 72,53 |
-
----
-
-## 🔬 Comparativo de Controle: Apenas Espectro de Fourier Concat
-*(Sem SRM e Sem RGB Normal — avaliando a sinergia puramente espectral de Fourier)*
-
-| Comitê Fourier Concat | K | Estratégia de Fusão | Val AUC (%) | Test Limpo AUC (%) | Test Difícil AUC (%) | DF-40 AUC (%) | Celeb-DF Vídeo AUC (%) |
-| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Top-2 Fourier** | 2 | `mean` | 98,79 | 91,04 | 68,34 | 80,91 | 71,20 |
-| *(DINO Concat +* | 2 | `geometric` | 98,85 | 90,97 | 67,86 | 80,64 | 71,58 |
-| *ResNet Concat)* | 2 | `stacking` | 98,94 | 91,38 | 68,61 | 80,48 | 71,42 |
-| **Top-3 Fourier** | 3 | `mean` | 99,03 | 92,95 | 70,10 | 84,00 | 73,05 |
-| *(Top-2 +* | 3 | `geometric` | 99,09 | 92,80 | 69,63 | 83,01 | 72,98 |
-| *CLIP Concat)* | 3 | `stacking` | 99,13 | 93,04 | 70,19 | 83,06 | 73,03 |
-| **Top-4 Fourier** | 4 | `mean` | 98,54 | 91,59 | 68,75 | 84,00 | 72,19 |
-| *(Top-3 +* | 4 | `geometric` | 98,55 | 91,64 | 68,13 | 82,82 | 72,29 |
-| *Xception Concat)* | 4 | `stacking` | 99,07 | 92,84 | 69,83 | 83,15 | 73,01 |
-
----
-
-### 💡 Principais Descobertas Científicas (Sem RGB Normal):
-
-1. **SRM Dispara no Celeb-DF v2 (78,23% de Vídeo AUC):**
-   * Ao remover o RGB normal e utilizar os resíduos esteganográficos SRM associados à FFT, o ensemble quebrou o teto histórico do Celeb-DF, saltando de **74,79%** para **78,23%**. As manipulações sutis do DeepFaceLab em H.264 deixam perturbações drásticas no ruído de alta frequência que o RGB normal ignorava.
-2. **Resiliência Máxima a Corrupções (87,34% no Test-D):**
-   * O par **DINO SRM + CLIP SRM com média geométrica** bateu **87,34% de AUC no Teste Difícil**, provando que filtros de resíduos são imunes a distorções estéticas do RGB.
-3. **Média Geométrica (`geometric`) se Torna a Estratégia Soberana:**
-   * Nos modelos não-RGB, a fusão por média geométrica ganhou em praticamente todos os comitês e benchmarks, pois a concordância entre resíduos de ruído e harmônicos de Fourier só ocorre quando há fraude real, eliminando quase 100% dos falsos positivos.
+| Comitê                                                                             |   K | Estratégia      |   threshold_val |   val_auc |   val_recall |   test_auc |   test_recall |   test_d_auc |   test_d_recall |   celeb_frame_auc |   celeb_frame_recall |   celeb_video_auc |   celeb_video_recall |   df40_auc |   df40_recall |
+|:-----------------------------------------------------------------------------------|----:|:----------------|----------------:|----------:|-------------:|-----------:|--------------:|-------------:|----------------:|------------------:|---------------------:|------------------:|---------------------:|-----------:|--------------:|
+| Top-2 Não-RGB (DINO SRM + CLIP SRM)                                                |   2 | mean            |        0.478259 |     99.59 |        96.72 |      93.1  |         70.75 |        86.35 |           59.32 |             70.88 |                70.08 |             74.84 |                72.06 |      84.06 |         73.34 |
+| Top-2 Não-RGB (DINO SRM + CLIP SRM)                                                |   2 | geometric       |        0.141086 |     99.65 |        97.06 |      93.51 |         75.37 |        87.34 |           64.88 |             72.71 |                86.76 |             76.37 |                96.18 |      84.62 |         80.88 |
+| Top-2 Não-RGB (DINO SRM + CLIP SRM)                                                |   2 | harmonic        |        0.076636 |     99.54 |        96.51 |      93.07 |         74.71 |        87.17 |           64.28 |             73.05 |                87.59 |             76.66 |                98.53 |      84.4  |         80.41 |
+| Top-2 Não-RGB (DINO SRM + CLIP SRM)                                                |   2 | max             |        0.826712 |     99.35 |        96.73 |      92.56 |         70.5  |        85.67 |           59.33 |             66.07 |                63.9  |             70.13 |                46.47 |      83.59 |         72.02 |
+| Top-2 Não-RGB (DINO SRM + CLIP SRM)                                                |   2 | weighted        |        0.494132 |     99.6  |        96.22 |      93.12 |         69    |        86.36 |           57.01 |             70.94 |                68.31 |             74.89 |                69.71 |      84.05 |         71.42 |
+| Top-2 Não-RGB (DINO SRM + CLIP SRM)                                                |   2 | optimal_weights |        0.30465  |     99.68 |        97.79 |      93.29 |         75.69 |        86.54 |           63.39 |             71.84 |                79.33 |             76.21 |                85.29 |      83.33 |         77.86 |
+| Top-2 Não-RGB (DINO SRM + CLIP SRM)                                                |   2 | stacking        |        0.420715 |     99.68 |        97.77 |      93.28 |         75.45 |        86.52 |           63.13 |             71.8  |                78.8  |             76.14 |                83.82 |      83.41 |         77.6  |
+| Top-2 Não-RGB (DINO SRM + CLIP SRM)                                                |   2 | majority        |        0.5      |     98.66 |        98.3  |      87.02 |         78.68 |        80.1  |           68.8  |             67.67 |                81.27 |             71.94 |                82.35 |      79.31 |         81.68 |
+| Top-3 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat)                                |   3 | mean            |        0.503327 |     99.59 |        96.75 |      93.52 |         70.9  |        82.05 |           58.75 |             71.19 |                83.69 |             75.3  |                88.53 |      85.51 |         76.09 |
+| Top-3 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat)                                |   3 | geometric       |        0.146292 |     99.6  |        96.74 |      93.62 |         72.9  |        82.21 |           60.36 |             72.7  |                94.2  |             76.47 |               100    |      86.4  |         81.15 |
+| Top-3 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat)                                |   3 | harmonic        |        0.045876 |     99.09 |        95.46 |      91.07 |         71.14 |        78.99 |           58.75 |             72.9  |                94.53 |             76.73 |               100    |      85.09 |         80.72 |
+| Top-3 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat)                                |   3 | max             |        0.996235 |     98.81 |        93.83 |      92.13 |         67.64 |        75.01 |           57.86 |             63.49 |                89.96 |             64.63 |                66.18 |      83.41 |         75.99 |
+| Top-3 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat)                                |   3 | weighted        |        0.494487 |     99.61 |        96.84 |      93.58 |         71.23 |        82.33 |           59.09 |             71.25 |                83.88 |             75.33 |                89.12 |      85.54 |         76.48 |
+| Top-3 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat)                                |   3 | optimal_weights |        0.330482 |     99.72 |        97.66 |      93.83 |         74.97 |        85.04 |           62.54 |             72    |                81.33 |             76.41 |                87.65 |      83.92 |         77.19 |
+| Top-3 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat)                                |   3 | stacking        |        0.655089 |     99.71 |        97.27 |      93.84 |         72.54 |        84.18 |           59.98 |             71.98 |                78.86 |             76.27 |                83.53 |      84.48 |         75.11 |
+| Top-3 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat)                                |   3 | majority        |        0.666667 |     99.13 |        96.64 |      90.24 |         70.66 |        78.88 |           58.65 |             68.07 |                79.65 |             72.51 |                82.06 |      82.8  |         75.26 |
+| Top-4 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM)                |   4 | mean            |        0.500471 |     99.57 |        96.65 |      92.78 |         72.08 |        81.58 |           61.23 |             73.26 |                92.02 |             77.91 |                97.65 |      84.66 |         79.05 |
+| Top-4 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM)                |   4 | geometric       |        0.17163  |     99.59 |        96.87 |      93.39 |         73.6  |        82.39 |           62.03 |             74.07 |                96.43 |             78.23 |               100    |      86.05 |         82.22 |
+| Top-4 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM)                |   4 | harmonic        |        0.045342 |     99.07 |        95.73 |      90.93 |         72.15 |        78.85 |           60.31 |             73.86 |                96.43 |             77.94 |               100    |      84.96 |         82.06 |
+| Top-4 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM)                |   4 | max             |        0.997527 |     98.79 |        93.73 |      91.51 |         68.97 |        74.81 |           58.97 |             63.71 |                89.63 |             65.25 |                62.06 |      82.59 |         76.05 |
+| Top-4 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM)                |   4 | weighted        |        0.491092 |     99.58 |        96.9  |      92.87 |         72.72 |        81.78 |           61.66 |             73.21 |                91.82 |             77.8  |                97.94 |      84.7  |         79.29 |
+| Top-4 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM)                |   4 | optimal_weights |        0.330989 |     99.72 |        97.67 |      93.83 |         75.01 |        85.04 |           62.58 |             72    |                81.35 |             76.39 |                87.65 |      83.92 |         77.24 |
+| Top-4 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM)                |   4 | stacking        |        0.549154 |     99.71 |        97.59 |      93.55 |         74.33 |        83.85 |           62.37 |             72.86 |                85.59 |             77.14 |                92.35 |      84.09 |         77.83 |
+| Top-4 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM)                |   4 | majority        |        0.5      |     99.18 |        97.93 |      90.53 |         78.78 |        79.47 |           69.51 |             70.28 |                96.43 |             74.2  |                99.41 |      83.06 |         84.85 |
+| Top-5 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM + VIT SRM)      |   5 | mean            |        0.46218  |     99.5  |        96.3  |      92.33 |         71.44 |        82.1  |           61.31 |             71.11 |                91.31 |             75.29 |                95.88 |      84.18 |         79.58 |
+| Top-5 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM + VIT SRM)      |   5 | geometric       |        0.16842  |     99.53 |        96.54 |      92.94 |         72.41 |        82.86 |           61.74 |             72.07 |                96.04 |             75.74 |               100    |      86.06 |         82.15 |
+| Top-5 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM + VIT SRM)      |   5 | harmonic        |        0.037766 |     98.99 |        95.45 |      90.61 |         71.66 |        78.62 |           61    |             72.19 |                96.76 |             75.77 |               100    |      85.18 |         82.64 |
+| Top-5 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM + VIT SRM)      |   5 | max             |        0.997527 |     98.78 |        93.73 |      91.36 |         68.98 |        74.95 |           58.98 |             63.71 |                89.63 |             65.13 |                62.06 |      82.46 |         76.05 |
+| Top-5 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM + VIT SRM)      |   5 | weighted        |        0.4507   |     99.53 |        96.65 |      92.44 |         72.38 |        82.25 |           62.23 |             71.24 |                91.82 |             75.4  |                96.76 |      84.26 |         80.23 |
+| Top-5 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM + VIT SRM)      |   5 | optimal_weights |        0.332809 |     99.72 |        97.65 |      93.83 |         74.89 |        85.02 |           62.44 |             72    |                81.29 |             76.39 |                87.35 |      83.93 |         77.09 |
+| Top-5 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM + VIT SRM)      |   5 | stacking        |        0.534988 |     99.71 |        97.64 |      93.53 |         74.56 |        83.89 |           62.63 |             72.8  |                86.06 |             77.07 |                93.24 |      84.08 |         78.28 |
+| Top-5 Não-RGB (DINO SRM + CLIP SRM + RESNET Concat + MOBILENET SRM + VIT SRM)      |   5 | majority        |        0.6      |     99.15 |        94.84 |      90.35 |         68.12 |        80.13 |           57.67 |             69.02 |                84.82 |             72.53 |                86.76 |      82.72 |         75.92 |
+| Top-2 Fourier Concat (DINO Concat + RESNET Concat)                                 |   2 | mean            |        0.505349 |     98.79 |        94.16 |      91.04 |         68.42 |        68.34 |           57.07 |             66.91 |                84.69 |             71.2  |                96.18 |      80.91 |         75.52 |
+| Top-2 Fourier Concat (DINO Concat + RESNET Concat)                                 |   2 | geometric       |        0.125994 |     98.85 |        94.83 |      90.97 |         70.95 |        67.86 |           59.01 |             67.07 |                83.88 |             71.58 |                99.71 |      80.64 |         76.46 |
+| Top-2 Fourier Concat (DINO Concat + RESNET Concat)                                 |   2 | harmonic        |        0.036153 |     98.66 |        94.83 |      90.2  |         71.43 |        67.42 |           59.63 |             67.2  |                83.37 |             71.71 |                99.71 |      80.23 |         76.56 |
+| Top-2 Fourier Concat (DINO Concat + RESNET Concat)                                 |   2 | max             |        0.962391 |     97.8  |        95.67 |      90.09 |         72.3  |        69.02 |           61.66 |             63.28 |                93.84 |             64.21 |                75.88 |      81.54 |         81.73 |
+| Top-2 Fourier Concat (DINO Concat + RESNET Concat)                                 |   2 | weighted        |        0.496592 |     98.88 |        95.48 |      91.21 |         70.93 |        68.43 |           58.47 |             66.88 |                83.24 |             71.23 |                96.18 |      80.77 |         76.53 |
+| Top-2 Fourier Concat (DINO Concat + RESNET Concat)                                 |   2 | optimal_weights |        0.261487 |     98.96 |        96.17 |      91.45 |         74.52 |        68.68 |           60.91 |             66.77 |                82.39 |             71.5  |                98.24 |      80.4  |         77.97 |
+| Top-2 Fourier Concat (DINO Concat + RESNET Concat)                                 |   2 | stacking        |        0.309849 |     98.94 |        96.1  |      91.38 |         74.02 |        68.61 |           60.47 |             66.75 |                82.33 |             71.42 |                97.65 |      80.48 |         77.78 |
+| Top-2 Fourier Concat (DINO Concat + RESNET Concat)                                 |   2 | majority        |        1        |     97.33 |        90.84 |      86.27 |         60.08 |        64.57 |           49.66 |             61.71 |                75.76 |             63.88 |                81.76 |      77.36 |         69.06 |
+| Top-3 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat)                   |   3 | mean            |        0.65712  |     99.03 |        95.17 |      92.95 |         70.32 |        70.1  |           60.33 |             67.44 |                86.92 |             73.05 |                87.35 |      84    |         79.29 |
+| Top-3 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat)                   |   3 | geometric       |        0.185781 |     99.09 |        95.17 |      92.8  |         71.3  |        69.63 |           60.48 |             67.72 |                84.33 |             72.98 |                99.71 |      83.01 |         77.13 |
+| Top-3 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat)                   |   3 | harmonic        |        0.032017 |     98.76 |        94.95 |      90.8  |         71.4  |        68.31 |           60.65 |             67.85 |                82.55 |             72.71 |                99.71 |      81.55 |         76.38 |
+| Top-3 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat)                   |   3 | max             |        0.999974 |     97.56 |        91.36 |      92.46 |         74.88 |        72.27 |           70.49 |             63.64 |                85.94 |             65.5  |                45    |      82.99 |         80.3  |
+| Top-3 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat)                   |   3 | weighted        |        0.656655 |     99.08 |        94.86 |      92.97 |         69.21 |        70.08 |           58.18 |             67.6  |                83.18 |             73.05 |                87.65 |      83.71 |         76.02 |
+| Top-3 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat)                   |   3 | optimal_weights |        0.310912 |     99.16 |        96.53 |      92.97 |         75.65 |        70.12 |           62.27 |             67.5  |                84.06 |             72.48 |                98.24 |      82.62 |         78.93 |
+| Top-3 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat)                   |   3 | stacking        |        0.486166 |     99.13 |        96.2  |      93.04 |         74.08 |        70.19 |           60.94 |             67.47 |                83.31 |             73.03 |                95    |      83.06 |         78.14 |
+| Top-3 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat)                   |   3 | majority        |        0.666667 |     98.26 |        96.86 |      90.92 |         77.09 |        67.98 |           65.49 |             63.63 |                90.47 |             65.66 |                97.35 |      81.68 |         84.55 |
+| Top-4 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat + XCEPTION Concat) |   4 | mean            |        0.54877  |     98.54 |        94.97 |      91.59 |         73.27 |        68.75 |           61.67 |             66.21 |                89.82 |             72.19 |                98.24 |      84    |         81.97 |
+| Top-4 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat + XCEPTION Concat) |   4 | geometric       |        0.213031 |     98.55 |        93.56 |      91.64 |         70.22 |        68.13 |           59.18 |             66.75 |                87.53 |             72.29 |                99.71 |      82.82 |         77.06 |
+| Top-4 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat + XCEPTION Concat) |   4 | harmonic        |        0.031901 |     97.69 |        92.39 |      88.86 |         69.22 |        66.51 |           58.17 |             66.87 |                84.47 |             72.04 |                99.71 |      80.46 |         74.36 |
+| Top-4 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat + XCEPTION Concat) |   4 | max             |        0.999983 |     97.14 |        90.94 |      91.16 |         75.06 |        71.66 |           70.26 |             62.96 |                86.69 |             65.17 |                42.94 |      82.58 |         80.38 |
+| Top-4 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat + XCEPTION Concat) |   4 | weighted        |        0.543816 |     98.74 |        96.31 |      92.05 |         75.43 |        69.05 |           63.38 |             66.52 |                90.43 |             72.58 |                97.65 |      83.97 |         83.52 |
+| Top-4 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat + XCEPTION Concat) |   4 | optimal_weights |        0.309733 |     99.16 |        96.54 |      92.98 |         75.72 |        70.12 |           62.34 |             67.5  |                84.33 |             72.49 |                98.24 |      82.63 |         79    |
+| Top-4 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat + XCEPTION Concat) |   4 | stacking        |        0.505764 |     99.07 |        95.76 |      92.84 |         72.88 |        69.83 |           59.59 |             67.24 |                81.63 |             73.01 |                94.71 |      83.15 |         77.26 |
+| Top-4 Fourier Concat (DINO Concat + RESNET Concat + CLIP Concat + XCEPTION Concat) |   4 | majority        |        0.75     |     97.75 |        93.42 |      89.97 |         69.94 |        67.44 |           58.95 |             63.73 |                87.43 |             65.7  |                96.76 |      82.23 |         79.06 |

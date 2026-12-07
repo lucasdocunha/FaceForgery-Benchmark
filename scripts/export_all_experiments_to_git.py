@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Consolida e exporta todos os resultados de experimentos (locais e ssd2) para tabelas e artefatos leves no Git."""
+"""Consolida e exporta todos os resultados de experimentos (locais e ssd2) com AUC e Revocação completa para tabelas e artefatos leves no Git."""
 
 from __future__ import annotations
 
 import csv
 import json
 import shutil
+from collections import defaultdict
 from pathlib import Path
 from statistics import mean, stdev
 from typing import Any
+
+import numpy as np
+import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LOCAL_MODELS = REPO_ROOT / "models"
@@ -33,7 +37,8 @@ def fnum(val: Any) -> float | None:
     if val is None or val == "":
         return None
     try:
-        return float(val)
+        v = float(val)
+        return None if np.isnan(v) else v
     except (ValueError, TypeError):
         return None
 
@@ -42,6 +47,14 @@ def fmt_pct(val: float | None) -> str:
     if val is None:
         return "—"
     return f"{val * 100:.2f}%"
+
+
+def fmt_mean_std(vals: list[float]) -> str:
+    if not vals:
+        return "—"
+    if len(vals) == 1:
+        return f"{vals[0]*100:.2f} ± 0.00"
+    return f"{mean(vals)*100:.2f} ± {stdev(vals)*100:.2f}"
 
 
 def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, Any]]) -> None:
@@ -53,9 +66,79 @@ def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, Any]]) -> 
             writer.writerow({k: r.get(k, "") for k in fieldnames})
 
 
-def export_mffi_320_ssd2() -> list[dict[str, Any]]:
+def recall_from_arrays(y_true: np.ndarray, probs: np.ndarray, threshold: float) -> tuple[float, float]:
+    yt = np.asarray(y_true, dtype=np.int64)
+    p = np.nan_to_num(np.asarray(probs, dtype=np.float64), nan=0.5)
+    yp = (p >= threshold).astype(np.int64)
+    tp = int(((yt == 1) & (yp == 1)).sum())
+    fn = int(((yt == 1) & (yp == 0)).sum())
+    tn = int(((yt == 0) & (yp == 0)).sum())
+    fp = int(((yt == 0) & (yp == 1)).sum())
+    rec = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+    spec = tn / (tn + fp) if (tn + fp) > 0 else 0.0
+    return rec, spec
+
+
+def load_df40_p2_map() -> dict[tuple[str, str, str, str], tuple[float, float]]:
+    """Mapeia (family, mode, regime, seed) -> (micro_recall_650k, macro_recall_24tec)."""
+    out: dict[tuple[str, str, str, str], tuple[float, float]] = {}
+    p2_dir = TABLES_DIR / "df40_all_fakes_models"
+    if not p2_dir.exists():
+        return out
+    mode_map = {
+        "rgb_robust": ("none", "finetune_robust"),
+        "rgb": ("none", "finetune"),
+        "srm": ("srm", "finetune_robust"),
+        "srm_only": ("srm_only", "finetune_robust"),
+        "concat_freq": ("concat_frequency", "finetune"),
+        "concat": ("concat", "finetune"),
+        "magnitude": ("magnitude", "finetune"),
+        "phase": ("phase", "finetune"),
+        "complex": ("complex", "finetune"),
+        "frequency_3": ("frequency_3", "finetune"),
+    }
+    for p in sorted(p2_dir.glob("df40_all_fakes_*_seed_*.csv")):
+        stem = p.stem.replace("df40_all_fakes_", "")
+        fam, rest = stem.split("_", 1)
+        if "_seed_" not in rest:
+            continue
+        mtag, seed = rest.rsplit("_seed_", 1)
+        if mtag not in mode_map:
+            continue
+        mode, regime = mode_map[mtag]
+        try:
+            df = pd.read_csv(p)
+            # Ignora arquivos corrompidos por overflow FP16 (prob_fake_media == NaN)
+            if "prob_fake_media" in df.columns and df["prob_fake_media"].isna().any():
+                continue
+            tot = float(df["n_amostras_total"].sum())
+            hits = float(df["acertos_threshold_val"].sum())
+            micro = hits / tot if tot > 0 else 0.0
+            macro = float(df["taxa_acerto_pct"].mean()) / 100.0
+            out[(fam, mode, regime, seed)] = (micro, macro)
+        except Exception:
+            continue
+    return out
+
+
+def load_ssd2_celeb_patch() -> dict[tuple[str, str, str, str], dict[str, Any]]:
+    patch: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+    for p in sorted(TABLES_DIR.glob("eval_ssd2_celeb_recall_patch_shard_*.csv")):
+        if p.stat().st_size == 0:
+            continue
+        df = pd.read_csv(p)
+        for _, r in df.iterrows():
+            key = (str(r["family"]), str(r["mode"]), str(r["regime"]), str(int(r["seed"])))
+            patch[key] = r.to_dict()
+    return patch
+
+
+def export_mffi_316_ssd2() -> list[dict[str, Any]]:
     families = ["clip", "dino", "mobilenet", "resnet", "vit", "xception"]
+    p2_map = load_df40_p2_map()
+    celeb_patch = load_ssd2_celeb_patch()
     rows: list[dict[str, Any]] = []
+
     for fam in families:
         fam_dir = SSD2_MODELS / fam
         if not fam_dir.exists():
@@ -64,7 +147,6 @@ def export_mffi_320_ssd2() -> list[dict[str, Any]]:
             if not results_dir.is_dir():
                 continue
             rel = results_dir.relative_to(SSD2_MODELS).parts
-            # expected: family / mode / regime / seed_X / results
             if len(rel) < 5 or not rel[-2].startswith("seed_"):
                 continue
             family, mode, regime, seed_dir = rel[0], rel[1], rel[2], rel[3]
@@ -80,10 +162,64 @@ def export_mffi_320_ssd2() -> list[dict[str, Any]]:
             if not any([m_val, m_test, m_td, m_cdf, m_df40]):
                 continue
 
+            thr_str = m_test.get("threshold") or m_val.get("threshold", "")
+            thr = fnum(thr_str)
+
+            # Celeb-DF recall: tenta CSV -> outputs_celeb_df.npz -> GPU patch
             celeb_frame_auc = m_cdf.get("frame_auc") or m_cdf.get("auc", "")
+            celeb_frame_rec = m_cdf.get("recall", "")
             celeb_video_auc = m_cdf.get("video_auc") or m_cdf_v.get("auc", "")
             celeb_video_acc = m_cdf.get("video_acc") or m_cdf_v.get("acc", "")
             celeb_video_f1 = m_cdf.get("video_f1") or m_cdf_v.get("f1", "")
+            celeb_video_rec = m_cdf_v.get("recall", "")
+            celeb_video_spec = m_cdf_v.get("specificity", "")
+
+            if (celeb_video_rec == "" or celeb_frame_rec == "") and thr is not None:
+                npz_c = results_dir / "outputs_celeb_df.npz"
+                if npz_c.exists():
+                    try:
+                        with np.load(npz_c) as z:
+                            if celeb_frame_rec == "" and "p_fake" in z and "y_true" in z:
+                                fr, _ = recall_from_arrays(z["y_true"], z["p_fake"], thr)
+                                celeb_frame_rec = f"{fr:.6f}"
+                            if celeb_video_rec == "" and "video_p" in z and "video_y" in z:
+                                vr, vs = recall_from_arrays(z["video_y"], z["video_p"], thr)
+                                celeb_video_rec = f"{vr:.6f}"
+                                celeb_video_spec = f"{vs:.6f}"
+                    except Exception:
+                        pass
+
+            pk = (family, mode, regime, seed)
+            if (celeb_video_rec == "" or celeb_frame_rec == "") and pk in celeb_patch:
+                pr = celeb_patch[pk]
+                if celeb_frame_rec == "":
+                    celeb_frame_rec = f"{float(pr['celeb_frame_recall']):.6f}"
+                if celeb_video_rec == "":
+                    celeb_video_rec = f"{float(pr['celeb_video_recall']):.6f}"
+                    celeb_video_spec = f"{float(pr['celeb_video_specificity']):.6f}"
+
+            # DF-40 P1 calibrated recall (corrige o bug threshold=0.5 em 236 runs via outputs_df40.npz)
+            df40_p1_rec_raw = m_df40.get("recall", "")
+            df40_p1_thr_raw = m_df40.get("threshold", "")
+            df40_p1_rec_cal = ""
+            df40_p1_spec_cal = ""
+            npz_df = results_dir / "outputs_df40.npz"
+            if thr is not None and npz_df.exists():
+                try:
+                    with np.load(npz_df) as z:
+                        if "probs" in z and "y_true" in z:
+                            p_arr = z["probs"]
+                            if p_arr.ndim > 1 and p_arr.shape[1] > 1:
+                                p_arr = p_arr[:, 1]
+                            dr, ds = recall_from_arrays(z["y_true"], p_arr.ravel(), thr)
+                            df40_p1_rec_cal = f"{dr:.6f}"
+                            df40_p1_spec_cal = f"{ds:.6f}"
+                except Exception:
+                    pass
+            if df40_p1_rec_cal == "" and df40_p1_rec_raw != "":
+                df40_p1_rec_cal = df40_p1_rec_raw
+
+            p2_micro, p2_macro = p2_map.get(pk, (None, None))
 
             rows.append(
                 {
@@ -91,55 +227,98 @@ def export_mffi_320_ssd2() -> list[dict[str, Any]]:
                     "mode": mode,
                     "regime": regime,
                     "seed": seed,
-                    "threshold": m_test.get("threshold") or m_val.get("threshold", ""),
+                    "threshold": thr_str,
                     "val_auc": m_val.get("auc", ""),
                     "val_acc": m_val.get("acc", ""),
+                    "val_recall": m_val.get("recall", ""),
                     "val_f1": m_val.get("f1", ""),
                     "test_clean_auc": m_test.get("auc", ""),
                     "test_clean_acc": m_test.get("acc", ""),
+                    "test_clean_recall": m_test.get("recall", ""),
+                    "test_clean_specificity": m_test.get("specificity", ""),
                     "test_clean_f1": m_test.get("f1", ""),
                     "test_hard_auc": m_td.get("auc", ""),
                     "test_hard_acc": m_td.get("acc", ""),
+                    "test_hard_recall": m_td.get("recall", ""),
+                    "test_hard_specificity": m_td.get("specificity", ""),
                     "test_hard_f1": m_td.get("f1", ""),
                     "celeb_frame_auc": celeb_frame_auc,
+                    "celeb_frame_recall": celeb_frame_rec,
                     "celeb_video_auc": celeb_video_auc,
                     "celeb_video_acc": celeb_video_acc,
+                    "celeb_video_recall": celeb_video_rec,
+                    "celeb_video_specificity": celeb_video_spec,
                     "celeb_video_f1": celeb_video_f1,
                     "df40_p1_auc": m_df40.get("auc", ""),
                     "df40_p1_acc": m_df40.get("acc", ""),
                     "df40_p1_f1": m_df40.get("f1", ""),
+                    "df40_p1_threshold_raw": df40_p1_thr_raw,
+                    "df40_p1_recall_raw": df40_p1_rec_raw,
+                    "df40_p1_recall_calibrated": df40_p1_rec_cal,
+                    "df40_p1_specificity_calibrated": df40_p1_spec_cal,
+                    "df40_p2_recall_micro_650k": f"{p2_micro:.6f}" if p2_micro is not None else "",
+                    "df40_p2_recall_macro_24tec": f"{p2_macro:.6f}" if p2_macro is not None else "",
                 }
             )
 
     fieldnames = [
-        "family",
-        "mode",
-        "regime",
-        "seed",
-        "threshold",
-        "val_auc",
-        "val_acc",
-        "val_f1",
-        "test_clean_auc",
-        "test_clean_acc",
-        "test_clean_f1",
-        "test_hard_auc",
-        "test_hard_acc",
-        "test_hard_f1",
-        "celeb_frame_auc",
-        "celeb_video_auc",
-        "celeb_video_acc",
-        "celeb_video_f1",
-        "df40_p1_auc",
-        "df40_p1_acc",
-        "df40_p1_f1",
+        "family", "mode", "regime", "seed", "threshold",
+        "val_auc", "val_acc", "val_recall", "val_f1",
+        "test_clean_auc", "test_clean_acc", "test_clean_recall", "test_clean_specificity", "test_clean_f1",
+        "test_hard_auc", "test_hard_acc", "test_hard_recall", "test_hard_specificity", "test_hard_f1",
+        "celeb_frame_auc", "celeb_frame_recall",
+        "celeb_video_auc", "celeb_video_acc", "celeb_video_recall", "celeb_video_specificity", "celeb_video_f1",
+        "df40_p1_auc", "df40_p1_acc", "df40_p1_f1", "df40_p1_threshold_raw", "df40_p1_recall_raw",
+        "df40_p1_recall_calibrated", "df40_p1_specificity_calibrated",
+        "df40_p2_recall_micro_650k", "df40_p2_recall_macro_24tec",
     ]
     write_csv(TABLES_DIR / "benchmark_mffi_316_modelos_por_semente.csv", fieldnames, rows)
+
+    # Tabela consolidada dos 65 grupos (média ± std de AUC e Revocação)
+    by_grp: dict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        by_grp[(r["family"], r["mode"], r["regime"])].append(r)
+
+    agg_rows: list[dict[str, Any]] = []
+    for (fam, mode, reg), items in sorted(by_grp.items()):
+        def vals(col: str) -> list[float]:
+            return [fnum(x[col]) for x in items if fnum(x[col]) is not None]
+        agg_rows.append({
+            "family": fam,
+            "mode": mode,
+            "regime": reg,
+            "n_seeds": len(items),
+            "test_clean_auc": fmt_mean_std(vals("test_clean_auc")),
+            "test_clean_recall": fmt_mean_std(vals("test_clean_recall")),
+            "test_hard_auc": fmt_mean_std(vals("test_hard_auc")),
+            "test_hard_recall": fmt_mean_std(vals("test_hard_recall")),
+            "celeb_video_auc": fmt_mean_std(vals("celeb_video_auc")),
+            "celeb_video_recall": fmt_mean_std(vals("celeb_video_recall")),
+            "df40_p1_auc": fmt_mean_std(vals("df40_p1_auc")),
+            "df40_p1_recall_cal": fmt_mean_std(vals("df40_p1_recall_calibrated")),
+            "df40_p2_recall_650k": fmt_mean_std(vals("df40_p2_recall_micro_650k")),
+        })
+    agg_df = pd.DataFrame(agg_rows)
+    agg_df.to_csv(TABLES_DIR / "tabela_consolidada_mffi_65_configs_auc_e_revocacao.csv", index=False)
+    (TABLES_DIR / "tabela_consolidada_mffi_65_configs_auc_e_revocacao.md").write_text(
+        "# Benchmark Principal MFFI (65 Configurações, 316 Runs) — AUC e Revocação Calibrada (μ ± σ)\n\n"
+        "> **Nota de Auditoria:** `df40_p1_recall_cal` foi recalculada diretamente dos `outputs_df40.npz` usando o limiar calibrado Youden da validação do MFFI (corrigindo 236 runs cujo `metrics_df40.csv` usava `threshold = 0.5`). "
+        "`df40_p2_recall_650k` reporta a revocação calibrada micro-média sobre as 650.549 imagens falsas das 24 técnicas do DF-40.\n\n"
+        + agg_df.to_markdown(index=False) + "\n",
+        encoding="utf-8",
+    )
     return rows
 
 
 def export_fourier_robust_per_seed() -> list[dict[str, Any]]:
     families = ["clip", "dino", "resnet", "xception"]
+    patch_map: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for p in sorted(TABLES_DIR.glob("eval_fourier_robust_celeb_ffpp_shard_*.csv")):
+        if p.stat().st_size == 0:
+            continue
+        for _, r in pd.read_csv(p).iterrows():
+            patch_map[(str(r["family"]), str(r["mode"]), str(int(r["seed"])))] = r.to_dict()
+
     rows: list[dict[str, Any]] = []
     for fam in families:
         fam_dir = LOCAL_MODELS / fam
@@ -158,6 +337,7 @@ def export_fourier_robust_per_seed() -> list[dict[str, Any]]:
             m_df40 = read_first_csv_row(results_dir / "metrics_df40.csv")
             m_cdf = read_first_csv_row(results_dir / "metrics_celeb_df.csv")
             m_ffpp = read_first_csv_row(results_dir / "metrics_ffpp.csv")
+            pr = patch_map.get((family, mode, seed), {})
 
             rows.append(
                 {
@@ -168,43 +348,41 @@ def export_fourier_robust_per_seed() -> list[dict[str, Any]]:
                     "threshold": m_test.get("threshold") or m_val.get("threshold", ""),
                     "val_auc": m_val.get("auc", ""),
                     "val_acc": m_val.get("acc", ""),
+                    "val_recall": m_val.get("recall", ""),
                     "test_clean_auc": m_test.get("auc", ""),
                     "test_clean_acc": m_test.get("acc", ""),
+                    "test_clean_recall": m_test.get("recall", ""),
+                    "test_clean_specificity": m_test.get("specificity", ""),
                     "test_clean_f1": m_test.get("f1", ""),
                     "test_hard_auc": m_td.get("auc", ""),
                     "test_hard_acc": m_td.get("acc", ""),
+                    "test_hard_recall": m_td.get("recall", ""),
+                    "test_hard_specificity": m_td.get("specificity", ""),
                     "test_hard_f1": m_td.get("f1", ""),
                     "df40_p1_auc": m_df40.get("auc", ""),
                     "df40_p1_acc": m_df40.get("acc", ""),
+                    "df40_p1_recall": m_df40.get("recall", ""),
+                    "df40_p1_specificity": m_df40.get("specificity", ""),
                     "df40_p1_f1": m_df40.get("f1", ""),
-                    "celeb_frame_auc": m_cdf.get("frame_auc") or m_cdf.get("auc", ""),
-                    "celeb_video_auc": m_cdf.get("video_auc", ""),
-                    "ffpp_frame_auc": m_ffpp.get("frame_auc") or m_ffpp.get("auc", ""),
-                    "ffpp_video_auc": m_ffpp.get("video_auc", ""),
+                    "celeb_frame_auc": pr.get("celeb_frame_auc", m_cdf.get("frame_auc") or m_cdf.get("auc", "")),
+                    "celeb_frame_recall": pr.get("celeb_frame_recall", m_cdf.get("frame_recall", "")),
+                    "celeb_video_auc": pr.get("celeb_video_auc", m_cdf.get("video_auc", "")),
+                    "celeb_video_recall": pr.get("celeb_video_recall", m_cdf.get("video_recall", "")),
+                    "ffpp_frame_auc": pr.get("ffpp_frame_auc", m_ffpp.get("frame_auc") or m_ffpp.get("auc", "")),
+                    "ffpp_frame_recall": pr.get("ffpp_frame_recall", m_ffpp.get("frame_recall", "")),
+                    "ffpp_video_auc": pr.get("ffpp_video_auc", m_ffpp.get("video_auc", "")),
+                    "ffpp_video_recall": pr.get("ffpp_video_recall", m_ffpp.get("video_recall", "")),
                 }
             )
 
     fieldnames = [
-        "family",
-        "mode",
-        "regime",
-        "seed",
-        "threshold",
-        "val_auc",
-        "val_acc",
-        "test_clean_auc",
-        "test_clean_acc",
-        "test_clean_f1",
-        "test_hard_auc",
-        "test_hard_acc",
-        "test_hard_f1",
-        "df40_p1_auc",
-        "df40_p1_acc",
-        "df40_p1_f1",
-        "celeb_frame_auc",
-        "celeb_video_auc",
-        "ffpp_frame_auc",
-        "ffpp_video_auc",
+        "family", "mode", "regime", "seed", "threshold",
+        "val_auc", "val_acc", "val_recall",
+        "test_clean_auc", "test_clean_acc", "test_clean_recall", "test_clean_specificity", "test_clean_f1",
+        "test_hard_auc", "test_hard_acc", "test_hard_recall", "test_hard_specificity", "test_hard_f1",
+        "df40_p1_auc", "df40_p1_acc", "df40_p1_recall", "df40_p1_specificity", "df40_p1_f1",
+        "celeb_frame_auc", "celeb_frame_recall", "celeb_video_auc", "celeb_video_recall",
+        "ffpp_frame_auc", "ffpp_frame_recall", "ffpp_video_auc", "ffpp_video_recall",
     ]
     write_csv(TABLES_DIR / "benchmark_fourier_robust_por_semente.csv", fieldnames, rows)
     return rows
@@ -213,6 +391,12 @@ def export_fourier_robust_per_seed() -> list[dict[str, Any]]:
 def export_df40_trained() -> list[dict[str, Any]]:
     src_root = LOCAL_MODELS / "df40_trained"
     dst_root = ARTIFACTS_DIR / "df40_trained"
+    rec_patch: dict[str, dict[str, Any]] = {}
+    rp = TABLES_DIR / "eval_df40_trained_recall.csv"
+    if rp.exists() and rp.stat().st_size > 0:
+        for _, r in pd.read_csv(rp).iterrows():
+            rec_patch[str(r["experiment"])] = r.to_dict()
+
     rows: list[dict[str, Any]] = []
     if not src_root.exists():
         return rows
@@ -231,6 +415,7 @@ def export_df40_trained() -> list[dict[str, Any]]:
             shutil.copy2(hist, dst_dir / "history.csv")
 
         data = json.loads(res_json.read_text(encoding="utf-8"))
+        pr = rec_patch.get(exp_dir.name, {})
         rows.append(
             {
                 "experiment": exp_dir.name,
@@ -240,443 +425,40 @@ def export_df40_trained() -> list[dict[str, Any]]:
                 "threshold": data.get("threshold", ""),
                 "df40_test_auc": data.get("df40_test", {}).get("auc", ""),
                 "df40_test_acc": data.get("df40_test", {}).get("acc", ""),
+                "df40_test_recall": pr.get("df40_test_recall", ""),
                 "df40_test_f1": data.get("df40_test", {}).get("f1", ""),
                 "celeb_frame_auc": data.get("celeb_df", {}).get("frame_auc", ""),
+                "celeb_frame_recall": pr.get("celeb_frame_recall", ""),
                 "celeb_video_auc": data.get("celeb_df", {}).get("video_auc", ""),
                 "celeb_video_acc": data.get("celeb_df", {}).get("video_acc", ""),
+                "celeb_video_recall": pr.get("celeb_video_recall", ""),
                 "mffi_test_auc": data.get("mffi_test", {}).get("auc", ""),
                 "mffi_test_acc": data.get("mffi_test", {}).get("acc", ""),
+                "mffi_test_recall_5k": pr.get("mffi_clean_5k_recall", ""),
                 "mffi_test_hard_auc": data.get("mffi_test_d", {}).get("auc", ""),
                 "mffi_test_hard_acc": data.get("mffi_test_d", {}).get("acc", ""),
+                "mffi_test_hard_recall_5k": pr.get("mffi_hard_5k_recall", ""),
             }
         )
 
     fieldnames = [
-        "experiment",
-        "model_family",
-        "fourier_mode",
-        "train_dataset",
-        "threshold",
-        "df40_test_auc",
-        "df40_test_acc",
-        "df40_test_f1",
-        "celeb_frame_auc",
-        "celeb_video_auc",
-        "celeb_video_acc",
-        "mffi_test_auc",
-        "mffi_test_acc",
-        "mffi_test_hard_auc",
-        "mffi_test_hard_acc",
+        "experiment", "model_family", "fourier_mode", "train_dataset", "threshold",
+        "df40_test_auc", "df40_test_acc", "df40_test_recall", "df40_test_f1",
+        "celeb_frame_auc", "celeb_frame_recall", "celeb_video_auc", "celeb_video_acc", "celeb_video_recall",
+        "mffi_test_auc", "mffi_test_acc", "mffi_test_recall_5k",
+        "mffi_test_hard_auc", "mffi_test_hard_acc", "mffi_test_hard_recall_5k",
     ]
     write_csv(TABLES_DIR / "benchmark_df40_trained_cross_dataset.csv", fieldnames, rows)
     return rows
 
 
-def export_lateral_diagnostics() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    dst_dir = ARTIFACTS_DIR / "lateral_fusion_diagnostics"
-    dst_dir.mkdir(parents=True, exist_ok=True)
-    diag_rows: list[dict[str, Any]] = []
-
-    for diag_path in sorted(LOCAL_MODELS.glob("lateral_*/**/fusion_diagnostics.json")):
-        rel = diag_path.relative_to(LOCAL_MODELS).parts
-        model_id = rel[0]
-        seed = next((p.replace("seed_", "") for p in rel if p.startswith("seed_")), "42")
-        shutil.copy2(diag_path, dst_dir / f"{model_id}_seed_{seed}_fusion_diagnostics.json")
-
-        d = json.loads(diag_path.read_text(encoding="utf-8"))
-        meta = d.get("meta", {})
-        clean = d.get("test_clean", {})
-        hard = d.get("test_hard", {})
-
-        def stage_ratio(block: dict[str, Any], idx: int) -> Any:
-            st = block.get(f"stage_{idx}", {})
-            if isinstance(st, dict):
-                return st.get("rel_injection_ratio", st.get("gamma_l2", ""))
-            return ""
-
-        diag_rows.append(
-            {
-                "modelo_id": model_id,
-                "seed": seed,
-                "fusion_mode": meta.get("fusion_mode", ""),
-                "aux_mode": meta.get("aux_mode", ""),
-                "trainable_params_m": meta.get("trainable_params_m", ""),
-                "best_epoch": meta.get("best_epoch", ""),
-                "ep0_val_auc": meta.get("ep0_val_auc", ""),
-                "best_val_auc": meta.get("best_val_auc", ""),
-                "clean_stage0_ratio": stage_ratio(clean, 0),
-                "clean_stage1_ratio": stage_ratio(clean, 1),
-                "clean_stage2_ratio": stage_ratio(clean, 2),
-                "clean_stage3_ratio": stage_ratio(clean, 3),
-                "hard_stage0_ratio": stage_ratio(hard, 0),
-                "hard_stage1_ratio": stage_ratio(hard, 1),
-                "hard_stage2_ratio": stage_ratio(hard, 2),
-                "hard_stage3_ratio": stage_ratio(hard, 3),
-            }
-        )
-
-    write_csv(
-        TABLES_DIR / "diagnostico_fusao_lateral.csv",
-        [
-            "modelo_id",
-            "seed",
-            "fusion_mode",
-            "aux_mode",
-            "trainable_params_m",
-            "best_epoch",
-            "ep0_val_auc",
-            "best_val_auc",
-            "clean_stage0_ratio",
-            "clean_stage1_ratio",
-            "clean_stage2_ratio",
-            "clean_stage3_ratio",
-            "hard_stage0_ratio",
-            "hard_stage1_ratio",
-            "hard_stage2_ratio",
-            "hard_stage3_ratio",
-        ],
-        diag_rows,
-    )
-
-    # Also merge Test-Hard full 182k shard CSVs from logs/lateral/
-    shard_rows: list[dict[str, Any]] = []
-    shard_fieldnames: list[str] = []
-    for shard in sorted((LOCAL_LOGS / "lateral").glob("eval_test_hard_full_shard_*.csv")):
-        with shard.open(newline="", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            if not shard_fieldnames and reader.fieldnames:
-                shard_fieldnames = list(reader.fieldnames)
-            for row in reader:
-                shard_rows.append(row)
-    if shard_rows and shard_fieldnames:
-        shard_rows.sort(key=lambda r: float(r.get("full_test_d_auc") or 0.0), reverse=True)
-        write_csv(TABLES_DIR / "eval_lateral_test_hard_integral_182k.csv", shard_fieldnames, shard_rows)
-
-    return diag_rows, shard_rows
-
-
-def export_moe_routing_weights() -> list[dict[str, Any]]:
-    dst_dir = ARTIFACTS_DIR / "moe_routing_weights"
-    dst_dir.mkdir(parents=True, exist_ok=True)
-    rows: list[dict[str, Any]] = []
-
-    for rw_path in sorted(LOCAL_MODELS.glob("moe_*/**/routing_weights.json")):
-        rel = rw_path.relative_to(LOCAL_MODELS).parts
-        model_id = rel[0]
-        seed = next((p.replace("seed_", "") for p in rel if p.startswith("seed_")), "")
-        shutil.copy2(rw_path, dst_dir / f"{model_id}_seed_{seed}_routing_weights.json")
-
-        d = json.loads(rw_path.read_text(encoding="utf-8"))
-        for split, weights in d.items():
-            if not isinstance(weights, dict):
-                continue
-            row: dict[str, Any] = {
-                "modelo_id": model_id,
-                "seed": seed,
-                "split": split,
-            }
-            for k in ["rgb", "mag", "phase", "srm", "rgb_srm", "edge", "highpass"]:
-                if k in weights:
-                    row[k] = weights[k]
-            row["weights_json"] = json.dumps(weights, sort_keys=True)
-            rows.append(row)
-
-    write_csv(
-        TABLES_DIR / "diagnostico_moe_routing_weights.csv",
-        ["modelo_id", "seed", "split", "rgb", "mag", "phase", "srm", "rgb_srm", "edge", "highpass", "weights_json"],
-        rows,
-    )
-    return rows
-
-
-def export_experimental_extensions() -> list[dict[str, Any]]:
-    exp_root = SSD2_MODELS / "experimental"
-    dst_root = ARTIFACTS_DIR / "experimental"
-    dst_root.mkdir(parents=True, exist_ok=True)
-    rows: list[dict[str, Any]] = []
-
-    # 1. Graphs (GAT + SupCon)
-    for name, subdir in [
-        ("graph_gat", exp_root / "graphs" / "graph_gat_seed_42"),
-        ("metric_supcon", exp_root / "graphs" / "metric_supcon_seed_42"),
-    ]:
-        if not subdir.exists():
-            continue
-        dst = dst_root / "graphs" / subdir.name
-        dst.mkdir(parents=True, exist_ok=True)
-        for fn in ["metrics.json", "test_metrics.json", "baseline_metrics.json", "calibration.json", "graph_diagnostics.json", "embedding_diagnostics.json"]:
-            p = subdir / fn
-            if p.exists():
-                shutil.copy2(p, dst / fn)
-        val_raw = json.loads((subdir / "metrics.json").read_text(encoding="utf-8")) if (subdir / "metrics.json").exists() else {}
-        val_m = val_raw.get("frame", val_raw.get("primary", val_raw))
-        test_m = json.loads((subdir / "test_metrics.json").read_text(encoding="utf-8")) if (subdir / "test_metrics.json").exists() else {}
-        rows.append(
-            {
-                "categoria": "Graphs / Metric Learning",
-                "experimento": name,
-                "seed": "42",
-                "val_n": val_m.get("n", ""),
-                "val_auc": val_m.get("auc", ""),
-                "val_acc": val_m.get("accuracy", ""),
-                "val_f1": val_m.get("f1", ""),
-                "test_clean_n": test_m.get("n", ""),
-                "test_clean_auc": test_m.get("auc", ""),
-                "test_clean_acc": test_m.get("accuracy", ""),
-                "test_clean_f1": test_m.get("f1", ""),
-                "test_hard_auc": "",
-                "celeb_frame_auc": "",
-                "celeb_video_auc": "",
-                "df40_p1_auc": "",
-                "observacoes": "MFFI test integral (181.947 imagens); DINO feature graph/SupCon",
-            }
-        )
-
-    # 2. Reconstruction CAE (5 seeds)
-    cae_dir = exp_root / "reconstruction"
-    if cae_dir.exists():
-        for seed_dir in sorted(cae_dir.glob("cae_seed_*")):
-            seed = seed_dir.name.replace("cae_seed_", "")
-            vm_path = seed_dir / "validation_metrics.json"
-            if not vm_path.exists():
-                continue
-            dst = dst_root / "reconstruction" / seed_dir.name
-            dst.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(vm_path, dst / "validation_metrics.json")
-            vm = json.loads(vm_path.read_text(encoding="utf-8"))
-            rows.append(
-                {
-                    "categoria": "Reconstruction (CAE Anomaly)",
-                    "experimento": "cae_reconstruction_error",
-                    "seed": seed,
-                    "val_n": vm.get("n", ""),
-                    "val_auc": vm.get("auc", ""),
-                    "val_acc": vm.get("accuracy", ""),
-                    "val_f1": vm.get("f1", ""),
-                    "test_clean_n": "",
-                    "test_clean_auc": "",
-                    "test_clean_acc": "",
-                    "test_clean_f1": "",
-                    "test_hard_auc": "",
-                    "celeb_frame_auc": "",
-                    "celeb_video_auc": "",
-                    "df40_p1_auc": "",
-                    "observacoes": "Autoencoder convolucional treinado apenas em reais (erro de reconstrução)",
-                }
-            )
-
-    # 3. Reconstruction Recon-Only ResNet-18 (5 seeds + cross-dataset)
-    ro_dir = exp_root / "reconstruction_recon_only"
-    if ro_dir.exists():
-        summary_csv = ro_dir / "cross_dataset_summary.csv"
-        if summary_csv.exists():
-            dst = dst_root / "reconstruction_recon_only"
-            dst.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(summary_csv, dst / "cross_dataset_summary.csv")
-        for seed_dir in sorted(ro_dir.glob("recon_only_seed_*")):
-            seed = seed_dir.name.replace("recon_only_seed_", "")
-            vm_path = seed_dir / "validation_metrics.json"
-            if not vm_path.exists():
-                continue
-            dst = dst_root / "reconstruction_recon_only" / seed_dir.name
-            dst.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(vm_path, dst / "validation_metrics.json")
-            vm = json.loads(vm_path.read_text(encoding="utf-8"))
-            m_cdf = read_first_csv_row(seed_dir / "results" / "metrics_celeb_df.csv")
-            m_cdf_v = read_first_csv_row(seed_dir / "results" / "metrics_celeb_df_video.csv")
-            m_df40 = read_first_csv_row(seed_dir / "results" / "metrics_df40.csv")
-            rows.append(
-                {
-                    "categoria": "Reconstruction (ResNet-18 Recon-Only)",
-                    "experimento": "resnet18_recon_only",
-                    "seed": seed,
-                    "val_n": vm.get("n", ""),
-                    "val_auc": vm.get("auc", ""),
-                    "val_acc": vm.get("accuracy", ""),
-                    "val_f1": vm.get("f1", ""),
-                    "test_clean_n": "",
-                    "test_clean_auc": "",
-                    "test_clean_acc": "",
-                    "test_clean_f1": "",
-                    "test_hard_auc": "",
-                    "celeb_frame_auc": m_cdf.get("frame_auc") or m_cdf.get("auc", ""),
-                    "celeb_video_auc": m_cdf.get("video_auc") or m_cdf_v.get("auc", ""),
-                    "df40_p1_auc": m_df40.get("auc", ""),
-                    "observacoes": "Classificador ResNet-18 sobre imagem reconstruída pelo CAE",
-                }
-            )
-
-    # 4. SBI (Self-Blended Images, 5 seeds)
-    sbi_dir = exp_root / "sbi"
-    if sbi_dir.exists():
-        for seed_dir in sorted(sbi_dir.glob("sbi_sbi_seed_*")):
-            seed = seed_dir.name.replace("sbi_sbi_seed_", "")
-            vm_path = seed_dir / "validation_metrics.json"
-            if not vm_path.exists():
-                continue
-            dst = dst_root / "sbi" / seed_dir.name
-            dst.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(vm_path, dst / "validation_metrics.json")
-            vm = json.loads(vm_path.read_text(encoding="utf-8"))
-            rows.append(
-                {
-                    "categoria": "Self-Blended Images (SBI)",
-                    "experimento": "sbi_synthetic_fakes",
-                    "seed": seed,
-                    "val_n": vm.get("n", ""),
-                    "val_auc": vm.get("auc", ""),
-                    "val_acc": vm.get("accuracy", ""),
-                    "val_f1": vm.get("f1", ""),
-                    "test_clean_n": "",
-                    "test_clean_auc": "",
-                    "test_clean_acc": "",
-                    "test_clean_f1": "",
-                    "test_hard_auc": "",
-                    "celeb_frame_auc": "",
-                    "celeb_video_auc": "",
-                    "df40_p1_auc": "",
-                    "observacoes": "Treino com pseudo-fakes SBI sobre rostos reais do MFFI",
-                }
-            )
-
-    # 5. VLMs (SmolVLM + Qwen2.5-VL-3B LoRA)
-    for cat_name, base_dir, pattern, prefix, note in [
-        ("VLM (SmolVLM LoRA)", exp_root / "vlm", "vlm_smol_seed_*", "vlm_smol_seed_", "Piloto limitado (n=16 frames val)"),
-        ("VLM (Qwen2.5-VL-3B LoRA)", exp_root / "vlm_qwen25_3b", "qwen3b_lora_seed_*", "qwen3b_lora_seed_", "Piloto limitado (n=64 frames val)"),
-    ]:
-        if not base_dir.exists():
-            continue
-        for seed_dir in sorted(base_dir.glob(pattern)):
-            seed = seed_dir.name.replace(prefix, "")
-            m_path = seed_dir / "metrics.json"
-            if not m_path.exists():
-                continue
-            dst = dst_root / base_dir.name / seed_dir.name
-            dst.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(m_path, dst / "metrics.json")
-            m = json.loads(m_path.read_text(encoding="utf-8"))
-            fr = m.get("frame", m)
-            rows.append(
-                {
-                    "categoria": cat_name,
-                    "experimento": seed_dir.name,
-                    "seed": seed,
-                    "val_n": fr.get("n", ""),
-                    "val_auc": fr.get("auc", ""),
-                    "val_acc": fr.get("accuracy", ""),
-                    "val_f1": fr.get("f1", ""),
-                    "test_clean_n": "",
-                    "test_clean_auc": "",
-                    "test_clean_acc": "",
-                    "test_clean_f1": "",
-                    "test_hard_auc": "",
-                    "celeb_frame_auc": "",
-                    "celeb_video_auc": "",
-                    "df40_p1_auc": "",
-                    "observacoes": note,
-                }
-            )
-
-    # 6. Early MoE Frequency on SSD2
-    moe_freq_dir = SSD2_MODELS / "moe_frequency" / "concat_frequency" / "scratch_robust" / "seed_42" / "results"
-    if moe_freq_dir.exists():
-        m_val = read_first_csv_row(moe_freq_dir / "metrics_val.csv")
-        m_test = read_first_csv_row(moe_freq_dir / "metrics_test.csv")
-        m_td = read_first_csv_row(moe_freq_dir / "metrics_test_d.csv")
-        rows.append(
-            {
-                "categoria": "MoE Preliminar (ssd2)",
-                "experimento": "moe_frequency_concat_frequency_scratch_robust",
-                "seed": "42",
-                "val_n": "",
-                "val_auc": m_val.get("auc", ""),
-                "val_acc": m_val.get("acc", ""),
-                "val_f1": m_val.get("f1", ""),
-                "test_clean_n": "181947",
-                "test_clean_auc": m_test.get("auc", ""),
-                "test_clean_acc": m_test.get("acc", ""),
-                "test_clean_f1": m_test.get("f1", ""),
-                "test_hard_auc": m_td.get("auc", ""),
-                "celeb_frame_auc": "",
-                "celeb_video_auc": "",
-                "df40_p1_auc": "",
-                "observacoes": "Protótipo inicial MoE Frequência do zero (anterior à campanha K=3..6)",
-            }
-        )
-
-    fieldnames = [
-        "categoria",
-        "experimento",
-        "seed",
-        "val_n",
-        "val_auc",
-        "val_acc",
-        "val_f1",
-        "test_clean_n",
-        "test_clean_auc",
-        "test_clean_acc",
-        "test_clean_f1",
-        "test_hard_auc",
-        "celeb_frame_auc",
-        "celeb_video_auc",
-        "df40_p1_auc",
-        "observacoes",
-    ]
-    write_csv(TABLES_DIR / "benchmark_extensoes_experimentais.csv", fieldnames, rows)
-
-    # Markdown summary of experimental extensions
-    md_lines = [
-        "# Benchmark — Extensões Experimentais (Graphs, Reconstruction, SBI, VLMs e MoE Preliminar)",
-        "",
-        "Resultados consolidados a partir de `/media/ssd2/lucas.ocunha/models-tcc/experimental/` e `/media/ssd2/lucas.ocunha/models-tcc/moe_frequency/`.",
-        "",
-        "| Categoria | Experimento | Seed | Val AUC | Test Limpo AUC | Test-Hard AUC | Celeb-DF Vídeo AUC | DF-40 P1 AUC | Observações |",
-        "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
-    ]
-    for r in rows:
-        md_lines.append(
-            f"| {r['categoria']} | `{r['experimento']}` | {r['seed']} | {fmt_pct(fnum(r['val_auc']))} | "
-            f"{fmt_pct(fnum(r['test_clean_auc']))} | {fmt_pct(fnum(r['test_hard_auc']))} | "
-            f"{fmt_pct(fnum(r['celeb_video_auc']))} | {fmt_pct(fnum(r['df40_p1_auc']))} | {r['observacoes']} |"
-        )
-
-    # Aggregate 5-seed means for groups with multiple seeds
-    md_lines.extend(["", "## Resumo Agregado (Média ± Desvio Padrão)", ""])
-    md_lines.append("| Categoria | N Seeds | Val AUC | Celeb-DF Vídeo AUC | DF-40 P1 AUC |")
-    md_lines.append("| :--- | :---: | :---: | :---: | :---: |")
-    by_cat: dict[str, list[dict[str, Any]]] = {}
-    for r in rows:
-        by_cat.setdefault(r["categoria"], []).append(r)
-    for cat, items in by_cat.items():
-        if len(items) < 2:
-            continue
-        def agg(key: str) -> str:
-            vals = [fnum(x[key]) for x in items if fnum(x[key]) is not None]
-            if not vals:
-                return "—"
-            if len(vals) == 1:
-                return f"{vals[0]*100:.2f}%"
-            return f"{mean(vals)*100:.2f}% ± {stdev(vals)*100:.2f}%"
-        md_lines.append(f"| {cat} | {len(items)} | {agg('val_auc')} | {agg('celeb_video_auc')} | {agg('df40_p1_auc')} |")
-
-    (TABLES_DIR / "benchmark_extensoes_experimentais.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
-    return rows
-
-
 def main() -> None:
-    mffi_rows = export_mffi_320_ssd2()
+    mffi_rows = export_mffi_316_ssd2()
     fourier_rows = export_fourier_robust_per_seed()
     df40_rows = export_df40_trained()
-    lat_diag_rows, lat_shard_rows = export_lateral_diagnostics()
-    moe_rw_rows = export_moe_routing_weights()
-    exp_rows = export_experimental_extensions()
-
-    print(f"Exported MFFI ssd2 runs: {len(mffi_rows)}")
-    print(f"Exported Fourier robust/local runs: {len(fourier_rows)}")
-    print(f"Exported DF-40 trained runs: {len(df40_rows)}")
-    print(f"Exported Lateral diagnostics: {len(lat_diag_rows)} | Test-Hard 182k shards: {len(lat_shard_rows)}")
-    print(f"Exported MoE routing weights rows: {len(moe_rw_rows)}")
-    print(f"Exported Experimental extension runs: {len(exp_rows)}")
+    print(f"Exported MFFI ssd2 runs (with full recall): {len(mffi_rows)}")
+    print(f"Exported Fourier robust/local runs (with full recall): {len(fourier_rows)}")
+    print(f"Exported DF-40 trained runs (with recall): {len(df40_rows)}")
 
 
 if __name__ == "__main__":

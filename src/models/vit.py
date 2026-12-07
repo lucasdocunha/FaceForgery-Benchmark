@@ -16,7 +16,7 @@ class ViTClassifier(nn.Module):
         return self.classifier(output.last_hidden_state[:, 0])
 
 def build(config) -> nn.Module:
-    if config.regime == "scratch":
+    if config.regime.startswith("scratch"):
         cfg = ViTConfig(image_size=config.image_size, patch_size=config.patch_size,
             hidden_size=config.hidden_size, num_hidden_layers=config.num_hidden_layers,
             num_attention_heads=config.num_attention_heads, intermediate_size=config.hidden_size * 4,

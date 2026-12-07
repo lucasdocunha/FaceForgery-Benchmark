@@ -266,7 +266,7 @@ def xception_pretrained(
 
 
 def build(config) -> nn.Module:
-    if config.regime == "finetune":
+    if config.regime.startswith("finetune"):
         return xception_pretrained(2, config.dropout, config.allow_pretrained, config.in_channels)
     return xception(False, num_classes=2, in_channels=config.in_channels, dropout=config.dropout)
 
