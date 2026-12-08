@@ -1,4 +1,5 @@
 modelo_id,seed,test_clean_auc,test_hard_auc_182k,test_hard_recall_182k,test_hard_n,gap_clean_hard
+lateral_clip_film_fft_highpass,7,91.34,85.32,62.44,181947,6.02
 lateral_clip_film_fft_highpass,42,91.32,84.81,63.01,181947,6.51
 lateral_clip_film_fft_highpass,123,91.57,85.71,61.37,181947,5.86
 lateral_clip_film_fft_highpass,2024,91.41,85.77,65.93,181947,5.64
@@ -12,6 +13,8 @@ lateral_clip_zero_conv_fft_mag,2025,91.83,85.7,63.81,181947,6.13
 lateral_clip_zero_conv_fft_phase,42,91.46,84.82,61.52,181947,6.63
 lateral_clip_zero_conv_fourier_all_srm,42,92.04,85.38,64.12,181947,6.66
 lateral_clip_zero_conv_srm_only,42,91.28,84.89,64.99,181947,6.39
+lateral_clip_zero_conv_srm_only,2024,91.24,85.24,66.27,181947,6.0
+lateral_clip_zero_conv_srm_only,2025,91.3,85.51,64.95,181947,5.79
 lateral_dino_fft_highpass_zero_conv_rgb,42,74.56,68.18,79.39,181947,6.37
 lateral_dino_fft_mag_zero_conv_rgb,42,73.36,68.85,81.9,181947,4.51
 lateral_dino_fourier_all_srm_zero_conv_rgb,42,70.14,61.03,86.01,181947,9.11

@@ -675,7 +675,7 @@ def main() -> None:
         "- **DINOv3 Zero-Conv (+0,70% de parâmetros / +617k sobre 87,57M):** entrega **+2,43 pp na média dos 5 benchmarks** (`78,51%` em `seed 42`, com **+4,87 pp** no DF-40 e **+2,97 pp** no FF++).",
         "- **Zero-Conv vs. FiLM no DINOv3:** o Zero-Conv adiciona **41% menos parâmetros extras** (`+0,70%` vs. `+1,20%`) e obtém maior média geral (`78,51%` vs. `78,14%`), enquanto o FiLM tem leve vantagem sob degradação pesada (`Test-Hard`: `84,82%` vs. `84,36%`).",
         "- **CLIP Zero-Conv + FFT Magnitude em 5 sementes completas (+1,18% de parâmetros / +1,01M sobre 85,80M):** sobe a média dos 5 benchmarks de `79,45 ± 0,44%` (baseline CLIP RGB† 5 seeds) para **`80,87 ± 1,39%` (+1,43 pp pareado)**, com ganhos fortes em **Celeb-DF (+3,79 pp)** e **FF++ (+2,67 pp)**.",
-        "- **CLIP FiLM + FFT High-Pass (4/5 sementes concluídas, +1,28% de parâmetros / +1,10M):** atinge **`80,55 ± 0,33%` (+1,06 pp pareado)** com variância muito baixa entre sementes.",
+        "- **CLIP FiLM + FFT High-Pass em 5 sementes completas (+1,28% de parâmetros / +1,10M):** atinge **`80,34 ± 0,55%` (+0,90 pp pareado)** com baixíssima variância entre sementes.",
         "- **Fusão Lateral vs. Ensemble Top-2:** enquanto um Ensemble de 2 backbones exige **+97,98% de parâmetros** (~173M) e **2× FLOPs**, a Fusão Lateral atua em **~0,7% a 1,9% de overhead** (~0,6M–1,7M) com checkpoints portáteis de apenas **2,4–6,4 MB**.",
     ])
     (TABLES_DIR / "eficiencia_parametros_fusao_lateral.md").write_text("\n".join(eff_md) + "\n", encoding="utf-8")

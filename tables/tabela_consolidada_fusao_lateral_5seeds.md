@@ -1,13 +1,13 @@
 # Tabela Consolidada — Fusão Lateral em Múltiplas Sementes (AUC, Revocação e Overhead de Parâmetros)
 
-> **Total de execuções concluídas incluídas:** **31 runs** em **24 configurações** (Test-Hard **integral 181.947 imagens** em 100% dos runs).  
+> **Total de execuções concluídas incluídas:** **34 runs** em **24 configurações** (Test-Hard **integral 181.947 imagens** em 100% dos runs).  
 > **Fonte por semente:** `tables/benchmark_fusao_lateral_por_semente.csv` | **Diagnósticos:** `tables/diagnostico_fusao_lateral.csv`.
 
 | Tier | Modelo | Mecanismo | Auxiliar | N | +Params (% Base) | Clean AUC | Hard 182k AUC | DF-40 AUC | Celeb-DF Víd. | FF++ Víd. | **Média 5 AUC** | **Δ vs Base** | Média 5 Revoc. |
 | :-: | :--- | :--- | :--- | :-: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | T1 | `lateral_clip_zero_conv_fft_mag` | zero_conv | `fft_mag` | **5** | +1.010M (**+1.18%**) | 91.64 ± 0.31% | 85.48 ± 0.49% | 80.03 ± 2.24% | 70.58 ± 3.43% | 76.62 ± 2.25% | **80.87 ± 1.39%** | **+1.43 pp** | 78.56 ± 1.73% |
-| T1 | `lateral_clip_zero_conv_srm_only` | zero_conv | `srm_only` | **1** | +1.011M (**+1.18%**) | 91.28% | 84.89% | 79.90% | 70.31% | 77.57% | **80.79%** | **+1.68 pp** | 78.41% |
-| T1 | `lateral_clip_film_fft_highpass` | film | `fft_highpass` | **4** | +1.098M (**+1.28%**) | 91.27 ± 0.33% | 85.35 ± 0.47% | 80.82 ± 0.31% | 68.63 ± 0.70% | 76.68 ± 1.79% | **80.55 ± 0.33%** | **+1.06 pp** | 74.62 ± 3.43% |
+| T1 | `lateral_clip_film_fft_highpass` | film | `fft_highpass` | **5** | +1.098M (**+1.28%**) | 91.29 ± 0.29% | 85.34 ± 0.40% | 80.18 ± 1.45% | 68.69 ± 0.62% | 76.22 ± 1.86% | **80.34 ± 0.55%** | **+0.90 pp** | 74.83 ± 3.01% |
+| T1 | `lateral_clip_zero_conv_srm_only` | zero_conv | `srm_only` | **3** | +1.011M (**+1.18%**) | 91.27 ± 0.03% | 85.21 ± 0.31% | 78.70 ± 1.12% | 69.18 ± 2.37% | 76.83 ± 1.48% | **80.24 ± 0.88%** | **+0.82 pp** | 77.69 ± 2.18% |
 | T1 | `lateral_clip_zero_conv_fourier_all_srm` | zero_conv | `fourier_all_srm` | **1** | +1.013M (**+1.18%**) | 92.04% | 85.38% | 80.02% | 66.27% | 75.21% | **79.79%** | **+0.68 pp** | 75.66% |
 | T1 | `lateral_clip_zero_conv_fft_phase` | zero_conv | `fft_phase` | **1** | +1.010M (**+1.18%**) | 91.46% | 84.82% | 80.74% | 67.21% | 74.16% | **79.68%** | **+0.57 pp** | 76.15% |
 | T1 | `lateral_clip_zero_conv_fft_highpass` | zero_conv | `fft_highpass` | **1** | +1.010M (**+1.18%**) | 91.80% | 85.03% | 79.06% | 65.45% | 74.01% | **79.07%** | **-0.04 pp** | 77.89% |

@@ -1,7 +1,7 @@
 # Catálogo Completo de Experimentos e Resultados — TCC & Pesquisa em Detecção de Deepfakes
 
 > **Última consolidação:** 2026-12-08 | **Branch:** `feat/moe-multidomain-scratch`  
-> **Escopo:** Inventário unificado de **LITERALMENTE TODOS os 517 modelos treinados/concluídos** (mais 100 avaliações MFFI→FF++, 306 avaliações DF-40 P2 e 4 grupos de Ensembles) com **ROC-AUC, Revocação calibrada (Recall), Test-Hard integral (181.947 imagens) e eficiência de parâmetros** (veja também [AUDITORIA_E_REVOCACAO_COMPLETA.md](AUDITORIA_E_REVOCACAO_COMPLETA.md)).
+> **Escopo:** Inventário unificado de **LITERALMENTE TODOS os 520 modelos treinados/concluídos** (mais 100 avaliações MFFI→FF++, 306 avaliações DF-40 P2 e 4 grupos de Ensembles) com **ROC-AUC, Revocação calibrada (Recall), Test-Hard integral (181.947 imagens) e eficiência de parâmetros** (veja também [AUDITORIA_E_REVOCACAO_COMPLETA.md](AUDITORIA_E_REVOCACAO_COMPLETA.md) e [DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md](DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md)).
 
 ---
 
@@ -14,7 +14,7 @@
 | **3** | **Ensembles Sistemáticos (4 grupos × 8 métodos de fusão)** | **Top-2 a Top-5** em 4 categorias + Super-Ensembles corrigidos | MFFI Val/Test/Hard, Celeb-DF Vídeo/Frame, DF-40 P1 & P2 (**AUC + Revocação**) | `tables/benchmark_4groups_top2_top4.*`, `tables/benchmark_4groups_top2_top4_com_revocacao.md`, `tables/tabela_super_ensembles_top2_top5.*` |
 | **4** | **Benchmark Bidirecional FaceForensics++ c23 (5 seeds, Test-Hard INTEGRAL 181.947)** | **100 avaliações** MFFI→FF++ (`bfloat16` + revocação) + **90 runs** FF++→Cross (100% integral) | FF++ c23 (4 manipulações), Celeb-DF v2, DF-40 P1, MFFI Clean/Hard 182k | `tables/tabela_consolidada_mffi_on_ffpp_5seeds.*`, `tables/benchmark_mffi_models_on_ffpp_test.*`, `tables/benchmark_ffpp_models_cross_dataset.csv`, `tables/tabela_consolidada_ffpp_cross_dataset_5seeds.*` |
 | **5** | **Fourier + SRM sob Treinamento Robusto (5 seeds, Test-Hard INTEGRAL 181.947)** | **43 runs** (8 configs × 5 seeds + 3 extras SRM-only) | MFFI Clean (182k), Test-Hard (182k), DF-40 P1, Celeb-DF Vídeo, FF++ Vídeo (**AUC + Revocação**) | `tables/tabela_consolidada_fourier_robust_5seeds.*`, `tables/benchmark_fourier_robust_por_semente.csv`, `results/tables/fourier_robust_5seeds.tex` |
-| **6** | **Fusão Lateral sobre Backbones Congelados (Zero-Conv, FiLM, Multi-Branch — Campanha 5 Seeds)** | **31 runs concluídos** *(24 configs; `clip_zc_mag` 5/5, `clip_fm_hp` 4/5; restante em fila SLURM)* | MFFI Clean/Hard (integral 182k), DF-40 P1, Celeb-DF Vídeo, FF++ Vídeo (**AUC + Revocação + % Parâmetros + Diagnósticos**) | `tables/benchmark_fusao_lateral_por_semente.csv`, `tables/tabela_consolidada_fusao_lateral_5seeds.*`, `tables/eficiencia_parametros_fusao_lateral.*`, `tables/diagnostico_fusao_lateral.csv` |
+| **6** | **Fusão Lateral sobre Backbones Congelados (Zero-Conv, FiLM, Multi-Branch — Campanha 5 Seeds)** | **34 runs concluídos** *(24 configs; `clip_zc_mag` **5/5**, `clip_fm_hp` **5/5**, `clip_zc_srm` **3/5**; restante em fila SLURM)* | MFFI Clean/Hard (integral 182k), DF-40 P1, Celeb-DF Vídeo, FF++ Vídeo (**AUC + Revocação + % Parâmetros + Diagnósticos**) | `tables/benchmark_fusao_lateral_por_semente.csv`, `tables/tabela_consolidada_fusao_lateral_5seeds.*`, `tables/eficiencia_parametros_fusao_lateral.*`, `tables/diagnostico_fusao_lateral.csv` |
 | **7** | **MoE Multidomínio do Zero (`scratch_robust`, K=3..6)** | **10 runs reais** (DINO/MobileNet) + **1 piloto** `moe_frequency` | MFFI Clean/Hard, DF-40 P1, Celeb-DF Vídeo, FF++ Vídeo (**AUC + Revocação** + routing weights) | `tables/resultados_fusao_lateral_e_moe_com_revocacao.md`, `tables/diagnostico_moe_routing_weights.csv` |
 | **8** | **Treino no DF-40 → Cross-Dataset (`df40_trained`)** | **2 runs** (`dino_srm`, `resnet_srm`, seed 42) | DF-40 Test, Celeb-DF v2, MFFI Clean/Hard | `tables/benchmark_df40_trained_cross_dataset.csv`, `results/experiment_artifacts/df40_trained/` |
 | **9** | **Extensões Experimentais (Graphs, Reconstruction, SBI, VLMs)** | **25 runs** (GAT, SupCon, CAE, Recon-Only, SBI, SmolVLM, Qwen2.5-VL-3B) | MFFI Val/Test, Celeb-DF v2, DF-40 P1 (**AUC + Revocação**) | `tables/benchmark_extensoes_experimentais.*`, `results/experiment_artifacts/experimental/` |
@@ -79,14 +79,16 @@
 
 ---
 
-### 2.5 Fusão Lateral (31 runs concluídos — 5 seeds em andamento) e Eficiência de Parâmetros
-*Fontes:* `tables/benchmark_fusao_lateral_por_semente.csv`, `tables/tabela_consolidada_fusao_lateral_5seeds.md`, `tables/eficiencia_parametros_fusao_lateral.md`, `tables/resultados_fusao_lateral_e_moe_com_revocacao.md`
+### 2.5 Fusão Lateral (34 runs concluídos — 5 seeds em andamento) e Eficiência de Parâmetros
+*Fontes:* `tables/benchmark_fusao_lateral_por_semente.csv`, `tables/tabela_consolidada_fusao_lateral_5seeds.md`, `tables/eficiencia_parametros_fusao_lateral.md`, `DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md`
 
 #### Principais resultados multi-seed e seed 42 (Test-Hard integral 181.947 imagens)
 - **`lateral_clip_zero_conv_fft_mag` (5/5 seeds concluídas | +1,010M = +1,18% de parâmetros):**
   - Clean: **91,64 ± 0,31%** | Hard 182k: **85,48 ± 0,49%** | DF-40: **80,03 ± 2,24%** | Celeb-DF Víd.: **70,58 ± 3,43%** | FF++ Víd.: **76,62 ± 2,25%** → **Média 5 AUC: 80,87 ± 1,39%** (**+1,43 pp** pareado sobre baseline CLIP RGB† 5 seeds `79,45 ± 0,44%`).
-- **`lateral_clip_film_fft_highpass` (4/5 seeds concluídas | +1,098M = +1,28% de parâmetros):**
-  - Clean: **91,27 ± 0,33%** | Hard 182k: **85,35 ± 0,47%** | DF-40: **80,82 ± 0,31%** | Celeb-DF Víd.: **68,63 ± 0,70%** | FF++ Víd.: **76,68 ± 1,79%** → **Média 5 AUC: 80,55 ± 0,33%** (**+1,06 pp** pareado).
+- **`lateral_clip_film_fft_highpass` (5/5 seeds concluídas | +1,098M = +1,28% de parâmetros):**
+  - Clean: **91,29 ± 0,29%** | Hard 182k: **85,34 ± 0,40%** | DF-40: **80,18 ± 1,45%** | Celeb-DF Víd.: **68,69 ± 0,62%** | FF++ Víd.: **76,22 ± 1,86%** → **Média 5 AUC: 80,34 ± 0,55%** (**+0,90 pp** pareado).
+- **`lateral_clip_zero_conv_srm_only` (3/5 seeds concluídas | +1,011M = +1,18% de parâmetros):**
+  - Clean: **91,27 ± 0,03%** | Hard 182k: **85,21 ± 0,31%** | DF-40: **78,70 ± 1,12%** | Celeb-DF Víd.: **69,18 ± 2,37%** | FF++ Víd.: **76,83 ± 1,48%** → **Média 5 AUC: 80,24 ± 0,88%** (**+0,82 pp** pareado).
 - **`lateral_zero_conv_fft_highpass` (DINOv3, seed 42 | +0,617M = +0,70% de parâmetros):**
   - Média 5 AUC **78,51%** (**+2,43 pp** sobre DINOv3 RGB†), com **DF-40 = 82,55%** (+4,87 pp) e **FF++ = 65,44%** (+2,97 pp).
 - **`lateral_film_fft_highpass` (DINOv3, seed 42 | +1,054M = +1,20% de parâmetros):**
@@ -100,7 +102,7 @@
 | **DINOv3 ConvNeXt-B RGB†** | FiLM (1 ramo) | 87,57M | +1,054M (1,05M) | **+1,20%** | 4,0 MB | `fft_highpass` (1s): **78,14%** (**+2,06 pp**) |
 | **DINOv3 ConvNeXt-B RGB†** | Multi-Branch MB2 / MB3 / MB4 | 87,57M | +0,830M / +1,244M / +1,659M | **+0,95% / +1,42% / +1,89%** | 3,2–6,4 MB | `mb2_hp_srm` (1s): **77,92%** (**+1,84 pp**) |
 | **CLIP ViT-B/16 RGB†** | Zero-Conv (1 ramo) | 85,80M | +1,010M (1,01M) | **+1,18%** | 3,9 MB | `fft_mag` (**5s**): **80,87%** (**+1,43 pp**) |
-| **CLIP ViT-B/16 RGB†** | FiLM (1 ramo) | 85,80M | +1,098M (1,10M) | **+1,28%** | 4,2 MB | `fft_highpass` (**4s**): **80,55%** (**+1,06 pp**) |
+| **CLIP ViT-B/16 RGB†** | FiLM (1 ramo) | 85,80M | +1,098M (1,10M) | **+1,28%** | 4,2 MB | `fft_highpass` (**5s**): **80,34%** (**+0,90 pp**) |
 | **CLIP ViT-B/16 RGB†** | Multi-Branch MB2 / MB3 / MB4 | 85,80M | +1,422M / +2,133M / +2,843M | **+1,66% / +2,49% / +3,31%** | — | *Na fila SLURM (5 seeds)* |
 | **DINOv3 Freq/SRM† (Inverso)** | Zero-Conv RGB (1 ramo) | 87,57M | +0,618M (618k) | **+0,71%** | 2,4 MB | `fft_mag+rgb` (1s): **65,46%** (**+8,14 pp**) |
 | **ResNet-18 SRM† (Inverso)** | Zero-Conv RGB (1 ramo) | 11,18M | +0,443M (443k) | **+3,96%** | 1,7 MB | `srm+rgb` (1s): **71,73%** (-0,10 pp) |
@@ -122,5 +124,6 @@
 ---
 
 ## 3. Artefatos Leves Arquivados (`results/experiment_artifacts/`)
-- `lateral_fusion_diagnostics/` (**31 JSONs** — todos os runs concluídos), `moe_routing_weights/` (11 JSONs), `df40_trained/` (2 JSONs + históricos) e `experimental/` (métricas JSON/CSV das 5 frentes experimentais).
+- `lateral_fusion_diagnostics/` (**34 JSONs** — todos os runs concluídos), `moe_routing_weights/` (11 JSONs), `df40_trained/` (2 JSONs + históricos) e `experimental/` (métricas JSON/CSV das 5 frentes experimentais).
+- Documentação de decisões e roadmap: [DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md](DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md) e [AUDITORIA_E_REVOCACAO_COMPLETA.md](AUDITORIA_E_REVOCACAO_COMPLETA.md).
 - Scripts de reprodução: `scripts/export_all_experiments_to_git.py`, `scripts/export_lateral_5seeds_and_params.py`, `scripts/consolidate_final_5seeds_tables.py`, `scripts/compute_ensembles_and_local_recall.py`, `scripts/fix_super_ensembles_and_all_methods_recall.py`, `scripts/eval_integral_multipass_gpu.py`.

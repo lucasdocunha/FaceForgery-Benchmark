@@ -5,7 +5,7 @@ DINOv3 ConvNeXt-Base RGB†,Multi-Branch Zero-Conv MB2 (2 ramos),87566466,87.57,
 DINOv3 ConvNeXt-Base RGB†,Multi-Branch Zero-Conv MB3 (3 ramos),87566466,87.57,1244424,1.244,4098,88.81,1.42,1.41,4.8,lateral_dino_mb3_mag_hp_srm,1,76.53,0.45
 DINOv3 ConvNeXt-Base RGB†,Multi-Branch Zero-Conv MB4 (4 ramos),87566466,87.57,1658976,1.659,4098,89.23,1.89,1.86,6.39,lateral_dino_mb4_mag_hp_phase_srm,1,77.31,1.23
 CLIP ViT-B/16 RGB†,Single-branch Zero-Conv (1 ramo),85798658,85.8,1010208,1.01,1538,86.81,1.18,1.17,3.87,lateral_clip_zero_conv_fft_mag,5,80.87,1.43
-CLIP ViT-B/16 RGB†,Single-branch FiLM (1 ramo),85798658,85.8,1097728,1.098,1538,86.9,1.28,1.27,4.21,lateral_clip_film_fft_highpass,4,80.55,1.06
+CLIP ViT-B/16 RGB†,Single-branch FiLM (1 ramo),85798658,85.8,1097728,1.098,1538,86.9,1.28,1.27,4.21,lateral_clip_film_fft_highpass,5,80.34,0.9
 CLIP ViT-B/16 RGB†,Multi-Branch Zero-Conv MB2 (2 ramos),85798658,85.8,1422000,1.422,1538,87.22,1.66,1.63,,Na fila (5 seeds),0,,
 CLIP ViT-B/16 RGB†,Multi-Branch Zero-Conv MB3 (3 ramos),85798658,85.8,2132616,2.133,1538,87.93,2.49,2.43,,Na fila (5 seeds),0,,
 CLIP ViT-B/16 RGB†,Multi-Branch Zero-Conv MB4 (4 ramos),85798658,85.8,2843232,2.843,1538,88.64,3.31,3.21,,Na fila (5 seeds),0,,

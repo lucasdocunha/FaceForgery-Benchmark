@@ -1,4 +1,5 @@
 modelo_id,seed,fusion_mode,aux_mode,trainable_params_m,added_overhead_pct,best_epoch,ep0_val_auc,best_val_auc,clean_stage0_ratio,clean_stage1_ratio,clean_stage2_ratio,clean_stage3_ratio,hard_stage0_ratio,hard_stage1_ratio,hard_stage2_ratio,hard_stage3_ratio
+lateral_clip_film_fft_highpass,7,film,fft_highpass,1.099,1.279,6,0.9846315020281527,0.9865819575306419,,,,,,,,
 lateral_clip_film_fft_highpass,42,film,fft_highpass,1.099,1.279,3,0.9851963741107823,0.9870282188804929,,,,,,,,
 lateral_clip_film_fft_highpass,123,film,fft_highpass,1.099,1.279,5,0.9848370221385878,0.9876236440803353,,,,,,,,
 lateral_clip_film_fft_highpass,2024,film,fft_highpass,1.099,1.279,4,0.9840414987965947,0.9859698561355603,,,,,,,,
@@ -12,6 +13,8 @@ lateral_clip_zero_conv_fft_mag,2025,zero_conv,fft_mag,1.012,1.177,7,0.9837618627
 lateral_clip_zero_conv_fft_phase,42,zero_conv,fft_phase,1.012,1.177,8,0.9851963741107823,0.9861502760605696,,,,,,,,
 lateral_clip_zero_conv_fourier_all_srm,42,zero_conv,fourier_all_srm,1.014,1.18,8,0.9851963741107823,0.9876848946832948,,,,,,,,
 lateral_clip_zero_conv_srm_only,42,zero_conv,srm_only,1.013,1.179,3,0.9851963741107823,0.9873519798871849,,,,,,,,
+lateral_clip_zero_conv_srm_only,2024,zero_conv,srm_only,1.013,1.179,4,0.9840414987965947,0.9851489080185977,,,,,,,,
+lateral_clip_zero_conv_srm_only,2025,zero_conv,srm_only,1.013,1.179,3,0.9837618627954429,0.9858992813959825,,,,,,,,
 lateral_dino_fft_highpass_zero_conv_rgb,42,zero_conv,rgb,0.622,0.706,7,0.8438251870673673,0.846904303875254,,,,,,,,
 lateral_dino_fft_mag_zero_conv_rgb,42,zero_conv,rgb,0.622,0.706,8,0.8546700724802623,0.8375328668146818,,,,,,,,
 lateral_dino_fourier_all_srm_zero_conv_rgb,42,zero_conv,rgb,0.622,0.706,2,0.7823817518440955,0.7842908900501863,,,,,,,,
