@@ -1,0 +1,51 @@
+\section{Introduction}\label{sec:intro}
+
+The spread of \gls{aigc} has made synthetic faces and identity manipulation increasingly realistic and accessible~\cite{goodfellow2020gan,dossantos2026face}. Such content threatens privacy, biometric security, and information integrity, which makes automatic face forgery detection essential. Its practical reliability, however, remains limited~\cite{lopes2025alem,ivanovska2024vulnerability}. Most detectors are trained as binary classifiers on curated benchmarks and reach \gls{auc} values above 0.99 there, but they learn generator- or acquisition-specific cues and degrade sharply when the test distribution changes~\cite{wang2020cnn,lin2024detecting}. This gap is critical because images shared online are routinely compressed, resized, blurred, or re-encoded, which may erase the subtle traces that forensic models rely on.
+
+\paragraph{Where we started.}
+In a previous conference paper~\cite{cunha2026sibgrapi}, we used the \gls{mffi} dataset~\cite{miao2025mffi} to build a standardized benchmark of face forgery detection under realistic degradation. \gls{mffi} offers more than 50 forgery techniques, diverse authentic sources, and a degraded version of its test set (\testhard{}, called Test-D in the original release). We compared six model families (Xception~\cite{chollet2017xception}, ResNet-18~\cite{he2016resnet}, MobileNetV3~\cite{howard2019mobilenetv3}, a \gls{vit}~\cite{dosovitskiy2021vit}, a CLIP-style encoder~\cite{radford2021clip}, and a frozen DINOv3 backbone~\cite{simeoni2026dinov3}) across seven spatial, spectral, and hybrid input representations. Three findings from that study motivate the present article:
+\begin{enumerate}
+    \item clean-set performance is not a reliable indicator of robustness: Xception with RGB input had the best clean \gls{auc} (0.884) and fell to 0.609 on \testhard{}, whereas the frozen DINOv3 backbone, with only a linear head, obtained the best degraded result (0.726);
+    \item Fourier-domain cues helped most when concatenated with RGB for convolutional networks trained from scratch, while purely spectral inputs consistently underperformed spatial ones;
+    \item qualitative attribution maps suggested that convolutional detectors focus on localized artifacts, whereas DINOv3 spreads its evidence over broader facial structure.
+\end{enumerate}
+That study also had clear limits, which we stated as such: five of the six families were trained from scratch (so the benchmark said little about pre-trained models), DINOv3 was only evaluated frozen, all experiments used a single dataset, and each result averaged three seeds.
+
+\paragraph{What this article adds.}
+We keep the \gls{mffi} protocol of the conference paper fixed and extend it in the directions that the limitations above call for. Table~\ref{tab:scope} summarizes the difference in scope. In short, the extension contributes:
+\begin{itemize}
+    \item \textbf{Fine-tuning of every model family}, under a conventional recipe and under a robust augmentation policy that simulates compression, blur, and noise during training (\cref{sec:setup:regimes}). This answers whether the DINOv3 advantage persists once the backbone is adapted, and it separates what comes from pre-training from what comes from augmentation.
+    \item \textbf{A new input representation}, noise residuals from fixed \gls{srm} filters~\cite{fridrich2012rich}, in RGB+SRM and SRM-only variants, plus Fourier-based inputs under robust training (\cref{sec:setup:repr}).
+    \item \textbf{New models}: lateral \emph{Zero-Conv}~\cite{zhang2023controlnet} and \gls{film}~\cite{perez2018film} fusion, which inject spectral and residual side information into a frozen pre-trained detector with roughly 1\% additional parameters (and a multi-branch variant), and a multi-domain \gls{moe} trained from scratch (\cref{sec:setup:lateral,sec:setup:moe}).
+    \item \textbf{New baselines}: fine-tuned versions of all six families, FaceForensics++-trained counterparts, and single-seed pilots of graph, metric-learning, reconstruction, self-blended-image, and vision-language detectors that serve as negative or inconclusive references (\cref{sec:results:moe}).
+    \item \textbf{Ensembles with different fusion strategies}: eight fusion rules and four committee families, with members and rule chosen by exhaustive search on the validation set only (\cref{sec:setup:ens}).
+    \item \textbf{Cross-dataset evaluation and discussion} on Celeb-DF v2, DF-40, and \gls{ffpp}, in both directions (trained on \gls{mffi}, tested on \gls{ffpp}; and trained on \gls{ffpp}, tested on \gls{mffi}) (\cref{sec:results:cross}).
+    \item \textbf{A much larger experimental volume}: five seeds per configuration instead of three, and 517 trained models in total (\cref{tab:campaigns}), with an audit of the evaluation code that corrected several silent errors (\cref{sec:setup:audit}).
+\end{itemize}
+
+\begin{table}[t]
+\caption{Scope of the conference version~\cite{cunha2026sibgrapi} and of this extension.}\label{tab:scope}
+\small
+\begin{tabular}{@{}p{3.1cm}p{3.6cm}p{5.6cm}@{}}
+\toprule
+Aspect & Conference version & This article\\
+\midrule
+Training regimes & scratch; frozen DINOv3 & scratch/frozen (recap), fine-tuning, robust fine-tuning\\
+Fine-tuned models & none & all six families\\
+Input representations & 7 (RGB, Fourier variants) & 7 + SRM (RGB+SRM, SRM-only) + Fourier under robust training\\
+New model types & --- & Zero-Conv, FiLM, multi-branch, \gls{moe}\\
+Ensembles & --- & 4 committee families, 8 fusion rules\\
+Datasets & \gls{mffi} & \gls{mffi}, Celeb-DF v2, DF-40, \gls{ffpp} c23\\
+Transfer directions & --- & \gls{mffi}$\rightarrow$others and \gls{ffpp}$\rightarrow$others\\
+Seeds per configuration & 3 & 5 (canonical set)\\
+Trained models & 30 configurations $\times$ 3 seeds & 517 runs\\
+Metrics & \gls{auc}, accuracy & \gls{auc}, calibrated recall, 5-benchmark average\\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\paragraph{Headline results.}
+Robust fine-tuning raises the \testhard{} \gls{auc} of all six families; for DINOv3 it moves from \numFtDinoHard{} (conventional fine-tuning) to \numRobustDinoHard{}, and it keeps the clean-to-degraded gap between \numRobustGapMin{} and \numRobustGapMax{}. Early concatenation of spectral channels, which helped scratch-trained CNNs in the conference paper, no longer helps pre-trained backbones; lateral fusion preserves the pre-trained pathway and gives a small but consistent gain for CLIP. Ensembles selected on validation data reach \gls{auc} \numEnsBestTest{} on the clean test set and \numEnsBestTestHard{} on \testhard{}, compared with 0.877 and 0.720 for the best published \gls{mffi}-trained baselines~\cite{miao2025mffi}. These two figures come from two different committees (a hybrid RGB+SRM/Fourier committee for the clean set and a spatial CLIP+DINOv3 committee for the degraded set); no single committee is best on both. Our best clean figure is also close to the 0.961 reported for a detector trained on 12.5M samples~\cite{defakerone2026}, although that figure is not directly comparable (\cref{sec:results:sota}).
+
+The rest of the article is organized as follows. \Cref{sec:related} reviews related work, concentrating on what is new relative to the conference paper. \Cref{sec:setup} describes the data, models, and protocols, and \cref{sec:results} presents the results and a discussion of limitations. \Cref{sec:conclusions} concludes.

@@ -1,0 +1,25 @@
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcc ccccc}
+\toprule
+Model & Input & $n$ & Col.$^{a}$ & FF++ test & Celeb-DF & DF-40 & MFFI Test & MFFI Test-Hard\\
+\midrule
+ResNet-18 & RGB+Mag & 5 & 0 & 0.947{\scriptsize$\pm$0.006} & 0.711{\scriptsize$\pm$0.027} & 0.699{\scriptsize$\pm$0.029} & 0.581{\scriptsize$\pm$0.013} & 0.565{\scriptsize$\pm$0.010}\\
+ResNet-18 & RGB & 5 & 0 & 0.960{\scriptsize$\pm$0.004} & 0.706{\scriptsize$\pm$0.031} & 0.674{\scriptsize$\pm$0.013} & 0.577{\scriptsize$\pm$0.016} & 0.560{\scriptsize$\pm$0.007}\\
+ResNet-18 & RGB+SRM & 5 & 0 & 0.962{\scriptsize$\pm$0.003} & 0.724{\scriptsize$\pm$0.020} & 0.681{\scriptsize$\pm$0.014} & 0.580{\scriptsize$\pm$0.007} & 0.563{\scriptsize$\pm$0.003}\\
+ResNet-18 & SRM-only & 5 & 0 & 0.948{\scriptsize$\pm$0.010} & 0.800{\scriptsize$\pm$0.028} & 0.698{\scriptsize$\pm$0.045} & 0.565{\scriptsize$\pm$0.009} & 0.548{\scriptsize$\pm$0.012}\\
+Xception & RGB+Mag & 5 & 0 & 0.798{\scriptsize$\pm$0.096} & 0.665{\scriptsize$\pm$0.059} & 0.685{\scriptsize$\pm$0.024} & 0.543{\scriptsize$\pm$0.033} & 0.530{\scriptsize$\pm$0.029}\\
+Xception & RGB & 5 & 0 & 0.818{\scriptsize$\pm$0.085} & 0.661{\scriptsize$\pm$0.060} & 0.665{\scriptsize$\pm$0.020} & 0.561{\scriptsize$\pm$0.020} & 0.539{\scriptsize$\pm$0.020}\\
+Xception & RGB+SRM & 5 & 0 & 0.819{\scriptsize$\pm$0.086} & 0.647{\scriptsize$\pm$0.053} & 0.654{\scriptsize$\pm$0.013} & 0.562{\scriptsize$\pm$0.023} & 0.544{\scriptsize$\pm$0.024}\\
+Xception & SRM-only & 5 & 0 & 0.789{\scriptsize$\pm$0.094} & 0.743{\scriptsize$\pm$0.037} & 0.629{\scriptsize$\pm$0.022} & 0.537{\scriptsize$\pm$0.032} & 0.516{\scriptsize$\pm$0.031}\\
+ViT-B/16 & RGB+Mag & 5 & 0 & 0.862{\scriptsize$\pm$0.007} & 0.765{\scriptsize$\pm$0.022} & 0.728{\scriptsize$\pm$0.026} & 0.569{\scriptsize$\pm$0.015} & 0.554{\scriptsize$\pm$0.012}\\
+ViT-B/16 & RGB & 5 & 0 & 0.888{\scriptsize$\pm$0.032} & 0.777{\scriptsize$\pm$0.009} & 0.704{\scriptsize$\pm$0.010} & 0.582{\scriptsize$\pm$0.017} & 0.552{\scriptsize$\pm$0.018}\\
+ViT-B/16 & RGB+SRM & 5 & 0 & 0.882{\scriptsize$\pm$0.032} & 0.776{\scriptsize$\pm$0.022} & 0.703{\scriptsize$\pm$0.040} & 0.588{\scriptsize$\pm$0.022} & 0.562{\scriptsize$\pm$0.018}\\
+CLIP ViT-B/16 & RGB+Mag & 5 & 1 & 0.848{\scriptsize$\pm$0.136} & 0.744{\scriptsize$\pm$0.086} & 0.763{\scriptsize$\pm$0.021} & 0.594{\scriptsize$\pm$0.068} & 0.581{\scriptsize$\pm$0.061}\\
+CLIP ViT-B/16 & RGB & 5 & 1 & 0.861{\scriptsize$\pm$0.149} & 0.800{\scriptsize$\pm$0.099} & 0.768{\scriptsize$\pm$0.049} & 0.643{\scriptsize$\pm$0.086} & 0.602{\scriptsize$\pm$0.065}\\
+CLIP ViT-B/16 & RGB+SRM & 5 & 1 & 0.859{\scriptsize$\pm$0.156} & 0.784{\scriptsize$\pm$0.093} & 0.772{\scriptsize$\pm$0.057} & 0.604{\scriptsize$\pm$0.067} & 0.585{\scriptsize$\pm$0.058}\\
+DINOv3 & RGB+Mag & 5 & 1 & 0.785{\scriptsize$\pm$0.187} & 0.702{\scriptsize$\pm$0.116} & 0.587{\scriptsize$\pm$0.073} & 0.574{\scriptsize$\pm$0.046} & 0.552{\scriptsize$\pm$0.035}\\
+DINOv3 & RGB & 5 & 1 & 0.877{\scriptsize$\pm$0.211} & 0.777{\scriptsize$\pm$0.163} & 0.583{\scriptsize$\pm$0.048} & 0.625{\scriptsize$\pm$0.073} & 0.589{\scriptsize$\pm$0.051}\\
+DINOv3 & RGB+SRM & 5 & 1 & 0.860{\scriptsize$\pm$0.204} & 0.785{\scriptsize$\pm$0.161} & 0.573{\scriptsize$\pm$0.057} & 0.599{\scriptsize$\pm$0.074} & 0.578{\scriptsize$\pm$0.050}\\
+DINOv3 & SRM-only & 5 & 2 & 0.718{\scriptsize$\pm$0.174} & 0.648{\scriptsize$\pm$0.137} & 0.592{\scriptsize$\pm$0.108} & 0.517{\scriptsize$\pm$0.019} & 0.509{\scriptsize$\pm$0.010}\\
+\bottomrule
+\end{tabular}}

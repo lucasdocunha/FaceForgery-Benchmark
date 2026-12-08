@@ -1,0 +1,86 @@
+\section{Experimental setup}\label{sec:setup}
+
+This section recaps the protocol of the conference paper~\cite{cunha2026sibgrapi}, which we keep unchanged, and then describes what is new. Everything marked as new was run under the same data splits and the same evaluation code.
+
+\subsection{Data and evaluation partitions}\label{sec:setup:data}
+
+\paragraph{\gls{mffi} (training and main evaluation).}
+All models are trained on the official \gls{mffi} training split of 524,429 images and validated on 147,363 images. The clean \emph{Test} partition has 181,947 images, about 57\% of them forged. \testhard{} is the degraded version of the same images (Test-D in the original release~\cite{miao2025mffi}), with compression, resizing, and blurring. All reported \testhard{} numbers use the full 181,947 images; the audit described in \cref{sec:setup:audit} removed earlier subsets of 5,000 images that had biased some tables by up to 3 points.
+
+\paragraph{External datasets.}
+We use three datasets exclusively for evaluation of \gls{mffi}-trained models (and for training in the reverse direction, \cref{sec:results:cross}).
+\begin{itemize}
+    \item \textbf{Celeb-DF v2}~\cite{li2020celebdf}: the official test list of 518 videos (178 real, 340 fake). We sample 15 uniformly spaced frames per video, crop faces with an OpenCV Haar cascade, and average frame probabilities to obtain a video score; the metric is video-level \gls{auc}.
+    \item \textbf{DF-40}~\cite{yan2024df40}: we use two protocols. \emph{P1} is a balanced, unofficial subset (6,147 fake and 4,999 real images) that allows \gls{auc}. \emph{P2} follows the DeepfakeBench-style protocol of scoring all 650,549 fake images of 24 techniques; it has no real images, so only recall at a fixed threshold is defined.
+    \item \textbf{\gls{ffpp} c23}~\cite{rossler2019faceforensics}: 1,000 original and 4,000 manipulated videos (Deepfakes, Face2Face, FaceSwap, NeuralTextures) at c23 compression, with the official 720/140/140 video split and 30 uniformly spaced frames per video (108,000 training and 21,000 validation and test images). Video-level scores average frame probabilities.
+\end{itemize}
+
+\subsection{Input representations}\label{sec:setup:repr}
+
+Each image is decoded as RGB. The seven representations of the conference paper are RGB, log-magnitude, phase, complex spectrum, RGB+Mag, a high-pass spectrum, and RGB+Freq (RGB with magnitude, phase, and high-pass channels); spectral modes use the luminance $Y=0.299R+0.587G+0.114B$ before a centered 2D \gls{fft}, and spatial augmentations are applied before the transform to keep channels aligned.
+
+\emph{New: noise residuals (\gls{srm}).} We apply three fixed high-pass residual filters to the luminance channel, in the spirit of steganalysis rich models~\cite{fridrich2012rich}: a first-order horizontal difference, a second-order Laplacian, and a $5\times5$ ``square'' edge filter. Each residual is truncated to $[-3,3]$ and divided by 3. \emph{RGB+SRM} concatenates the three residuals to RGB (6 channels), and \emph{SRM-only} uses the residuals alone (3 channels). When a pre-trained backbone receives $C_{\text{in}}\neq3$ channels, we adapt its first layer by replicating or truncating the pre-trained filter slices and rescaling by $3/C_{\text{in}}$, so that activation magnitudes are preserved.
+
+\subsection{Training regimes}\label{sec:setup:regimes}
+
+The conference paper trained five families from scratch and kept DINOv3 frozen. We add two regimes in which every family starts from pre-trained weights (Xception, ResNet-18, and MobileNetV3 from ImageNet; ViT-B/16 from ImageNet-21k; CLIP ViT-B/16 from OpenAI; DINOv3 ConvNeXt-Base~\cite{liu2022convnext} from the LVD-1689M release):
+\begin{itemize}
+    \item \textbf{Fine-tuning} (``finetune''). The last two stages of the backbone and the classification head are trainable, with a backbone learning rate ten times smaller than the head learning rate. \RL{Confirm the exact learning rates and schedule: the training configuration lists $10^{-4}$ (backbone) and $10^{-3}$ (head), whereas the internal retrospective lists $2\times10^{-5}$ and $2\times10^{-4}$; the ratio is 10 in both.} Augmentation is light (random crop, horizontal flip, mild color jitter). Training uses AdamW~\cite{loshchilov2019adamw}, up to 50 epochs, early stopping with patience 8, and a plateau scheduler.
+    \item \textbf{Robust fine-tuning} (``finetune\_robust''). Same recipe, plus a stochastic degradation policy applied on the fly: rotation of up to $\pm30^\circ$ ($p{=}0.5$), contrast factor 0.4--1.8 ($p{=}0.5$), brightness 0.5--1.8 ($p{=}0.5$), sharpness 0.2--2.0 ($p{=}0.3$), Gaussian blur with $\sigma\in[0.5,2]$ ($p{=}0.3$), JPEG compression with quality 25--90 ($p{=}0.5$), and additive Gaussian noise with $\sigma\in[0.01,0.08]$ ($p{=}0.5$).
+\end{itemize}
+The two regimes use pre-trained base models, whereas the conference results use smaller scratch-trained variants for ViT and CLIP (hidden size 128 and 256), so comparisons between the conference results and fine-tuned ones confound pre-training with model scale. We say so wherever it matters. The robust policy was designed to cover degradation types that \testhard{} contains (compression, blur, noise); we discuss the consequence in \cref{sec:results:limits}.
+
+\subsection{Lateral fusion over frozen backbones}\label{sec:setup:lateral}
+
+Early concatenation changes the first layer of a pre-trained network, which can disturb the features it was trained to produce. As an alternative, we freeze a trained RGB detector $f$ (a robustly fine-tuned checkpoint) and add a light side encoder that processes a spectral or residual map $a(x)$ of the same image and injects the result into the frozen features.
+
+The side encoder is a four-stage pyramid (channel widths 32, 64, 128, 256 at resolutions $56^2$, $28^2$, $14^2$, $7^2$), each stage a strided convolution followed by a depthwise-separable residual block. For ConvNeXt-based DINOv3 and for ResNet, stage $\ell$ of the encoder, $s_\ell$, is fused into the output $h_\ell$ of the matching backbone stage; for CLIP, fusion is applied to the token sequence after transformer blocks 2, 5, 8, and 11. We use two fusion operators, both initialized as the identity so that training starts from the exact frozen model:
+\begin{align}
+\text{Zero-Conv:}\quad & h_\ell' = h_\ell + W_\ell\, s_\ell, \qquad W_\ell\ \text{a } 1{\times}1 \text{ convolution with } W_\ell{=}0,\ b_\ell{=}0 \text{ at initialization},\\
+\text{FiLM:}\quad & h_\ell' = (1+\Delta\gamma_\ell)\odot h_\ell + \beta_\ell, \qquad (\Delta\gamma_\ell,\beta_\ell)=\mathrm{MLP}_\ell(\mathrm{pool}(s_\ell)),\ \ \Delta\gamma_\ell = 0.5\tanh(\cdot),
+\end{align}
+with the last MLP layer zero-initialized. A \emph{multi-branch} variant uses several side encoders, one per cue (for example high-pass and SRM), and sums their Zero-Conv injections. Side dropout (rate 0.1) randomly disables the injection during training. The backbone stays frozen; the side encoder, the injectors, and the classification head are trained (side learning rate $5\times10^{-4}$, head learning rate $10^{-4}$, weight decay $10^{-2}$, 8 epochs, patience 3). The additional parameters range from 0.70\% to 1.90\% of the backbone (about 0.6--1.7M for DINOv3 and 1.0--1.1M for CLIP, \cref{tab:lateral}). We also test the \emph{reverse} direction, in which the frozen backbone was trained on a non-RGB input (SRM-only or Fourier) and RGB enters through the side branch.
+
+\subsection{Multi-domain mixture of experts}\label{sec:setup:moe}
+
+The \gls{moe} detector has $K\in\{3,\dots,6\}$ experts. Expert $k$ is a full backbone (MobileNetV3 or DINOv3 ConvNeXt) with its own head, trained from scratch on one channel slice of a stacked input: RGB (3 channels), magnitude (1), SRM (3), high-pass (1), phase (1), and edge (1), added in that order as $K$ grows. A router with layer normalization produces softmax weights over the experts' logits. All \gls{moe} models are trained from scratch with the robust policy of \cref{sec:setup:regimes}, so they are comparable to the scratch models of the conference paper, not to the fine-tuned ones.
+
+\subsection{Ensembles}\label{sec:setup:ens}
+
+An ensemble fuses the fake-class probabilities of $K$ individual checkpoints. We consider eight rules: arithmetic, geometric, and harmonic means; maximum; majority vote; mean weighted by validation \gls{auc}; convex weights obtained by minimizing the validation cross-entropy under a simplex constraint (SLSQP); and logistic-regression stacking~\cite{wolpert1992stacked}. Committees are drawn from four families: \emph{spatial robust} (RGB models with robust fine-tuning), \emph{spatial conventional} (RGB models with conventional fine-tuning), \emph{hybrid} (RGB+SRM and RGB+Fourier models), and \emph{non-RGB} (SRM-only and spectral models). For each family and each size $K\in\{2,3,4\}$, we search all combinations of candidate checkpoints and all rules exhaustively and keep the one with the highest \gls{auc} \emph{on the \gls{mffi} validation set}; no test or external data enters the selection. Stacking and convex weights are also fitted on the validation set only. Members are individual checkpoints (a given seed), not seed averages, and a few members come from the additional seed 987 that exists for some configurations.
+
+\subsection{Metrics, seeds, and statistics}\label{sec:setup:metrics}
+
+The primary metric is \gls{auc}, because it is threshold-independent and suited to the class imbalance of \gls{mffi}. We also report \emph{recall} (sensitivity for the fake class) at a decision threshold chosen by Youden's index~\cite{youden1950index} on the \gls{mffi} validation set and then frozen for every test set; this exposes how much the operating point drifts under degradation and across datasets. Because the benchmarks differ in difficulty, we summarize each model by the mean \gls{auc} over five benchmarks (\emph{Avg-5}): \gls{mffi} Test, \testhard{}, DF-40 P1, Celeb-DF video, and \gls{ffpp} video.
+
+Every configuration is run with five canonical seeds (42, 123, 2024, 7, 2025) and reported as mean $\pm$ sample standard deviation. Three kinds of runs deviate from this and are flagged where they occur: (i)~configurations for which fewer than five runs finished (the number of runs $n$ is shown in every table); (ii)~additional seed-987 runs, which we ignore in per-configuration statistics; and (iii)~runs whose training collapsed to a constant predictor (validation \gls{auc} below 0.55). The 20 collapsed runs of the conventionally fine-tuned complex-spectrum representation are kept and marked in \cref{tab:repr_hard}, since they reveal an instability rather than seed noise; collapsed \gls{ffpp} runs are counted in \cref{tab:cross_ffpp}. Note that the fusion experiments of \cref{sec:results:lateral} are mostly single-seed (\cref{tab:campaigns}).
+
+\subsection{Experimental campaigns}\label{sec:setup:campaigns}
+
+\Cref{tab:campaigns} lists the campaigns behind the results. The numbers are runs finished and evaluated at the time of writing; 517 trained models and 100 additional MFFI$\rightarrow$\gls{ffpp} evaluations are included, and the ensemble search operates on the saved predictions of these runs.
+
+\begin{table}[t]
+\caption{Experimental campaigns. ``Runs'' are trained models (or evaluations when stated). The seeds column gives the number of seeds per configuration.}\label{tab:campaigns}
+\small
+\begin{tabular}{@{}p{5.6cm}rll@{}}
+\toprule
+Campaign & Runs & Seeds & Where reported\\
+\midrule
+\gls{mffi}: fine-tuning, robust fine-tuning, SRM, scratch (6 families, 65 configurations) & 316 & 5 (some 1--4) & \cref{tab:regimes,tab:repr_hard,tab:repr_clean,tab:srm}\\
+Fourier and SRM inputs under robust training & 43 & 5 (some 1--2) & \cref{tab:fourier_robust}\\
+Lateral fusion on frozen backbones (24 configurations) & 31 & mostly 1 & \cref{tab:lateral,tab:lateral_reverse}\\
+Multi-domain \gls{moe} from scratch & 10 & 1--2 & \cref{tab:moe}\\
+Trained on \gls{ffpp} c23 & 90 & 5 & \cref{tab:cross_ffpp}\\
+Trained on DF-40 (SRM models) & 2 & 1 & text\\
+Exploratory pilots (graph, SupCon, reconstruction, SBI, VLM) & 25 & 1--5 & \cref{sec:results:moe}\\
+\midrule
+Total trained models & 517 & &\\
+\gls{mffi}$\rightarrow$\gls{ffpp} evaluations (additional) & 100 & 5 & \cref{tab:cross_mffi}\\
+Ensemble committees (exhaustive search over saved predictions) & 12 selected & --- & \cref{tab:ensembles}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Audit of the evaluation pipeline}\label{sec:setup:audit}
+
+Before writing this article, we audited the evaluation scripts and re-ran every affected evaluation, because several silent errors had changed numbers in earlier internal tables. The corrections that matter for the reader are: (i)~half-precision overflow produced \texttt{NaN} probabilities that were scored as 0.5, which made some CLIP runs look like chance on \gls{ffpp} and corrupted part of the DF-40 P2 files, so all evaluation now uses bfloat16 and corrupted files are excluded; (ii)~a regime check that tested equality with ``finetune'' rather than a prefix broke loading of some robust Xception checkpoints, which were then recovered; (iii)~\testhard{} had been scored on 5,000-image subsets for part of the runs and is now always the full 181,947 images; (iv)~ensemble tables that contained provisional values were recomputed from the saved predictions; and (v)~an earlier Celeb-DF evaluation compared fake-class probabilities against a label vector with inverted polarity, which reflected the ROC curve (an \gls{auc} near 0.7 appeared as near 0.3); it was fixed before the results reported here. Numbers from earlier internal summaries that predate this audit are not used.
