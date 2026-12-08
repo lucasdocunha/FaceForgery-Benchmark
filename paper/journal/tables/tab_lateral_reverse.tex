@@ -1,12 +1,12 @@
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{l c ccccc c}
+\begin{tabular}{l c cccc cc}
 \toprule
-Frozen non-RGB backbone & $+$Params & Clean & Test-Hard & DF-40 & Celeb-DF & FF++ & Avg-5 (alone $\rightarrow$ $+$RGB)\\
+Frozen non-RGB backbone & $+$Params & Test & Test-Hard & Celeb-DF & FF++ & Cross mean (alone) & Cross mean ($+$RGB)\\
 \midrule
-DINOv3 SRM-only & 0.71\% & 0.820 & 0.734 & 0.627 & 0.759 & 0.690 & 0.724 $\rightarrow$ 0.726\\
-ResNet-18 SRM-only & 3.96\% & 0.823 & 0.730 & 0.669 & 0.687 & 0.677 & 0.718 $\rightarrow$ 0.717\\
-DINOv3 High-Pass & 0.71\% & 0.746 & 0.682 & 0.542 & 0.635 & 0.675 & 0.591 $\rightarrow$ 0.656\\
-DINOv3 Magnitude & 0.71\% & 0.734 & 0.688 & 0.505 & 0.669 & 0.676 & 0.574 $\rightarrow$ 0.655\\
-DINOv3 SRM+Fourier-all & 0.71\% & 0.701 & 0.610 & 0.538 & 0.661 & 0.651 & 0.617 $\rightarrow$ 0.632\\
+DINOv3 SRM-only & 0.71\% & 0.820 & 0.734 & 0.759 & 0.690 & 0.735 & 0.725\\
+ResNet-18 SRM-only & 3.96\% & 0.823 & 0.730 & 0.687 & 0.677 & 0.707 & 0.682\\
+DINOv3 High-Pass & 0.71\% & 0.746 & 0.682 & 0.635 & 0.675 & 0.576 & 0.655\\
+DINOv3 Magnitude & 0.71\% & 0.734 & 0.688 & 0.669 & 0.676 & 0.543 & 0.673\\
+DINOv3 SRM+Fourier-all & 0.71\% & 0.701 & 0.610 & 0.661 & 0.651 & 0.653 & 0.656\\
 \bottomrule
 \end{tabular}}

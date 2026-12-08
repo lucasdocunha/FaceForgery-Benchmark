@@ -1,15 +1,17 @@
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{llc c ccccc c}
+\begin{tabular}{llc ccccc}
 \toprule
-Model & Input & Ch. & $n$ & Clean & Test-Hard & DF-40 & Celeb-DF & FF++ & Avg-5\\
+Model & Input & Ch. & Test & Test-Hard & Celeb-DF & FF++ & Cross mean\\
 \midrule
-CLIP & RGB+Mag & 4 & 5 & 0.867{\scriptsize$\pm$0.007} & \textbf{0.808}{\scriptsize$\pm$0.005} & \textbf{0.779}{\scriptsize$\pm$0.019} & 0.580{\scriptsize$\pm$0.032} & \textbf{0.692}{\scriptsize$\pm$0.008} & \textbf{0.745}{\scriptsize$\pm$0.007}\\
-DINOv3 & RGB+Mag & 4 & 5 & \textbf{0.874}{\scriptsize$\pm$0.012} & 0.783{\scriptsize$\pm$0.014} & 0.707{\scriptsize$\pm$0.027} & 0.703{\scriptsize$\pm$0.035} & 0.642{\scriptsize$\pm$0.023} & 0.742{\scriptsize$\pm$0.016}\\
-DINOv3 & RGB+SRM+Mag+HP & 7 & 5 & 0.847{\scriptsize$\pm$0.006} & 0.754{\scriptsize$\pm$0.013} & 0.682{\scriptsize$\pm$0.028} & \textbf{0.709}{\scriptsize$\pm$0.027} & 0.636{\scriptsize$\pm$0.026} & 0.726{\scriptsize$\pm$0.015}\\
-ResNet-18 & RGB+Mag & 4 & 5 & 0.830{\scriptsize$\pm$0.006} & 0.760{\scriptsize$\pm$0.004} & 0.687{\scriptsize$\pm$0.016} & 0.602{\scriptsize$\pm$0.013} & 0.647{\scriptsize$\pm$0.011} & 0.705{\scriptsize$\pm$0.005}\\
-DINOv3 & RGB+SRM+Fourier-all & 9 & 5 & 0.773{\scriptsize$\pm$0.009} & 0.704{\scriptsize$\pm$0.006} & 0.586{\scriptsize$\pm$0.031} & 0.661{\scriptsize$\pm$0.056} & 0.676{\scriptsize$\pm$0.010} & 0.680{\scriptsize$\pm$0.016}\\
-Xception & RGB+Mag & 4 & 5 & 0.740{\scriptsize$\pm$0.009} & 0.684{\scriptsize$\pm$0.006} & 0.687{\scriptsize$\pm$0.013} & 0.570{\scriptsize$\pm$0.018} & 0.612{\scriptsize$\pm$0.003} & 0.659{\scriptsize$\pm$0.005}\\
-DINOv3 & SRM+Fourier-all (no RGB) & 6 & 5 & 0.685{\scriptsize$\pm$0.005} & 0.591{\scriptsize$\pm$0.003} & 0.544{\scriptsize$\pm$0.042} & 0.661{\scriptsize$\pm$0.023} & 0.645{\scriptsize$\pm$0.011} & 0.625{\scriptsize$\pm$0.013}\\
-DINOv3 & Magnitude only & 1 & 5 & 0.612{\scriptsize$\pm$0.101} & 0.547{\scriptsize$\pm$0.043} & 0.529{\scriptsize$\pm$0.040} & 0.533{\scriptsize$\pm$0.035} & 0.535{\scriptsize$\pm$0.032} & 0.551{\scriptsize$\pm$0.041}\\
+CLIP & RGB (reference) & 3 & 0.908{\scriptsize$\pm$0.002} & 0.845{\scriptsize$\pm$0.002} & 0.668{\scriptsize$\pm$0.015} & 0.740{\scriptsize$\pm$0.013} & 0.704\\
+DINOv3 & RGB (reference) & 3 & 0.927{\scriptsize$\pm$0.010} & 0.844{\scriptsize$\pm$0.020} & 0.657{\scriptsize$\pm$0.024} & 0.629{\scriptsize$\pm$0.008} & 0.643\\
+CLIP & RGB+Mag & 4 & 0.867{\scriptsize$\pm$0.007} & \textbf{0.808}{\scriptsize$\pm$0.005} & 0.580{\scriptsize$\pm$0.032} & \textbf{0.692}{\scriptsize$\pm$0.008} & 0.636{\scriptsize$\pm$0.019}\\
+DINOv3 & RGB+Mag & 4 & \textbf{0.874}{\scriptsize$\pm$0.012} & 0.783{\scriptsize$\pm$0.014} & 0.703{\scriptsize$\pm$0.035} & 0.642{\scriptsize$\pm$0.023} & 0.673{\scriptsize$\pm$0.029}\\
+ResNet-18 & RGB+Mag & 4 & 0.830{\scriptsize$\pm$0.006} & 0.760{\scriptsize$\pm$0.004} & 0.602{\scriptsize$\pm$0.013} & 0.647{\scriptsize$\pm$0.011} & 0.624{\scriptsize$\pm$0.009}\\
+DINOv3 & RGB+SRM+Mag+HP & 7 & 0.847{\scriptsize$\pm$0.006} & 0.754{\scriptsize$\pm$0.013} & \textbf{0.709}{\scriptsize$\pm$0.027} & 0.636{\scriptsize$\pm$0.026} & \textbf{0.673}{\scriptsize$\pm$0.026}\\
+DINOv3 & RGB+SRM+Fourier-all & 9 & 0.773{\scriptsize$\pm$0.009} & 0.704{\scriptsize$\pm$0.006} & 0.661{\scriptsize$\pm$0.056} & 0.676{\scriptsize$\pm$0.010} & 0.668{\scriptsize$\pm$0.031}\\
+Xception & RGB+Mag & 4 & 0.740{\scriptsize$\pm$0.009} & 0.684{\scriptsize$\pm$0.006} & 0.570{\scriptsize$\pm$0.018} & 0.612{\scriptsize$\pm$0.003} & 0.591{\scriptsize$\pm$0.010}\\
+DINOv3 & SRM+Fourier-all (no RGB) & 6 & 0.685{\scriptsize$\pm$0.005} & 0.591{\scriptsize$\pm$0.003} & 0.661{\scriptsize$\pm$0.023} & 0.645{\scriptsize$\pm$0.011} & 0.653{\scriptsize$\pm$0.017}\\
+DINOv3 & Magnitude only & 1 & 0.612{\scriptsize$\pm$0.101} & 0.547{\scriptsize$\pm$0.043} & 0.533{\scriptsize$\pm$0.035} & 0.535{\scriptsize$\pm$0.032} & 0.534{\scriptsize$\pm$0.033}\\
 \bottomrule
 \end{tabular}}

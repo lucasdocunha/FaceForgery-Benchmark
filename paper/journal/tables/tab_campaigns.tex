@@ -1,0 +1,14 @@
+\begin{tabular}{@{}p{7.2cm}rl@{}}
+\toprule
+Campaign & Runs & Reported in\\
+\midrule
+MFFI: scratch, fine-tuning, robust fine-tuning, SRM inputs (6 families) & 316 & \cref{tab:regimes}, \cref{app:tables}\\
+MFFI: Fourier and SRM inputs, robust fine-tuning & 43 & \cref{app:tables}\\
+MFFI: lateral fusion on frozen backbones (Zero-Conv, FiLM, multi-branch) & 31 & \cref{app:tables}\\
+MFFI: multi-domain mixture of experts, from scratch & 10 & \cref{sec:results:review}, \cref{app:tables}\\
+\midrule
+Trained models & 400 &\\
+Additional MFFI$\rightarrow$FF++ evaluations of the trained models & 100 & \cref{sec:results:cross}\\
+Ensembles: exhaustive validation search over saved predictions & 12 selected & \cref{sec:results:gap}\\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,17 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l ccccc}
+\toprule
+Model & Face swap (5) & Avatar / reenactment (2) & Editing / T2I (4) & GAN synthesis (6) & Diffusion (7)\\
+\midrule
+DINOv3 RGB & \textbf{0.94} & 0.61 & 0.93 & 0.73 & 0.64\\
+DINOv3 RGB+SRM & 0.90 & 0.57 & 0.93 & 0.74 & 0.63\\
+DINOv3 SRM-only & 0.77 & 0.79 & \textbf{0.94} & 0.62 & 0.71\\
+ViT-B/16 RGB & 0.84 & 0.65 & 0.84 & 0.64 & 0.67\\
+ResNet-18 RGB & 0.83 & 0.55 & 0.68 & 0.61 & 0.60\\
+MobileNetV3 RGB & 0.78 & 0.58 & 0.83 & 0.55 & 0.63\\
+Xception RGB & 0.87 & \textbf{0.90} & 0.91 & 0.71 & \textbf{0.86}\\
+CLIP RGB+SRM & 0.77 & 0.53 & 0.88 & \textbf{0.74} & 0.66\\
+\midrule
+Mean over models & 0.84 & 0.65 & 0.87 & 0.67 & 0.68\\
+\bottomrule
+\end{tabular}}

@@ -1,0 +1,25 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l cc}
+\toprule
+Group & Model (input) & Recall, all fakes (micro) & Recall, mean over 24 techniques (macro)\\
+\midrule
+Single models, robust fine-tuning & DINOv3 (RGB) & 0.859{\scriptsize$\pm$0.030} & 0.771{\scriptsize$\pm$0.029}\\
+ & CLIP (RGB) & -- & --\\
+ & ViT-B/16 (RGB) & 0.805{\scriptsize$\pm$0.010} & 0.724{\scriptsize$\pm$0.008}\\
+ & ResNet-18 (RGB) & 0.778{\scriptsize$\pm$0.048} & 0.658{\scriptsize$\pm$0.044}\\
+ & MobileNetV3 (RGB) & 0.778{\scriptsize$\pm$0.025} & 0.671{\scriptsize$\pm$0.018}\\
+ & Xception (RGB) & 0.897{\scriptsize$\pm$0.015} & 0.838{\scriptsize$\pm$0.015}\\
+ & DINOv3 (RGB+SRM) & 0.844{\scriptsize$\pm$0.035} & 0.759{\scriptsize$\pm$0.035}\\
+ & CLIP (RGB+SRM) & 0.789{\scriptsize$\pm$0.033} & 0.731{\scriptsize$\pm$0.037}\\
+ & ViT-B/16 (RGB+SRM) & 0.835{\scriptsize$\pm$0.050} & 0.756{\scriptsize$\pm$0.041}\\
+ & MobileNetV3 (RGB+SRM) & 0.817{\scriptsize$\pm$0.012} & 0.708{\scriptsize$\pm$0.013}\\
+ & Xception (RGB+SRM) & 0.913{\scriptsize$\pm$0.012} & 0.854{\scriptsize$\pm$0.004}\\
+ & DINOv3 (SRM-only) & 0.790 & 0.745\\
+ & ResNet-18 (SRM-only) & 0.840{\scriptsize$\pm$0.007} & 0.739{\scriptsize$\pm$0.010}\\
+ & Xception (SRM-only) & \textbf{0.926}{\scriptsize$\pm$0.014} & \textbf{0.878}{\scriptsize$\pm$0.010}\\
+\midrule
+Ensembles & Spatial, robust RGB, Top-2 & 0.882 & --\\
+ & Hybrid (RGB+SRM / RGB+Fourier), Top-3 & 0.845 & --\\
+ & Non-RGB (SRM / frequency), Top-3 & 0.822 & --\\
+\bottomrule
+\end{tabular}}

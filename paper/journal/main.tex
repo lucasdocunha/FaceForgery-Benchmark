@@ -15,6 +15,8 @@
 \usepackage{textcomp}%
 \usepackage{manyfoot}%
 \usepackage{booktabs}%
+\usepackage{array}%
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}%
 \usepackage{algorithm}%
 \usepackage{algorithmicx}%
 \usepackage{algpseudocode}%
@@ -117,6 +119,8 @@
 \input{3-setup}
 \input{4-results}
 \input{5-conclusions}
+\input{6-appendix}
+\input{7-declarations}
 
 \bibliography{bibtex}% common bib file
 

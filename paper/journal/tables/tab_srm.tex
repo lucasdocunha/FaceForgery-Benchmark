@@ -1,31 +1,31 @@
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{ll c cccc}
+\begin{tabular}{ll cccc c}
 \toprule
-Model & Input & $n$ & Test & Test-Hard & DF-40 (P1) & Celeb-DF (video)\\
+Model & Input & Test & Test-Hard & Gap & Celeb-DF & FF++\\
 \midrule
-Xception & RGB & 5 & 0.755{\scriptsize$\pm$0.001} & 0.685{\scriptsize$\pm$0.004} & 0.672{\scriptsize$\pm$0.010} & 0.586{\scriptsize$\pm$0.031}\\
- & RGB+SRM & 5 & 0.753{\scriptsize$\pm$0.005} & 0.682{\scriptsize$\pm$0.005} & 0.686{\scriptsize$\pm$0.014} & 0.602{\scriptsize$\pm$0.023}\\
- & SRM-only & 3 & 0.720{\scriptsize$\pm$0.007} & 0.636{\scriptsize$\pm$0.002} & 0.645{\scriptsize$\pm$0.015} & 0.745{\scriptsize$\pm$0.019}\\
+Xception & RGB & 0.755{\scriptsize$\pm$0.001} & 0.685{\scriptsize$\pm$0.004} & 0.069{\scriptsize$\pm$0.004} & 0.586{\scriptsize$\pm$0.031} & 0.621{\scriptsize$\pm$0.007}\\
+ & RGB+SRM & 0.753{\scriptsize$\pm$0.005} & 0.682{\scriptsize$\pm$0.005} & 0.071{\scriptsize$\pm$0.002} & 0.602{\scriptsize$\pm$0.023} & 0.627{\scriptsize$\pm$0.005}\\
+ & SRM-only & 0.720{\scriptsize$\pm$0.007} & 0.636{\scriptsize$\pm$0.002} & 0.085{\scriptsize$\pm$0.005} & 0.745{\scriptsize$\pm$0.019} & 0.599{\scriptsize$\pm$0.008}\\
 \addlinespace[1pt]
-ResNet-18 & RGB & 5 & 0.849{\scriptsize$\pm$0.008} & 0.769{\scriptsize$\pm$0.007} & 0.680{\scriptsize$\pm$0.025} & 0.646{\scriptsize$\pm$0.034}\\
- & RGB+SRM & 5 & 0.837{\scriptsize$\pm$0.009} & 0.754{\scriptsize$\pm$0.011} & 0.680{\scriptsize$\pm$0.036} & 0.657{\scriptsize$\pm$0.038}\\
- & SRM-only & 3 & 0.818{\scriptsize$\pm$0.004} & 0.723{\scriptsize$\pm$0.001} & 0.647{\scriptsize$\pm$0.010} & 0.735{\scriptsize$\pm$0.007}\\
+ResNet-18 & RGB & 0.849{\scriptsize$\pm$0.008} & 0.769{\scriptsize$\pm$0.007} & 0.080{\scriptsize$\pm$0.002} & 0.646{\scriptsize$\pm$0.034} & 0.662{\scriptsize$\pm$0.013}\\
+ & RGB+SRM & 0.837{\scriptsize$\pm$0.009} & 0.754{\scriptsize$\pm$0.011} & 0.083{\scriptsize$\pm$0.002} & 0.657{\scriptsize$\pm$0.038} & 0.658{\scriptsize$\pm$0.013}\\
+ & SRM-only & 0.818{\scriptsize$\pm$0.004} & 0.723{\scriptsize$\pm$0.001} & 0.095{\scriptsize$\pm$0.004} & 0.735{\scriptsize$\pm$0.007} & 0.678{\scriptsize$\pm$0.006}\\
 \addlinespace[1pt]
-MobileNetV3 & RGB & 5 & 0.831{\scriptsize$\pm$0.007} & 0.749{\scriptsize$\pm$0.006} & 0.701{\scriptsize$\pm$0.017} & 0.688{\scriptsize$\pm$0.014}\\
- & RGB+SRM & 5 & 0.828{\scriptsize$\pm$0.005} & 0.740{\scriptsize$\pm$0.007} & 0.736{\scriptsize$\pm$0.010} & 0.707{\scriptsize$\pm$0.025}\\
- & SRM-only & 4 & 0.777{\scriptsize$\pm$0.013} & 0.666{\scriptsize$\pm$0.007} & 0.665{\scriptsize$\pm$0.032} & 0.731{\scriptsize$\pm$0.041}\\
+MobileNetV3 & RGB & 0.831{\scriptsize$\pm$0.007} & 0.749{\scriptsize$\pm$0.006} & 0.082{\scriptsize$\pm$0.003} & 0.688{\scriptsize$\pm$0.014} & 0.663{\scriptsize$\pm$0.012}\\
+ & RGB+SRM & 0.828{\scriptsize$\pm$0.005} & 0.740{\scriptsize$\pm$0.007} & 0.088{\scriptsize$\pm$0.005} & 0.707{\scriptsize$\pm$0.025} & 0.659{\scriptsize$\pm$0.009}\\
+ & SRM-only & 0.777{\scriptsize$\pm$0.013} & 0.666{\scriptsize$\pm$0.007} & 0.111{\scriptsize$\pm$0.007} & 0.731{\scriptsize$\pm$0.041} & --\\
 \addlinespace[1pt]
-ViT-B/16 & RGB & 5 & 0.823{\scriptsize$\pm$0.005} & 0.764{\scriptsize$\pm$0.005} & 0.723{\scriptsize$\pm$0.020} & 0.674{\scriptsize$\pm$0.021}\\
- & RGB+SRM & 5 & 0.818{\scriptsize$\pm$0.006} & 0.765{\scriptsize$\pm$0.006} & 0.746{\scriptsize$\pm$0.009} & 0.628{\scriptsize$\pm$0.019}\\
- & SRM-only & 3 & 0.659{\scriptsize$\pm$0.001} & 0.610{\scriptsize$\pm$0.007} & 0.408{\scriptsize$\pm$0.067} & 0.496{\scriptsize$\pm$0.013}\\
+ViT-B/16 & RGB & 0.823{\scriptsize$\pm$0.005} & 0.764{\scriptsize$\pm$0.005} & 0.059{\scriptsize$\pm$0.001} & 0.674{\scriptsize$\pm$0.021} & 0.701{\scriptsize$\pm$0.016}\\
+ & RGB+SRM & 0.818{\scriptsize$\pm$0.006} & 0.765{\scriptsize$\pm$0.006} & 0.054{\scriptsize$\pm$0.005} & 0.628{\scriptsize$\pm$0.019} & 0.695{\scriptsize$\pm$0.015}\\
+ & SRM-only & 0.659{\scriptsize$\pm$0.001} & 0.610{\scriptsize$\pm$0.007} & 0.048{\scriptsize$\pm$0.007} & 0.496{\scriptsize$\pm$0.013} & --\\
 \addlinespace[1pt]
-CLIP ViT-B/16 & RGB & 5 & 0.908{\scriptsize$\pm$0.002} & 0.845{\scriptsize$\pm$0.002} & 0.812{\scriptsize$\pm$0.013} & 0.668{\scriptsize$\pm$0.015}\\
- & RGB+SRM & 5 & 0.896{\scriptsize$\pm$0.004} & 0.835{\scriptsize$\pm$0.003} & 0.810{\scriptsize$\pm$0.018} & 0.653{\scriptsize$\pm$0.037}\\
- & SRM-only & 3 & 0.655{\scriptsize$\pm$0.012} & 0.603{\scriptsize$\pm$0.012} & 0.333{\scriptsize$\pm$0.017} & 0.552{\scriptsize$\pm$0.011}\\
+CLIP ViT-B/16 & RGB & 0.908{\scriptsize$\pm$0.002} & 0.845{\scriptsize$\pm$0.002} & 0.062{\scriptsize$\pm$0.001} & 0.668{\scriptsize$\pm$0.015} & 0.740{\scriptsize$\pm$0.013}\\
+ & RGB+SRM & 0.896{\scriptsize$\pm$0.004} & 0.835{\scriptsize$\pm$0.003} & 0.061{\scriptsize$\pm$0.005} & 0.653{\scriptsize$\pm$0.037} & 0.757{\scriptsize$\pm$0.014}\\
+ & SRM-only & 0.655{\scriptsize$\pm$0.012} & 0.603{\scriptsize$\pm$0.012} & 0.052{\scriptsize$\pm$0.003} & 0.552{\scriptsize$\pm$0.011} & --\\
 \addlinespace[1pt]
-DINOv3 & RGB & 5 & 0.927{\scriptsize$\pm$0.010} & 0.844{\scriptsize$\pm$0.020} & 0.779{\scriptsize$\pm$0.035} & 0.657{\scriptsize$\pm$0.024}\\
- & RGB+SRM & 5 & 0.923{\scriptsize$\pm$0.008} & 0.852{\scriptsize$\pm$0.007} & 0.808{\scriptsize$\pm$0.025} & 0.755{\scriptsize$\pm$0.045}\\
- & SRM-only & 2 & 0.792{\scriptsize$\pm$0.013} & 0.708{\scriptsize$\pm$0.012} & 0.614{\scriptsize$\pm$0.024} & 0.763{\scriptsize$\pm$0.029}\\
+DINOv3 & RGB & 0.927{\scriptsize$\pm$0.010} & 0.844{\scriptsize$\pm$0.020} & 0.083{\scriptsize$\pm$0.012} & 0.657{\scriptsize$\pm$0.024} & 0.629{\scriptsize$\pm$0.008}\\
+ & RGB+SRM & 0.923{\scriptsize$\pm$0.008} & 0.852{\scriptsize$\pm$0.007} & 0.071{\scriptsize$\pm$0.011} & 0.755{\scriptsize$\pm$0.045} & 0.688{\scriptsize$\pm$0.037}\\
+ & SRM-only & 0.792{\scriptsize$\pm$0.013} & 0.708{\scriptsize$\pm$0.012} & 0.084{\scriptsize$\pm$0.001} & 0.763{\scriptsize$\pm$0.029} & 0.662{\scriptsize$\pm$0.052}\\
 \addlinespace[1pt]
 \bottomrule
 \end{tabular}}
