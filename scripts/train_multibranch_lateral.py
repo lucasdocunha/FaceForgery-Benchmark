@@ -307,12 +307,11 @@ def train_multibranch(
     )
     diag_report["test_clean"] = test_diag
 
-    # 2. Test-Hard (test_d)
+    # 2. Test-Hard (test_d — INTEGRAL 181.947 imagens por padrão)
     test_d_dir = Path("/media/ssd2/lucas.ocunha/datasets/phase1/test_d")
     test_d_auc = 0.0
     if test_d_dir.exists():
-        eff_limit = data_limit if data_limit is not None else 5000
-        ds_d = RawRGBDataset(raw_dir / "test.csv", test_d_dir, is_train=False, data_limit=eff_limit)
+        ds_d = RawRGBDataset(raw_dir / "test.csv", test_d_dir, is_train=False, data_limit=data_limit)
         loader_d = DataLoader(ds_d, batch_size=batch_size * 2, shuffle=False, num_workers=num_workers, pin_memory=pin)
         d_metrics, _, _, d_diag = evaluate_multibranch(model, loader_d, device, threshold=best_val_th)
         test_d_auc = d_metrics["auc"]

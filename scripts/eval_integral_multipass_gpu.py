@@ -236,6 +236,9 @@ def run_task2_moe(shard: int, total_shards: int, device: torch.device, loaders: 
     if not my_ckpts:
         return
     out_csv = ROOT_DIR / f"tables/eval_moe_test_hard_full_shard_{shard}.csv"
+    if out_csv.exists() and len(pd.read_csv(out_csv)) >= len(my_ckpts):
+        print(f"  Já concluído ({len(my_ckpts)} MoE 182k) em {out_csv}, pulando.")
+        return
     t0 = time.time()
     specs = []
     for ckpt in my_ckpts:
@@ -288,6 +291,9 @@ def run_task2_moe(shard: int, total_shards: int, device: torch.device, loaders: 
 def run_task3_df40_trained(device: torch.device, loaders: dict, df_celeb: pd.DataFrame) -> None:
     print("\n=== TASK 3 (MULTI-PASS): DF-40 TRAINED (2 RUNS) — INTEGRAL 182k + RECALL ===")
     out_csv = ROOT_DIR / "tables/eval_df40_trained_recall.csv"
+    if out_csv.exists() and len(pd.read_csv(out_csv)) >= 2:
+        print(f"  Já concluído (2 df40_trained 182k) em {out_csv}, pulando.")
+        return
     t0 = time.time()
     specs = []
     for exp_dir in sorted((ROOT_DIR / "models/df40_trained").iterdir()):
@@ -348,6 +354,9 @@ def run_task4_ssd2_celeb(shard: int, total_shards: int, device: torch.device, lo
                     targets.append(ckpt)
     my_targets = [c for i, c in enumerate(targets) if i % total_shards == shard]
     out_csv = ROOT_DIR / f"tables/eval_ssd2_celeb_recall_patch_shard_{shard}.csv"
+    if out_csv.exists() and len(pd.read_csv(out_csv)) >= len(my_targets):
+        print(f"  Já concluído ({len(my_targets)} ssd2 Celeb-DF) em {out_csv}, pulando.")
+        return
     rows: list[dict[str, Any]] = []
 
     for g_idx, batch in enumerate(chunked(my_targets, group_size), 1):

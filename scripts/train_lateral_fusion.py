@@ -64,22 +64,32 @@ MODELS_TCC_ROOT = Path("/media/ssd2/lucas.ocunha/models-tcc")
 DEFAULT_BASE_CKPT_DIR = MODELS_TCC_ROOT / "dino" / "none" / "finetune_robust"
 
 
+def _first_existing(rel: str) -> Path:
+    p1 = MODELS_TCC_ROOT / rel
+    if p1.exists():
+        return p1
+    p2 = ROOT_DIR / "models" / rel
+    if p2.exists():
+        return p2
+    return p1
+
+
 def resolve_default_checkpoint(family: str, base_mode: str, seed: int) -> Path:
     """Resolve automaticamente o melhor checkpoint base congelado para (family, base_mode, seed)."""
     if family == "dino" and base_mode == "rgb":
-        return MODELS_TCC_ROOT / "dino" / "none" / "finetune_robust" / f"seed_{seed}" / "weights" / "best.pth"
+        return _first_existing(f"dino/none/finetune_robust/seed_{seed}/weights/best.pth")
     if family == "clip" and base_mode == "rgb":
-        return MODELS_TCC_ROOT / "clip" / "none" / "finetune_robust" / f"seed_{seed}" / "weights" / "best.pth"
+        return _first_existing(f"clip/none/finetune_robust/seed_{seed}/weights/best.pth")
     if family == "resnet" and base_mode == "srm_only":
-        return MODELS_TCC_ROOT / "resnet" / "srm_only" / "finetune_robust" / f"seed_{seed}" / "weights" / "best.pth"
+        return _first_existing(f"resnet/srm_only/finetune_robust/seed_{seed}/weights/best.pth")
     if family == "dino" and base_mode == "srm_only":
-        return MODELS_TCC_ROOT / "dino" / "srm_only" / "finetune_robust" / f"seed_{seed}" / "weights" / "best.pth"
+        return _first_existing(f"dino/srm_only/finetune_robust/seed_{seed}/weights/best.pth")
     if family == "dino" and base_mode == "fft_mag":
-        return MODELS_TCC_ROOT / "dino" / "magnitude" / "finetune" / f"seed_{seed}" / "weights" / "best.pth"
+        return _first_existing(f"dino/magnitude/finetune/seed_{seed}/weights/best.pth")
     if family == "dino" and base_mode == "fft_highpass":
-        return MODELS_TCC_ROOT / "dino" / "frequency_3" / "finetune" / f"seed_{seed}" / "weights" / "best.pth"
+        return _first_existing(f"dino/frequency_3/finetune/seed_{seed}/weights/best.pth")
     if family == "dino" and base_mode == "fourier_all_srm":
-        return ROOT_DIR / "models" / "dino" / "srm_only_fourier_all" / "finetune_robust" / f"seed_{seed}" / "weights" / "best.pth"
+        return _first_existing(f"dino/srm_only_fourier_all/finetune_robust/seed_{seed}/weights/best.pth")
     raise ValueError(
         f"Sem checkpoint padrão mapeado para family={family!r}, base_mode={base_mode!r}. Passe --base_checkpoint."
     )
@@ -496,13 +506,12 @@ def train_lateral(
     ).to_csv(results_dir / "metrics_test.csv", index=False)
     diag_report["test_clean"] = test_diag
 
-    # 2. Teste Hard (test_d)
+    # 2. Teste Hard (test_d — INTEGRAL 181.947 imagens por padrão)
     test_d_csv = raw_dir / "test.csv"
     test_d_dir = Path("/media/ssd2/lucas.ocunha/datasets/phase1/test_d")
     test_d_auc = 0.0
     if test_d_dir.exists():
-        eff_limit = data_limit if data_limit is not None else 5000
-        ds_d = RawRGBDataset(test_d_csv, test_d_dir, is_train=False, data_limit=eff_limit)
+        ds_d = RawRGBDataset(test_d_csv, test_d_dir, is_train=False, data_limit=data_limit)
         loader_d = DataLoader(ds_d, batch_size=batch_size * 2, shuffle=False, num_workers=num_workers, pin_memory=pin)
         d_metrics, _, _, d_diag = evaluate_model(model, loader_d, device, threshold=best_val_th)
         test_d_auc = d_metrics["auc"]
