@@ -15,11 +15,23 @@ We use three datasets exclusively for evaluation of \gls{mffi}-trained models (a
     \item \textbf{\gls{ffpp} c23}~\cite{rossler2019faceforensics}: 1,000 original and 4,000 manipulated videos (Deepfakes, Face2Face, FaceSwap, NeuralTextures) at c23 compression, with the official 720/140/140 video split and 30 uniformly spaced frames per video (108,000 training and 21,000 validation and test images). Video-level scores average frame probabilities.
 \end{itemize}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_datasets.pdf}
+\caption{Examples from the evaluation sets. Columns 2 and 3 show the same fake image in the clean and in the degraded (\testhard{}) partitions of \gls{mffi}: the degraded version is resized, re-compressed, and in some cases rotated and padded. Faces from Celeb-DF v2 and DF-40 illustrate the domain shift of the external sets.}\label{fig:datasets}
+\end{figure}
+
 \subsection{Input representations}\label{sec:setup:repr}
 
 Each image is decoded as RGB. The seven representations of the conference paper are RGB, log-magnitude, phase, complex spectrum, RGB+Mag, a high-pass spectrum, and RGB+Freq (RGB with magnitude, phase, and high-pass channels); spectral modes use the luminance $Y=0.299R+0.587G+0.114B$ before a centered 2D \gls{fft}, and spatial augmentations are applied before the transform to keep channels aligned.
 
-\emph{New: noise residuals (\gls{srm}).} We apply three fixed high-pass residual filters to the luminance channel, in the spirit of steganalysis rich models~\cite{fridrich2012rich}: a first-order horizontal difference, a second-order Laplacian, and a $5\times5$ ``square'' edge filter. Each residual is truncated to $[-3,3]$ and divided by 3. \emph{RGB+SRM} concatenates the three residuals to RGB (6 channels), and \emph{SRM-only} uses the residuals alone (3 channels). When a pre-trained backbone receives $C_{\text{in}}\neq3$ channels, we adapt its first layer by replicating or truncating the pre-trained filter slices and rescaling by $3/C_{\text{in}}$, so that activation magnitudes are preserved.
+\emph{New: noise residuals (\gls{srm}).} We apply three fixed $5\times5$ high-pass filters to the luminance channel, in the spirit of steganalysis rich models~\cite{fridrich2012rich}: a horizontal second-order difference ($[1,-2,1]/2$), a cross-shaped Laplacian (divided by 4), and a ``square'' third-order edge filter (divided by 12). Each residual is truncated to $[-3,3]$ and divided by 3 (\cref{fig:representations}). \emph{RGB+SRM} concatenates the three residuals to RGB (6 channels), and \emph{SRM-only} uses the residuals alone (3 channels). When a pre-trained backbone receives $C_{\text{in}}\neq3$ channels, we adapt its first layer by replicating or truncating the pre-trained filter slices and rescaling by $3/C_{\text{in}}$, so that activation magnitudes are preserved.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_representations.pdf}
+\caption{Input representations for a real and a fake \gls{mffi} test image: RGB, log-magnitude and phase of the centered 2D \gls{fft} of the luminance, an illustrative high-pass spectrum (low-frequency disk removed), and the three \gls{srm} residual channels shown as an RGB image. The residual maps are amplified for display; the spectral maps are rescaled to $[0,1]$.}\label{fig:representations}
+\end{figure}
 
 \subsection{Training regimes}\label{sec:setup:regimes}
 
@@ -28,6 +40,14 @@ The conference paper trained five families from scratch and kept DINOv3 frozen. 
     \item \textbf{Fine-tuning} (``finetune''). The last two stages of the backbone and the classification head are trainable, with a backbone learning rate ten times smaller than the head learning rate. \RL{Confirm the exact learning rates and schedule: the training configuration lists $10^{-4}$ (backbone) and $10^{-3}$ (head), whereas the internal retrospective lists $2\times10^{-5}$ and $2\times10^{-4}$; the ratio is 10 in both.} Augmentation is light (random crop, horizontal flip, mild color jitter). Training uses AdamW~\cite{loshchilov2019adamw}, up to 50 epochs, early stopping with patience 8, and a plateau scheduler.
     \item \textbf{Robust fine-tuning} (``finetune\_robust''). Same recipe, plus a stochastic degradation policy applied on the fly: rotation of up to $\pm30^\circ$ ($p{=}0.5$), contrast factor 0.4--1.8 ($p{=}0.5$), brightness 0.5--1.8 ($p{=}0.5$), sharpness 0.2--2.0 ($p{=}0.3$), Gaussian blur with $\sigma\in[0.5,2]$ ($p{=}0.3$), JPEG compression with quality 25--90 ($p{=}0.5$), and additive Gaussian noise with $\sigma\in[0.01,0.08]$ ($p{=}0.5$).
 \end{itemize}
+\Cref{fig:augmentations} illustrates the policy.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_augmentations.pdf}
+\caption{The robust augmentation policy of \cref{sec:setup:regimes}. First row and first two panels of the second row: each operation applied alone at an illustrative strength within its range (the range is printed under the name). Remaining panels: four random draws of the complete policy, in which each operation is applied with its own probability.}\label{fig:augmentations}
+\end{figure}
+
 The two regimes use pre-trained base models, whereas the conference results use smaller scratch-trained variants for ViT and CLIP (hidden size 128 and 256), so comparisons between the conference results and fine-tuned ones confound pre-training with model scale. We say so wherever it matters. The robust policy was designed to cover degradation types that \testhard{} contains (compression, blur, noise); we discuss the consequence in \cref{sec:results:limits}.
 
 \subsection{Lateral fusion over frozen backbones}\label{sec:setup:lateral}
@@ -40,6 +60,12 @@ The side encoder is a four-stage pyramid (channel widths 32, 64, 128, 256 at res
 \text{FiLM:}\quad & h_\ell' = (1+\Delta\gamma_\ell)\odot h_\ell + \beta_\ell, \qquad (\Delta\gamma_\ell,\beta_\ell)=\mathrm{MLP}_\ell(\mathrm{pool}(s_\ell)),\ \ \Delta\gamma_\ell = 0.5\tanh(\cdot),
 \end{align}
 with the last MLP layer zero-initialized. A \emph{multi-branch} variant uses several side encoders, one per cue (for example high-pass and SRM), and sums their Zero-Conv injections. Side dropout (rate 0.1) randomly disables the injection during training. The backbone stays frozen; the side encoder, the injectors, and the classification head are trained (side learning rate $5\times10^{-4}$, head learning rate $10^{-4}$, weight decay $10^{-2}$, 8 epochs, patience 3). The additional parameters range from 0.70\% to 1.90\% of the backbone (about 0.6--1.7M for DINOv3 and 1.0--1.1M for CLIP, \cref{tab:lateral}). We also test the \emph{reverse} direction, in which the frozen backbone was trained on a non-RGB input (SRM-only or Fourier) and RGB enters through the side branch.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_lateral_arch.pdf}
+\caption{Lateral fusion. A trained RGB detector is frozen; a light side encoder processes a spectral or residual map of the same image, and its four stage outputs are injected into the matching backbone stages through zero-initialised Zero-Conv or FiLM modules, so training starts from the exact frozen model.}\label{fig:lateral_arch}
+\end{figure}
 
 \subsection{Multi-domain mixture of experts}\label{sec:setup:moe}
 

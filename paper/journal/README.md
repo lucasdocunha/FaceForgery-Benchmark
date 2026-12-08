@@ -8,7 +8,8 @@ Springer Nature `sn-jnl` manuscript. Sections are in `0-*.tex` ... `5-*.tex`, bi
 
 ```bash
 pip install pandas numpy matplotlib
-python scripts/build_tables.py
+python scripts/build_tables.py   # tables, numbers.tex, fig_test_vs_hard, fig_progression
+python scripts/make_figures.py   # all other figures (needs Pillow; uses figures/samples/*.jpg)
 ```
 
 Do not edit the generated files by hand. Seeds, exclusion of collapsed runs (validation AUC below 0.55) and all aggregation rules are documented at the top of the script.

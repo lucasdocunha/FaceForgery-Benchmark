@@ -22,6 +22,12 @@ We keep the \gls{mffi} protocol of the conference paper fixed and extend it in t
     \item \textbf{A much larger experimental volume}: five seeds per configuration instead of three, and 517 trained models in total (\cref{tab:campaigns}), with an audit of the evaluation code that corrected several silent errors (\cref{sec:setup:audit}).
 \end{itemize}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_overview.pdf}
+\caption{Overview of the study. The \gls{mffi} training split is used with three training regimes, several input representations, six model families, and the new fusion and mixture-of-experts models; single models and validation-selected ensembles are evaluated on \gls{mffi} Test, \testhard{}, and three external datasets, with five seeds.}\label{fig:overview}
+\end{figure}
+
 \begin{table}[t]
 \caption{Scope of the conference version~\cite{cunha2026sibgrapi} and of this extension.}\label{tab:scope}
 \small

@@ -21,7 +21,13 @@ All numbers are \gls{auc} on the full partitions unless stated otherwise, report
 Conventional fine-tuning lifts the clean \gls{auc} of DINOv3 from 0.809 (frozen) to \numFtDinoTest{}, and that of CLIP from 0.750 to 0.919, but the \testhard{} \gls{auc} of DINOv3 \emph{falls} from 0.726 to \numFtDinoHard{}: adapting the last two stages to clean training images makes the model more specialized and less robust. The frozen DINOv3 was already the most robust conference model; conventional fine-tuning gives up part of that advantage. The CLIP comparison is confounded by model size, because the scratch CLIP of the conference paper was a small variant; we therefore do not interpret the 0.750$\rightarrow$0.919 jump as an effect of fine-tuning alone.
 
 \paragraph{Robust augmentation closes most of the gap.}
-Adding the degradation policy raises \testhard{} \gls{auc} for every family: DINOv3 $+0.129$ (0.715$\rightarrow$\numRobustDinoHard{}), ResNet-18 $+0.104$, CLIP $+0.096$, MobileNetV3 $+0.079$, ViT-B/16 $+0.072$, and Xception $+0.055$ relative to conventional fine-tuning. The clean-to-degraded gap shrinks from 0.12--0.22 to \numRobustGapMin--\numRobustGapMax. The price on clean data is small (DINOv3 0.936$\rightarrow$\numRobustDinoTest{}; CLIP 0.919$\rightarrow$0.908). CLIP (\numRobustClipHard{}) and DINOv3 (\numRobustDinoHard{}) end up equal within seed noise, so for the degraded set the choice between the two foundation models matters less than the augmentation.
+Adding the degradation policy (\cref{fig:robust_gain}) raises \testhard{} \gls{auc} for every family: DINOv3 $+0.129$ (0.715$\rightarrow$\numRobustDinoHard{}), ResNet-18 $+0.104$, CLIP $+0.096$, MobileNetV3 $+0.079$, ViT-B/16 $+0.072$, and Xception $+0.055$ relative to conventional fine-tuning. The clean-to-degraded gap shrinks from 0.12--0.22 to \numRobustGapMin--\numRobustGapMax. The price on clean data is small (DINOv3 0.936$\rightarrow$\numRobustDinoTest{}; CLIP 0.919$\rightarrow$0.908). CLIP (\numRobustClipHard{}) and DINOv3 (\numRobustDinoHard{}) end up equal within seed noise, so for the degraded set the choice between the two foundation models matters less than the augmentation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_robust_gain.pdf}
+\caption{Left: gain in \testhard{} \gls{auc} from adding the robust augmentation to fine-tuning (RGB input, collapsed runs excluded; bars show $\pm2$ standard errors of the difference). Right: the underlying per-seed values (dots) and their means (black lines).}\label{fig:robust_gain}
+\end{figure}
 
 \paragraph{Fine-tuning is not uniformly beneficial.}
 Xception loses 11 points of clean \gls{auc} when fine-tuned from ImageNet weights (0.884 scratch $\rightarrow$ 0.773) and remains the weakest family under every regime (\testhard{} \numRobustXceptionHard{} with robust augmentation). We did not tune its optimizer separately; a different recipe may do better, and we only claim that the shared recipe is not appropriate for this backbone.
@@ -32,7 +38,7 @@ The augmentations of \cref{sec:setup:regimes} (compression, blur, noise, brightn
 \subsection{Input representations}\label{sec:results:repr}
 
 \paragraph{Fourier-domain inputs under conventional fine-tuning.}
-\Cref{tab:repr_hard,tab:repr_clean} repeat the representation study of the conference paper for pre-trained, conventionally fine-tuned models. RGB is the best representation for five of six families on the clean set and for four of six on \testhard{}; the exceptions are ViT-B/16, where RGB+Mag is best on both partitions (0.826 clean, 0.712 degraded), and ResNet-18, where RGB+Freq is best on the degraded set (0.687 versus 0.665 for RGB). Purely spectral inputs (log-magnitude, phase, high-pass) remain close to chance on \testhard{} (0.50--0.55), the same ordering as in the conference paper, and the complex-spectrum input collapsed in at least one seed for four of the six families (marked $^{\dagger}$). In short, the positive effect of Fourier concatenation seen for scratch-trained CNNs reduces to a small and family-dependent effect once the backbone is pre-trained.
+\Cref{tab:repr_hard,tab:repr_clean} repeat the representation study of the conference paper for pre-trained, conventionally fine-tuned models. RGB is the best representation for five of six families on the clean set and for four of six on \testhard{}; the exceptions are ViT-B/16, where RGB+Mag is best on both partitions (0.826 clean, 0.712 degraded), and ResNet-18, where RGB+Freq is best on the degraded set (0.687 versus 0.665 for RGB). Purely spectral inputs (log-magnitude, phase, high-pass) remain close to chance on \testhard{} (0.50--0.55), the same ordering as in the conference paper, and the complex-spectrum input collapsed in at least one seed for four of the six families (marked $^{\dagger}$). In short, the positive effect of Fourier concatenation seen for scratch-trained CNNs reduces to a small and family-dependent effect once the backbone is pre-trained. \Cref{fig:heat_repr} shows the same numbers as heat maps: the clean-set ordering of representations is broadly the same across families, whereas the degraded-set values of every non-RGB input collapse towards 0.5.
 
 \begin{table}[t]
 \caption{\testhard{} \gls{auc} by input representation for conventionally fine-tuned models (five seeds; best per column in bold). $^{\dagger}$Training collapsed to a constant predictor (validation \gls{auc} below 0.55) in at least one seed; collapsed runs are kept in the mean.}\label{tab:repr_hard}
@@ -44,8 +50,20 @@ The augmentations of \cref{sec:setup:regimes} (compression, blur, noise, brightn
 \input{tables/tab_repr_clean}
 \end{table}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_heat_repr.pdf}
+\caption{Mean \gls{auc} of conventionally fine-tuned models by representation and family on the clean test set (left) and on \testhard{} (right); the values are those of \cref{tab:repr_clean,tab:repr_hard}.}\label{fig:heat_repr}
+\end{figure}
+
 \paragraph{Noise residuals.}
-\Cref{tab:srm} shows the \gls{srm} inputs under robust fine-tuning. For Xception, ResNet-18, MobileNetV3, and CLIP, RGB+SRM is slightly below RGB on \testhard{} (by 0.003 to 0.015; the largest drop is for ResNet-18) and can help on DF-40 (MobileNetV3, 0.701$\rightarrow$0.736). DINOv3 is the exception: RGB+SRM keeps the clean \gls{auc} (0.927$\rightarrow$0.923), nudges \testhard{} from 0.844 to \numSrmDinoHard{}, and raises Celeb-DF video \gls{auc} from \numXDinoRgbCeleb{} to \numSrmDinoCeleb{} and DF-40 from 0.779 to \numSrmDinoDF{}, which are cross-dataset gains of 10 and 3 points. SRM-only models are 4 to 24 points worse on \testhard{} than their RGB counterparts, but they have the highest Celeb-DF score within their family for Xception, ResNet-18, MobileNetV3, and DINOv3 (0.73--0.76; the DINOv3 value has only two seeds); for ViT and CLIP, SRM-only gives DF-40 values below 0.5 (an inverted ranking), a sign of a shortcut specific to \gls{mffi}. Taken together, residual cues are less a way to raise in-distribution accuracy than a source of complementary evidence that is not tied to \gls{mffi}.
+\Cref{tab:srm} shows the \gls{srm} inputs under robust fine-tuning. For Xception, ResNet-18, MobileNetV3, and CLIP, RGB+SRM is slightly below RGB on \testhard{} (by 0.003 to 0.015; the largest drop is for ResNet-18) and can help on DF-40 (MobileNetV3, 0.701$\rightarrow$0.736). DINOv3 is the exception: RGB+SRM keeps the clean \gls{auc} (0.927$\rightarrow$0.923), nudges \testhard{} from 0.844 to \numSrmDinoHard{}, and raises Celeb-DF video \gls{auc} from \numXDinoRgbCeleb{} to \numSrmDinoCeleb{} and DF-40 from 0.779 to \numSrmDinoDF{}, which are cross-dataset gains of 10 and 3 points. SRM-only models are 4 to 24 points worse on \testhard{} than their RGB counterparts, but they have the highest Celeb-DF score within their family for Xception, ResNet-18, MobileNetV3, and DINOv3 (0.73--0.76; the DINOv3 value has only two seeds); for ViT and CLIP, SRM-only gives DF-40 values below 0.5 (an inverted ranking), a sign of a shortcut specific to \gls{mffi}. \Cref{fig:srm_tradeoff} summarizes this trade-off. Taken together, residual cues are less a way to raise in-distribution accuracy than a source of complementary evidence that is not tied to \gls{mffi}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_srm_tradeoff.pdf}
+\caption{RGB, RGB+SRM, and SRM-only inputs under robust fine-tuning (mean $\pm$ std over the available seeds). Adding SRM to RGB changes \testhard{} little (left), whereas SRM-only inputs trade degraded-set accuracy for higher Celeb-DF transfer in four of six families (right).}\label{fig:srm_tradeoff}
+\end{figure}
 
 \begin{table}[t]
 \caption{Noise-residual (SRM) inputs under robust fine-tuning. $n$ is the number of seeds (fewer than five for some SRM-only runs). DF-40 (P1) and Celeb-DF are cross-dataset evaluations of \gls{mffi}-trained models.}\label{tab:srm}
@@ -73,7 +91,13 @@ Is the weak Fourier result due to the light augmentation of the previous regime?
 Zero-Conv with a magnitude side input, the only configuration with five seeds, raises Avg-5 from \numClipBaseAvgFive{} to \numZcClipAvg{} ($\pm$\numZcClipAvgStd{}; \numZcClipDelta{}) with \numZcClipParams\% additional parameters (\numZcClipAdded{}M). The gain comes from the cross-dataset columns (Celeb-DF 0.668$\rightarrow$0.706, FF++ 0.740$\rightarrow$0.766) and, to a smaller extent, from the degraded set (0.845$\rightarrow$\numZcClipHard{}) and the clean set (0.908$\rightarrow$\numZcClipTest{}), whereas DF-40 is slightly lower (0.812$\rightarrow$0.800). The gain is of the same size as the seed standard deviation, so we read it as a small but consistent improvement rather than a settled result. The other CLIP configurations (Zero-Conv with SRM, FiLM with HP) fall in the same range ($+0.011$ to $+0.013$), whereas Zero-Conv with HP, phase, or Fourier+SRM inputs does not help ($-0.004$ to $+0.003$).
 
 \paragraph{DINOv3.}
-Single-seed fusion configurations change Avg-5 by $-0.002$ to $+0.018$ (best: Zero-Conv with HP, $\Delta=$\numDinoZcHpDelta{}, mostly from DF-40: 0.779$\rightarrow$\numDinoZcHpDF{}). Because the five DINOv3 baselines themselves differ across seeds (the seed-42 backbone has \testhard{} \numDinoSeedFortyTwoHard{} against 0.844 on average), these single-seed differences cannot be separated from seed variation. We do not claim an improvement for DINOv3; what the data support is that lateral injection with about 1\% extra parameters does \emph{not} hurt, in contrast with early concatenation (\cref{tab:fourier_robust}), and that FiLM and Zero-Conv perform alike.
+As \cref{fig:lateral_delta} shows, single-seed fusion configurations change Avg-5 by $-0.002$ to $+0.018$ (best: Zero-Conv with HP, $\Delta=$\numDinoZcHpDelta{}, mostly from DF-40: 0.779$\rightarrow$\numDinoZcHpDF{}). Because the five DINOv3 baselines themselves differ across seeds (the seed-42 backbone has \testhard{} \numDinoSeedFortyTwoHard{} against 0.844 on average), these single-seed differences cannot be separated from seed variation. We do not claim an improvement for DINOv3; what the data support is that lateral injection with about 1\% extra parameters does \emph{not} hurt, in contrast with early concatenation (\cref{tab:fourier_robust}), and that FiLM and Zero-Conv perform alike.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_lateral_delta.pdf}
+\caption{Left: change in Avg-5 \gls{auc} of each lateral-fusion configuration relative to the five-seed mean of its backbone alone (filled markers: at least four seeds; bars: seed standard deviation of the fused model). Right: the same change against the added parameters. All DINOv3 configurations and all CLIP configurations except two are single-seed.}\label{fig:lateral_delta}
+\end{figure}
 
 \paragraph{Reverse direction.}
 \Cref{tab:lateral_reverse} freezes a detector trained on a non-RGB input and adds RGB laterally. The gain is large when the frozen model is weak (DINOv3 high-pass: Avg-5 0.591$\rightarrow$0.656; magnitude: 0.574$\rightarrow$0.655) and negligible when it is already an SRM-only detector (0.724$\rightarrow$0.726 for DINOv3 and 0.718$\rightarrow$0.717 for ResNet-18). The final Avg-5 values, 0.632--0.726, stay below those of the RGB-first models in \cref{tab:lateral} (0.765--0.809), so starting from RGB is the better default.
@@ -98,11 +122,26 @@ For conventionally fine-tuned RGB models, the best Top-2 committee (DINOv3 and C
 \paragraph{No committee is best everywhere.}
 The best clean result (\numEnsBestTest{}) and the best degraded result (\numEnsBestTestHard{}) come from different committees. The hybrid Top-3 (DINOv3 RGB+SRM, DINOv3 RGB+Fourier, CLIP RGB+SRM) has the best clean and DF-40 values (0.951 and 0.818) but only \numEnsHybridHard{} on \testhard{}; the spatial robust Top-2 has \numEnsBestTestHard{} on \testhard{} and \numEnsSpatialTest{} on the clean set. The non-RGB family is poor in-distribution (clean 0.855, \testhard{} \numEnsNonRgbHard{}) but has the best Celeb-DF value of any committee (\numEnsNonRgbCeleb{}), which agrees with the single-model SRM-only results of \cref{tab:srm}: models that do not see RGB make different, complementary errors.
 
+\paragraph{Larger committees are not better.}
+\Cref{fig:ensemble_k} shows that going from two to four members does not improve the clean or degraded \gls{auc}: for the spatial robust family, \testhard{} falls from \numEnsBestTestHard{} ($K=2$) to 0.873 ($K=3$ and $K=4$), and for the conventional family it falls from \numEnsConvHard{} to 0.806. Only the hybrid family gains on \testhard{} from $K=2$ to $K=3$ (0.801 to 0.828), and the non-RGB family gains on Celeb-DF (0.724 to 0.774) as members that see different cues are added.
+
 \paragraph{Simple rules are enough.}
 The selected rules are the geometric mean for the three best committees and stacking or optimal weights for the others; we did not find a rule that is uniformly best. The spatial-robust Top-3 and Top-4 rows are identical because the optimizer assigns essentially zero weight to Xception, which is the weakest member. The validation \gls{auc} of the best spatial committee is \numEnsTopTwoSpatialValAuc{}, well above its test \gls{auc}: the \gls{mffi} validation set is in-distribution and close to saturation, so selection on it can discriminate poorly between committees whose differences appear only on degraded or external data. Our selections should therefore be read as one reasonable choice rather than as the unique optimum.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_ensemble_k.pdf}
+\caption{\gls{auc} of the validation-selected committees of each family as the committee size $K$ grows from 2 to 4.}\label{fig:ensemble_k}
+\end{figure}
+
 \paragraph{Calibrated recall.}
-At the validation-chosen threshold, the best spatial committee detects \numEnsSpatialHardRec{} of the forgeries on \testhard{} and \numEnsSpatialPTwoRec{} of the 650,549 DF-40 fakes; the hybrid committee reaches \numEnsHybridPTwoRec{} on DF-40. The \testhard{} value means that, although \gls{auc} is high (\numEnsBestTestHard{}), a threshold fixed on clean validation data misses about 29\% of the degraded fakes. Deployed systems would need to recalibrate the threshold for the expected degradation level.
+At the validation-chosen threshold, the best spatial committee detects \numEnsSpatialHardRec{} of the forgeries on \testhard{} and \numEnsSpatialPTwoRec{} of the 650,549 DF-40 fakes; the hybrid committee reaches \numEnsHybridPTwoRec{} on DF-40. The \testhard{} value means that, although \gls{auc} is high (\numEnsBestTestHard{}), a threshold fixed on clean validation data misses about 29\% of the degraded fakes. Deployed systems would need to recalibrate the threshold for the expected degradation level. \Cref{fig:recall_drift} shows the drift for the two best committees: recall is 0.98 on validation and 0.79 on the clean test, and falls to 0.71 and 0.64 on \testhard{}. The high recall on Celeb-DF (0.94 and 0.97) is accompanied by an \gls{auc} of only 0.67 and 0.74, which is consistent with a threshold that flags most Celeb-DF videos as fake; we only measured recall on the fake class there, so we cannot quantify the false positives.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_recall_drift.pdf}
+\caption{Recall of the fake class at the threshold chosen on the \gls{mffi} validation set, for the best spatial and the best hybrid committee. DF-40 P2 contains only fake images.}\label{fig:recall_drift}
+\end{figure}
 
 \subsection{Comparison with the \gls{mffi} baselines}\label{sec:results:sota}
 
@@ -133,18 +172,39 @@ A detector trained on 12.5M samples reports 0.961 on the clean \gls{mffi} test~\
 \input{tables/tab_cross_mffi}
 \end{table}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_cross.pdf}
+\caption{Left: transfer of \gls{mffi}-trained robust models (five seeds). Right: for RGB models, \gls{auc} in the \gls{mffi}$\rightarrow$\gls{ffpp} direction, in the opposite direction, and in-domain on \gls{ffpp} (the \gls{ffpp}-trained models include collapsed seeds, see \cref{tab:cross_ffpp}).}\label{fig:cross}
+\end{figure}
+
+\paragraph{Per forgery type.}
+\Cref{fig:ffpp_manip} splits the \gls{mffi}$\rightarrow$\gls{ffpp} results by manipulation. Deepfakes is the easiest type for every model (\gls{auc} 0.62 to 0.85, CLIP 0.85), Face2Face and NeuralTextures stay between 0.58 and 0.69 for all models, and FaceSwap depends most on the model: CLIP reaches 0.70--0.71 and ViT 0.60--0.63, whereas DINOv3 RGB (0.49), MobileNetV3 (0.46--0.50), and Xception (0.47--0.53) are at or below chance. Adding \gls{srm} to DINOv3 lifts FaceSwap from 0.49 to 0.58 and Deepfakes from 0.69 to 0.76, which accounts for most of the \gls{ffpp} gain of that model (0.629 to 0.688).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_ffpp_manip.pdf}
+\caption{Video-level \gls{auc} on \gls{ffpp} c23 for \gls{mffi}-trained robust models, by manipulation type (mean $\pm$ std over five seeds).}\label{fig:ffpp_manip}
+\end{figure}
+
 \paragraph{Trained on \gls{ffpp}.}
 \Cref{tab:cross_ffpp} reverses the direction. ResNet-18 models trained on \gls{ffpp} c23 reach 0.95--0.96 in-domain (\numFfppResnetSrm{} for RGB+SRM), but every \gls{ffpp}-trained model scores only 0.52--0.64 on the \gls{mffi} clean test and 0.51--0.60 on \testhard{} (\numFfppResnetNoneMffiHard{} for ResNet-18 RGB). Celeb-DF is easier to reach from \gls{ffpp} and is best for the SRM-only ResNet-18 (\numFfppResnetSrmOnlyCeleb{}), again in line with the idea that residual-only inputs transfer to other sources of forgeries. Transfer is therefore asymmetric: \gls{mffi}-trained models reach 0.62--0.76 on \gls{ffpp}, whereas \gls{ffpp}-trained ones reach about 0.52--0.64 on \gls{mffi}. A natural explanation is that \gls{mffi} has more than 50 forgery techniques and more diverse real images, whereas \gls{ffpp} has four, but our experiments do not isolate that factor (training-set size and model capacity differ too).
 
 \begin{table}[t]
-\caption{Models trained on \gls{ffpp} c23 (frame-level training, video-level \gls{auc} for \gls{ffpp} and Celeb-DF; five seeds). $^{a}$Number of seeds whose training collapsed (validation \gls{auc} below 0.55) as flagged in the source export. The Xception in-domain \gls{auc} (about 0.82) is much lower than the values above 0.95 usually reported for this dataset, which indicates that our recipe is not tuned for \gls{ffpp}; these runs are included as a cross-dataset reference, not as \gls{ffpp} baselines.}\label{tab:cross_ffpp}
+\caption{Models trained on \gls{ffpp} c23 (frame-level training, video-level \gls{auc} for \gls{ffpp} and Celeb-DF; five seeds). $^{a}$Number of seeds whose training collapsed (validation \gls{auc} below 0.55); collapsed runs are included in the means and standard deviations, which explains the large spreads. The Xception in-domain \gls{auc} (about 0.82) is much lower than the values above 0.95 usually reported for this dataset, which indicates that our recipe is not tuned for \gls{ffpp}; these runs are included as a cross-dataset reference, not as \gls{ffpp} baselines.}\label{tab:cross_ffpp}
 \input{tables/tab_cross_ffpp}
 \end{table}
 
 \subsection{Multi-domain mixture of experts and exploratory pilots}\label{sec:results:moe}
 
 \paragraph{Mixture of experts.}
-\Cref{tab:moe} shows the multi-domain \gls{moe} trained from scratch. Increasing the number of experts from 3 to 6 improves the MobileNetV3 version only slightly (Avg-5 0.689$\rightarrow$\numMoeMobAvgBest{}, two seeds); its clean \gls{auc} stays below 0.80, and its best \testhard{} value is \numMoeMobHardBest{}. The DINOv3 version, trained from scratch, is worse (Avg-5 0.630--0.656). Since all \gls{moe} models start from random weights, they cannot compete with the pre-trained models of \cref{tab:regimes}; the experiment shows that diversity of input domains alone does not replace pre-training, and we do not propose the \gls{moe} as a competitive detector. It is reported here as a negative result.
+\Cref{tab:moe,fig:moe_k} show the multi-domain \gls{moe} trained from scratch. Increasing the number of experts from 3 to 6 improves the MobileNetV3 version only slightly (Avg-5 0.689$\rightarrow$\numMoeMobAvgBest{}, two seeds); its clean \gls{auc} stays below 0.80, and its best \testhard{} value is \numMoeMobHardBest{}. The DINOv3 version, trained from scratch, is worse (Avg-5 0.630--0.656). Since all \gls{moe} models start from random weights, they cannot compete with the pre-trained models of \cref{tab:regimes}; the experiment shows that diversity of input domains alone does not replace pre-training, and we do not propose the \gls{moe} as a competitive detector. It is reported here as a negative result.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/fig_moe_k.pdf}
+\caption{Avg-5 \gls{auc} of the multi-domain \gls{moe} as the number of experts grows, against the RGB-only robust CLIP and DINOv3 (dashed and dotted lines). Bars: standard deviation over two seeds (MobileNetV3); the DINOv3 points are single runs.}\label{fig:moe_k}
+\end{figure}
 
 \begin{table}[t]
 \caption{Multi-domain \gls{moe} trained from scratch with the robust augmentation (experts added in the order RGB, magnitude, SRM, high-pass, phase, edge). $n$ is the number of seeds.}\label{tab:moe}
