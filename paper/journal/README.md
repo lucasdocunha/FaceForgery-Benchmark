@@ -23,6 +23,5 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 
 ## Open items (marked `\RL{...}` in the text)
 
-- English version of `figures/fig_xai_dino_rgb_vs_srm.jpg` (labels are in Portuguese).
 - Acknowledgements and Declarations (funding, competing interests, data/code availability, author contributions).
 - Exact fine-tuning learning rates: the training config and the internal retrospective disagree.
