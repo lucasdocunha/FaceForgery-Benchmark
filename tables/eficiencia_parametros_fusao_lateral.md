@@ -4,8 +4,8 @@
 
 | Backbone Base (Congelado) | Mecanismo Lateral | Base (M) | **+Params Novos** | **% sobre Base** | Total (M) | Peso Salvo (`best.pth`) | Melhor Config & Ganho (Média 5 Benchmarks) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| DINOv3 ConvNeXt-Base RGB† | Single-branch Zero-Conv (1 ramo) | 87.57M | **+0.617M** (616,864) | **+0.70%** | 88.18M | 2.4 MB | `lateral_zero_conv_fft_highpass` (1s): **78.51%** (**+2.43 pp**) |
-| DINOv3 ConvNeXt-Base RGB† | Single-branch FiLM (1 ramo) | 87.57M | **+1.054M** (1,054,464) | **+1.20%** | 88.62M | 4.0 MB | `lateral_film_fft_highpass` (1s): **78.14%** (**+2.06 pp**) |
+| DINOv3 ConvNeXt-Base RGB† | Single-branch Zero-Conv (1 ramo) | 87.57M | **+0.617M** (616,864) | **+0.70%** | 88.18M | 2.4 MB | `lateral_zero_conv_srm_only` (3s): **77.86%** (**+1.02 pp**) |
+| DINOv3 ConvNeXt-Base RGB† | Single-branch FiLM (1 ramo) | 87.57M | **+1.054M** (1,054,464) | **+1.20%** | 88.62M | 4.1 MB | `lateral_film_fourier_all_srm` (1s): **77.80%** (**+1.72 pp**) |
 | DINOv3 ConvNeXt-Base RGB† | Multi-Branch Zero-Conv MB2 (2 ramos) | 87.57M | **+0.830M** (829,872) | **+0.95%** | 88.40M | 3.2 MB | `lateral_dino_mb2_hp_srm` (1s): **77.92%** (**+1.84 pp**) |
 | DINOv3 ConvNeXt-Base RGB† | Multi-Branch Zero-Conv MB3 (3 ramos) | 87.57M | **+1.244M** (1,244,424) | **+1.42%** | 88.81M | 4.8 MB | `lateral_dino_mb3_mag_hp_srm` (1s): **76.53%** (**+0.45 pp**) |
 | DINOv3 ConvNeXt-Base RGB† | Multi-Branch Zero-Conv MB4 (4 ramos) | 87.57M | **+1.659M** (1,658,976) | **+1.89%** | 89.23M | 6.4 MB | `lateral_dino_mb4_mag_hp_phase_srm` (1s): **77.31%** (**+1.23 pp**) |
