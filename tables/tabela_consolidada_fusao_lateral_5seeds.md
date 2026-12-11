@@ -1,6 +1,6 @@
 # Tabela Consolidada — Fusão Lateral em Múltiplas Sementes (AUC, Revocação e Overhead de Parâmetros)
 
-> **Total de execuções concluídas incluídas:** **64 runs** em **25 configurações** (Test-Hard **integral 181.947 imagens** em 100% dos runs).  
+> **Total de execuções concluídas incluídas:** **84 runs** em **25 configurações** (Test-Hard **integral 181.947 imagens** em 100% dos runs).  
 > **Fonte por semente:** `tables/benchmark_fusao_lateral_por_semente.csv` | **Diagnósticos:** `tables/diagnostico_fusao_lateral.csv`.
 
 | Tier | Modelo | Mecanismo | Auxiliar | N | +Params (% Base) | Clean AUC | Hard 182k AUC | DF-40 AUC | Celeb-DF Víd. | FF++ Víd. | **Média 5 AUC** | **Δ vs Base** | Média 5 Revoc. |
@@ -12,14 +12,14 @@
 | T1 | `lateral_clip_film_fourier_all_srm` | film | `fourier_all_srm` | **5** | +1.100M (**+1.28%**) | 91.32 ± 0.37% | 85.42 ± 0.58% | 80.42 ± 1.44% | 68.94 ± 2.66% | 74.61 ± 1.53% | **80.15 ± 0.83%** | **+0.70 pp** | 76.86 ± 3.01% |
 | T1 | `lateral_clip_zero_conv_fft_highpass` | zero_conv | `fft_highpass` | **5** | +1.010M (**+1.18%**) | 91.63 ± 0.41% | 85.12 ± 0.65% | 77.25 ± 2.03% | 69.86 ± 5.17% | 75.25 ± 3.62% | **79.82 ± 1.86%** | **+0.38 pp** | 77.91 ± 2.27% |
 | T1 | `lateral_clip_zero_conv_fft_phase` | zero_conv | `fft_phase` | **5** | +1.010M (**+1.18%**) | 85.34 ± 13.43% | 78.91 ± 13.15% | 70.74 ± 18.81% | 65.42 ± 6.81% | 70.86 ± 7.70% | **74.25 ± 11.86%** | **-5.19 pp** | 81.57 ± 9.73% |
-| T2 | `lateral_zero_conv_srm_only` | zero_conv | `srm_only` | **3** | +0.618M (**+0.71%**) | 92.81 ± 0.73% | 85.20 ± 1.12% | 79.71 ± 1.62% | 64.46 ± 3.53% | 67.12 ± 2.49% | **77.86 ± 0.91%** | **+1.02 pp** | 75.97 ± 3.54% |
-| T2 | `lateral_zero_conv_fft_mag` | zero_conv | `fft_mag` | **1** | +0.617M (**+0.70%**) | 92.47% | 84.30% | 80.26% | 66.64% | 65.56% | **77.85%** | **+1.77 pp** | 76.79% |
-| T2 | `lateral_film_fourier_all_srm` | film | `fourier_all_srm` | **1** | +1.057M (**+1.21%**) | 92.69% | 84.75% | 81.98% | 66.10% | 63.48% | **77.80%** | **+1.72 pp** | 78.74% |
-| T2 | `lateral_film_fft_phase` | film | `fft_phase` | **3** | +1.054M (**+1.20%**) | 93.21 ± 0.69% | 85.46 ± 0.56% | 80.17 ± 1.77% | 64.20 ± 2.54% | 65.02 ± 0.98% | **77.61 ± 0.68%** | **+0.77 pp** | 76.74 ± 2.55% |
-| T2 | `lateral_zero_conv_fourier_all_srm` | zero_conv | `fourier_all_srm` | **1** | +0.619M (**+0.71%**) | 92.47% | 84.25% | 82.40% | 65.11% | 63.74% | **77.59%** | **+1.52 pp** | 79.23% |
-| T2 | `lateral_zero_conv_fft_phase` | zero_conv | `fft_phase` | **1** | +0.617M (**+0.70%**) | 92.01% | 84.36% | 79.38% | 66.92% | 65.25% | **77.58%** | **+1.51 pp** | 77.88% |
-| T2 | `lateral_film_fft_highpass` | film | `fft_highpass` | **4** | +1.054M (**+1.20%**) | 93.00 ± 0.73% | 84.84 ± 1.11% | 80.34 ± 1.56% | 63.65 ± 2.42% | 63.80 ± 1.88% | **77.13 ± 0.98%** | **+0.12 pp** | 76.22 ± 2.66% |
-| T2 | `lateral_film_fft_mag` | film | `fft_mag` | **1** | +1.054M (**+1.20%**) | 92.26% | 84.51% | 81.67% | 63.93% | 62.72% | **77.02%** | **+0.94 pp** | 78.34% |
+| T2 | `lateral_zero_conv_srm_only` | zero_conv | `srm_only` | **5** | +0.618M (**+0.71%**) | 92.63 ± 0.60% | 84.89 ± 1.04% | 79.27 ± 1.67% | 64.65 ± 2.52% | 65.38 ± 2.97% | **77.37 ± 0.96%** | **+0.64 pp** | 76.05 ± 3.22% |
+| T2 | `lateral_zero_conv_fft_phase` | zero_conv | `fft_phase` | **3** | +0.617M (**+0.70%**) | 92.83 ± 1.00% | 85.28 ± 0.92% | 78.95 ± 0.45% | 64.62 ± 2.37% | 64.92 ± 0.75% | **77.31 ± 0.31%** | **+0.47 pp** | 76.05 ± 2.36% |
+| T2 | `lateral_film_fft_highpass` | film | `fft_highpass` | **5** | +1.054M (**+1.20%**) | 92.88 ± 0.68% | 84.79 ± 0.97% | 79.91 ± 1.66% | 64.48 ± 2.79% | 63.84 ± 1.63% | **77.18 ± 0.86%** | **+0.45 pp** | 76.69 ± 2.53% |
+| T2 | `lateral_film_fft_mag` | film | `fft_mag` | **3** | +1.054M (**+1.20%**) | 93.05 ± 0.87% | 85.30 ± 0.69% | 80.24 ± 1.47% | 62.96 ± 2.02% | 64.16 ± 1.38% | **77.14 ± 0.53%** | **+0.30 pp** | 77.96 ± 2.57% |
+| T2 | `lateral_film_fft_phase` | film | `fft_phase` | **5** | +1.054M (**+1.20%**) | 92.75 ± 0.80% | 84.73 ± 1.22% | 79.45 ± 2.12% | 64.83 ± 2.00% | 63.90 ± 1.70% | **77.13 ± 0.82%** | **+0.40 pp** | 76.27 ± 2.18% |
+| T2 | `lateral_zero_conv_fourier_all_srm` | zero_conv | `fourier_all_srm` | **4** | +0.619M (**+0.71%**) | 92.83 ± 0.68% | 84.77 ± 1.35% | 80.08 ± 2.24% | 63.89 ± 2.81% | 64.06 ± 1.72% | **77.13 ± 0.82%** | **+0.12 pp** | 74.94 ± 3.57% |
+| T2 | `lateral_film_fourier_all_srm` | film | `fourier_all_srm` | **5** | +1.057M (**+1.21%**) | 92.79 ± 0.66% | 85.02 ± 1.33% | 79.66 ± 2.35% | 64.07 ± 2.43% | 63.89 ± 1.11% | **77.08 ± 0.52%** | **+0.35 pp** | 78.03 ± 3.18% |
+| T2 | `lateral_zero_conv_fft_mag` | zero_conv | `fft_mag` | **5** | +0.617M (**+0.70%**) | 92.66 ± 0.63% | 84.99 ± 1.34% | 78.88 ± 2.20% | 64.62 ± 1.25% | 63.76 ± 1.64% | **76.98 ± 0.81%** | **+0.25 pp** | 77.65 ± 2.17% |
 | T2 | `lateral_zero_conv_fft_highpass` | zero_conv | `fft_highpass` | **5** | +0.617M (**+0.70%**) | 92.75 ± 0.64% | 84.64 ± 1.21% | 79.13 ± 3.43% | 64.60 ± 2.81% | 63.62 ± 1.79% | **76.95 ± 1.03%** | **+0.21 pp** | 77.53 ± 3.10% |
 | T2 | `lateral_film_srm_only` | film | `srm_only` | **1** | +1.056M (**+1.21%**) | 92.56% | 84.48% | 79.66% | 63.30% | 62.40% | **76.48%** | **+0.40 pp** | 75.90% |
 | T3 | `lateral_dino_mb2_hp_srm` | multibranch_zero_conv | `fft_highpass+srm_only` | **1** | +0.830M (**+0.95%**) | 92.72% | 84.61% | 80.30% | 66.60% | 65.36% | **77.92%** | **+1.84 pp** | 76.65% |

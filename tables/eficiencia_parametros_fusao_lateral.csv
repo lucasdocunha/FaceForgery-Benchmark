@@ -1,6 +1,6 @@
 backbone_base,arquitetura_fusao,base_params_exact,base_params_M,added_params_exact,added_params_M,head_params_exact,total_params_M,added_overhead_pct,trainable_pct_of_total,checkpoint_mb_medio,melhor_config_observada,n_seeds_observadas,media_5_auc_melhor,delta_media_5_melhor
-DINOv3 ConvNeXt-Base RGB†,Single-branch Zero-Conv (1 ramo),87566466,87.57,616864,0.617,4098,88.18,0.7,0.7,2.38,lateral_zero_conv_srm_only,3,77.86,1.02
-DINOv3 ConvNeXt-Base RGB†,Single-branch FiLM (1 ramo),87566466,87.57,1054464,1.054,4098,88.62,1.2,1.19,4.06,lateral_film_fourier_all_srm,1,77.8,1.72
+DINOv3 ConvNeXt-Base RGB†,Single-branch Zero-Conv (1 ramo),87566466,87.57,616864,0.617,4098,88.18,0.7,0.7,2.38,lateral_zero_conv_srm_only,5,77.37,0.64
+DINOv3 ConvNeXt-Base RGB†,Single-branch FiLM (1 ramo),87566466,87.57,1054464,1.054,4098,88.62,1.2,1.19,4.05,lateral_film_fft_highpass,5,77.18,0.45
 DINOv3 ConvNeXt-Base RGB†,Multi-Branch Zero-Conv MB2 (2 ramos),87566466,87.57,829872,0.83,4098,88.4,0.95,0.94,3.2,lateral_dino_mb2_hp_srm,1,77.92,1.84
 DINOv3 ConvNeXt-Base RGB†,Multi-Branch Zero-Conv MB3 (3 ramos),87566466,87.57,1244424,1.244,4098,88.81,1.42,1.41,4.8,lateral_dino_mb3_mag_hp_srm,1,76.53,0.45
 DINOv3 ConvNeXt-Base RGB†,Multi-Branch Zero-Conv MB4 (4 ramos),87566466,87.57,1658976,1.659,4098,89.23,1.89,1.86,6.39,lateral_dino_mb4_mag_hp_phase_srm,1,77.31,1.23

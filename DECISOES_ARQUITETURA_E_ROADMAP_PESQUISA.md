@@ -1,6 +1,6 @@
 # Decisões Arquiteturais, Metodológicas e Roadmap de Pesquisa (5 Sementes)
 
-> **Última atualização:** 2026-12-10 | **Branch:** `feat/moe-multidomain-scratch`  
+> **Última atualização:** 2026-12-11 | **Branch:** `main` *(unificada)*  
 > **Documentos relacionados:** [CATALOGO_COMPLETO_EXPERIMENTOS_E_RESULTADOS.md](CATALOGO_COMPLETO_EXPERIMENTOS_E_RESULTADOS.md) · [AUDITORIA_E_REVOCACAO_COMPLETA.md](AUDITORIA_E_REVOCACAO_COMPLETA.md) · [tables/eficiencia_parametros_fusao_lateral.md](tables/eficiencia_parametros_fusao_lateral.md) · [tables/tabela_consolidada_fusao_lateral_5seeds.md](tables/tabela_consolidada_fusao_lateral_5seeds.md)
 
 Este documento registra todas as **explicações técnicas, decisões arquiteturais, correções forenses e prioridades de execução** tomadas para levar o benchmark do TCC/pesquisa ao nível de reprodutibilidade científica para publicação.
@@ -82,10 +82,10 @@ Fonte completa gerada automaticamente por [`scripts/export_lateral_5seeds_and_pa
 
 ### 4.1 Campanha 5-Seeds no MFFI (em ordem de execução nas 2× RTX 3090)
 
-| Bloco | Escopo | Status Atual (2026-12-10 14:09) | Restante | Tempo Real Estimado (2 GPUs) |
+| Bloco | Escopo | Status Atual (2026-12-11 15:15) | Restante | Tempo Real Estimado (2 GPUs) |
 | :--- | :--- | :--- | :---: | :---: |
 | **Bloco 1 — Tier 1** | Fusão Lateral: CLIP RGB† (7 configs: 5 ZC + 2 FiLM) | **35/35 — 100% CONCLUÍDO ✅** | 0 jobs | **Concluído** |
-| **Bloco 1 — Tier 2** | Fusão Lateral: DINOv3 RGB† (10 configs: 5 ZC + 5 FiLM) | **21/50** (`dino_zc_hp` **5/5**, `dino_fm_hp` **4/5**, `dino_zc_srm` **3/5**, `dino_fm_phase` **3/5**) | 29 jobs *(rodando)* | **~1,5 dia** |
+| **Bloco 1 — Tier 2** | Fusão Lateral: DINOv3 RGB† (10 configs: 5 ZC + 5 FiLM) | **41/50** *(6/10 configs já em 5/5!)* | 9 jobs *(rodando)* | **~11 horas** |
 | **Bloco 1 — Tier 3** | Fusão Lateral: Multi-Branch MB2/MB3/MB4 (3 CLIP + 3 DINO) | 3/30 | 27 jobs *(na fila)* | **~2,2 dias** |
 | **Bloco 1 — Tier 4** | Fusão Lateral: Direção Inversa (5 configs Freq/SRM + RGB) | 5/25 | 20 jobs *(na fila)* | **~1,2 dia** |
 | **Bloco 2 (MFFI)** | **Só avaliações (0 treinos):** avaliar `dino/srm_only s2024` e `resnet/srm_only s7` (já possuem `best.pth` no `ssd2`) + FF++ das 3 seeds locais + reavaliar os **17 arquivos com `NaN` (FP16)** do DF-40 P2 (incl. 5× `clip_rgb_robust` e 5× `xception_complex`) | Pendente | 0 treinos (só inferência) | **~2 horas** |

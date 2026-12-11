@@ -1,7 +1,7 @@
 # Catálogo Completo de Experimentos e Resultados — TCC & Pesquisa em Detecção de Deepfakes
 
-> **Última consolidação:** 2026-12-10 | **Branch:** `feat/moe-multidomain-scratch`  
-> **Escopo:** Inventário unificado de **LITERALMENTE TODOS os 550 modelos treinados/concluídos** (mais 100 avaliações MFFI→FF++, 306 avaliações DF-40 P2 e 4 grupos de Ensembles) com **ROC-AUC, Revocação calibrada (Recall), Test-Hard integral (181.947 imagens) e eficiência de parâmetros** (veja também [AUDITORIA_E_REVOCACAO_COMPLETA.md](AUDITORIA_E_REVOCACAO_COMPLETA.md) e [DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md](DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md)).
+> **Última consolidação:** 2026-12-11 | **Branch:** `main` *(unificada)*  
+> **Escopo:** Inventário unificado de **LITERALMENTE TODOS os 570 modelos treinados/concluídos** (mais 100 avaliações MFFI→FF++, 306 avaliações DF-40 P2 e 4 grupos de Ensembles) com **ROC-AUC, Revocação calibrada (Recall), Test-Hard integral (181.947 imagens) e eficiência de parâmetros** (veja também [AUDITORIA_E_REVOCACAO_COMPLETA.md](AUDITORIA_E_REVOCACAO_COMPLETA.md) e [DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md](DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md)).
 
 ---
 
@@ -14,7 +14,7 @@
 | **3** | **Ensembles Sistemáticos (4 grupos × 8 métodos de fusão)** | **Top-2 a Top-5** em 4 categorias + Super-Ensembles corrigidos | MFFI Val/Test/Hard, Celeb-DF Vídeo/Frame, DF-40 P1 & P2 (**AUC + Revocação**) | `tables/benchmark_4groups_top2_top4.*`, `tables/benchmark_4groups_top2_top4_com_revocacao.md`, `tables/tabela_super_ensembles_top2_top5.*` |
 | **4** | **Benchmark Bidirecional FaceForensics++ c23 (5 seeds, Test-Hard INTEGRAL 181.947)** | **100 avaliações** MFFI→FF++ (`bfloat16` + revocação) + **90 runs** FF++→Cross (100% integral) | FF++ c23 (4 manipulações), Celeb-DF v2, DF-40 P1, MFFI Clean/Hard 182k | `tables/tabela_consolidada_mffi_on_ffpp_5seeds.*`, `tables/benchmark_mffi_models_on_ffpp_test.*`, `tables/benchmark_ffpp_models_cross_dataset.csv`, `tables/tabela_consolidada_ffpp_cross_dataset_5seeds.*` |
 | **5** | **Fourier + SRM sob Treinamento Robusto (5 seeds, Test-Hard INTEGRAL 181.947)** | **43 runs** (8 configs × 5 seeds + 3 extras SRM-only) | MFFI Clean (182k), Test-Hard (182k), DF-40 P1, Celeb-DF Vídeo, FF++ Vídeo (**AUC + Revocação**) | `tables/tabela_consolidada_fourier_robust_5seeds.*`, `tables/benchmark_fourier_robust_por_semente.csv`, `results/tables/fourier_robust_5seeds.tex` |
-| **6** | **Fusão Lateral sobre Backbones Congelados (Zero-Conv, FiLM, Multi-Branch — Campanha 5 Seeds)** | **64 runs concluídos** *(Tier 1 CLIP **35/35 fechado 100%**; Tier 2 DINO **21/50**; 76 na fila SLURM)* | MFFI Clean/Hard (integral 182k), DF-40 P1, Celeb-DF Vídeo, FF++ Vídeo (**AUC + Revocação + % Parâmetros + Diagnósticos**) | `tables/benchmark_fusao_lateral_por_semente.csv`, `tables/tabela_consolidada_fusao_lateral_5seeds.*`, `tables/eficiencia_parametros_fusao_lateral.*`, `tables/diagnostico_fusao_lateral.csv` |
+| **6** | **Fusão Lateral sobre Backbones Congelados (Zero-Conv, FiLM, Multi-Branch — Campanha 5 Seeds)** | **84 runs concluídos** *(Tier 1 CLIP **35/35**; Tier 2 DINO **41/50** — 6/10 configs em 5/5; 56 na fila SLURM)* | MFFI Clean/Hard (integral 182k), DF-40 P1, Celeb-DF Vídeo, FF++ Vídeo (**AUC + Revocação + % Parâmetros + Diagnósticos**) | `tables/benchmark_fusao_lateral_por_semente.csv`, `tables/tabela_consolidada_fusao_lateral_5seeds.*`, `tables/eficiencia_parametros_fusao_lateral.*`, `tables/diagnostico_fusao_lateral.csv` |
 | **7** | **MoE Multidomínio do Zero (`scratch_robust`, K=3..6)** | **10 runs reais** (DINO/MobileNet) + **1 piloto** `moe_frequency` | MFFI Clean/Hard, DF-40 P1, Celeb-DF Vídeo, FF++ Vídeo (**AUC + Revocação** + routing weights) | `tables/resultados_fusao_lateral_e_moe_com_revocacao.md`, `tables/diagnostico_moe_routing_weights.csv` |
 | **8** | **Treino no DF-40 → Cross-Dataset (`df40_trained`)** | **2 runs** (`dino_srm`, `resnet_srm`, seed 42) | DF-40 Test, Celeb-DF v2, MFFI Clean/Hard | `tables/benchmark_df40_trained_cross_dataset.csv`, `results/experiment_artifacts/df40_trained/` |
 | **9** | **Extensões Experimentais (Graphs, Reconstruction, SBI, VLMs)** | **25 runs** (GAT, SupCon, CAE, Recon-Only, SBI, SmolVLM, Qwen2.5-VL-3B) | MFFI Val/Test, Celeb-DF v2, DF-40 P1 (**AUC + Revocação**) | `tables/benchmark_extensoes_experimentais.*`, `results/experiment_artifacts/experimental/` |
@@ -79,7 +79,7 @@
 
 ---
 
-### 2.5 Fusão Lateral (64 runs concluídos — Tier 1 CLIP 100% fechado em 5 seeds) e Eficiência de Parâmetros
+### 2.5 Fusão Lateral (84 runs concluídos — Tier 1 35/35 + Tier 2 41/50) e Eficiência de Parâmetros
 *Fontes:* `tables/benchmark_fusao_lateral_por_semente.csv`, `tables/tabela_consolidada_fusao_lateral_5seeds.md`, `tables/eficiencia_parametros_fusao_lateral.md`, `DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md`
 
 #### Tier 1 Completo — CLIP ViT-B/16 RGB† (7/7 configs × 5 seeds = 35/35 vs. Baseline `79,45 ± 0,44%`)
@@ -89,13 +89,16 @@
 - **`lateral_clip_zero_conv_srm_only` (5/5 | +1,18% params):** Média 5 AUC **80,22 ± 0,64%** (**+0,77 pp**, 5/5 vitórias, `p = 0,037`).
 - **`lateral_clip_film_fourier_all_srm` (5/5 | +1,28% params):** Média 5 AUC **80,15 ± 0,83%** (**+0,70 pp**).
 - **`lateral_clip_zero_conv_fft_highpass` (5/5 | +1,18% params):** Média 5 AUC **79,82 ± 1,86%** (**+0,38 pp**).
-- **`lateral_clip_zero_conv_fft_phase` (5/5 | +1,18% params):** `74,25 ± 11,86%` *(contém o único colapso entre 64 runs na `seed 2024`; nas 4 seeds saudáveis fica neutro ≈ `79,5%`)*.
+- **`lateral_clip_zero_conv_fft_phase` (5/5 | +1,18% params):** `74,25 ± 11,86%` *(contém o único colapso entre 84 runs na `seed 2024`; nas 4 seeds saudáveis fica neutro ≈ `79,5%`)*.
 
-#### Tier 2 — DINOv3 ConvNeXt-Base RGB† (em andamento: 21/50 concluídos)
-- **`lateral_zero_conv_srm_only` (3/5 | +0,71% params):** Média 5 AUC **77,86 ± 0,91%** (**+1,02 pp** pareado).
-- **`lateral_film_fft_phase` (3/5 | +1,20% params):** Média 5 AUC **77,61 ± 0,68%** (**+0,77 pp** pareado; Clean `93,21%`, Hard `85,46%`).
-- **`lateral_film_fft_highpass` (4/5 | +1,20% params):** Média 5 AUC **77,13 ± 0,98%** (**+0,12 pp** pareado).
+#### Tier 2 — DINOv3 ConvNeXt-Base RGB† (41/50 concluídos vs. Baseline `76,73 ± 1,00%`)
+- **`lateral_zero_conv_srm_only` (5/5 | +0,71% params):** Média 5 AUC **77,37 ± 0,96%** (**+0,64 pp** pareado — líder do DINOv3 em 5 seeds).
+- **`lateral_film_fft_highpass` (5/5 | +1,20% params):** Média 5 AUC **77,18 ± 0,86%** (**+0,45 pp** pareado).
+- **`lateral_film_fft_phase` (5/5 | +1,20% params):** Média 5 AUC **77,13 ± 0,82%** (**+0,40 pp** pareado).
+- **`lateral_film_fourier_all_srm` (5/5 | +1,21% params):** Média 5 AUC **77,08 ± 0,52%** (**+0,35 pp** pareado).
+- **`lateral_zero_conv_fft_mag` (5/5 | +0,70% params):** Média 5 AUC **76,98 ± 0,81%** (**+0,25 pp** pareado).
 - **`lateral_zero_conv_fft_highpass` (5/5 | +0,70% params):** Média 5 AUC **76,95 ± 1,03%** (**+0,21 pp** pareado).
+- *Em fechamento (3–4/5):* `dino_zc_phase` (`77,31 ± 0,31%`), `dino_fm_mag` (`77,14 ± 0,53%`), `dino_zc_all_srm` (`77,13 ± 0,82%`), `dino_fm_srm` (rodando).
 
 #### Eficiência de Parâmetros (% adicionada sobre o backbone congelado)
 
@@ -127,6 +130,6 @@
 ---
 
 ## 3. Artefatos Leves Arquivados (`results/experiment_artifacts/`)
-- `lateral_fusion_diagnostics/` (**64 JSONs** — todos os runs concluídos), `moe_routing_weights/` (11 JSONs), `df40_trained/` (2 JSONs + históricos) e `experimental/` (métricas JSON/CSV das 5 frentes experimentais).
+- `lateral_fusion_diagnostics/` (**84 JSONs** — todos os runs concluídos), `moe_routing_weights/` (11 JSONs), `df40_trained/` (2 JSONs + históricos) e `experimental/` (métricas JSON/CSV das 5 frentes experimentais).
 - Documentação de decisões e roadmap: [DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md](DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md) e [AUDITORIA_E_REVOCACAO_COMPLETA.md](AUDITORIA_E_REVOCACAO_COMPLETA.md).
 - Scripts de reprodução: `scripts/export_all_experiments_to_git.py`, `scripts/export_lateral_5seeds_and_params.py`, `scripts/consolidate_final_5seeds_tables.py`, `scripts/compute_ensembles_and_local_recall.py`, `scripts/fix_super_ensembles_and_all_methods_recall.py`, `scripts/eval_integral_multipass_gpu.py`.
