@@ -1,6 +1,6 @@
 # Decisões Arquiteturais, Metodológicas e Roadmap de Pesquisa (5 Sementes)
 
-> **Última atualização:** 2026-12-11 | **Branch:** `main` *(unificada)*  
+> **Última atualização:** 2026-12-11 | **Branch:** `feat/moe-multidomain-scratch` *(unificada)*  
 > **Documentos relacionados:** [CATALOGO_COMPLETO_EXPERIMENTOS_E_RESULTADOS.md](CATALOGO_COMPLETO_EXPERIMENTOS_E_RESULTADOS.md) · [AUDITORIA_E_REVOCACAO_COMPLETA.md](AUDITORIA_E_REVOCACAO_COMPLETA.md) · [tables/eficiencia_parametros_fusao_lateral.md](tables/eficiencia_parametros_fusao_lateral.md) · [tables/tabela_consolidada_fusao_lateral_5seeds.md](tables/tabela_consolidada_fusao_lateral_5seeds.md)
 
 Este documento registra todas as **explicações técnicas, decisões arquiteturais, correções forenses e prioridades de execução** tomadas para levar o benchmark do TCC/pesquisa ao nível de reprodutibilidade científica para publicação.

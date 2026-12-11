@@ -1,6 +1,6 @@
 # Catálogo Completo de Experimentos e Resultados — TCC & Pesquisa em Detecção de Deepfakes
 
-> **Última consolidação:** 2026-12-11 | **Branch:** `main` *(unificada)*  
+> **Última consolidação:** 2026-12-11 | **Branch:** `feat/moe-multidomain-scratch` *(unificada)*  
 > **Escopo:** Inventário unificado de **LITERALMENTE TODOS os 570 modelos treinados/concluídos** (mais 100 avaliações MFFI→FF++, 306 avaliações DF-40 P2 e 4 grupos de Ensembles) com **ROC-AUC, Revocação calibrada (Recall), Test-Hard integral (181.947 imagens) e eficiência de parâmetros** (veja também [AUDITORIA_E_REVOCACAO_COMPLETA.md](AUDITORIA_E_REVOCACAO_COMPLETA.md) e [DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md](DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md)).
 
 ---
