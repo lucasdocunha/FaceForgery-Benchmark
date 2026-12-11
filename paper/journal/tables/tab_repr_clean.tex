@@ -1,0 +1,13 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Representation & Xception & ResNet-18 & MobileNetV3 & ViT-B/16 & CLIP ViT-B/16 & DINOv3\\
+\midrule
+RGB & \textbf{0.773}{\scriptsize$\pm$0.004} & \textbf{0.884}{\scriptsize$\pm$0.011} & \textbf{0.847}{\scriptsize$\pm$0.002} & 0.814{\scriptsize$\pm$0.009} & \textbf{0.919}{\scriptsize$\pm$0.004} & \textbf{0.936}{\scriptsize$\pm$0.006}\\
+Log-Magnitude & 0.704{\scriptsize$\pm$0.008} & 0.750{\scriptsize$\pm$0.009} & 0.718{\scriptsize$\pm$0.006} & 0.724{\scriptsize$\pm$0.009} & 0.734{\scriptsize$\pm$0.001} & 0.761{\scriptsize$\pm$0.003}\\
+Phase & 0.589{\scriptsize$\pm$0.006} & 0.647{\scriptsize$\pm$0.007} & 0.629{\scriptsize$\pm$0.005} & 0.602{\scriptsize$\pm$0.005} & 0.627{\scriptsize$\pm$0.010} & 0.713{\scriptsize$\pm$0.007}\\
+RGB+Mag & 0.733{\scriptsize$\pm$0.004} & 0.872{\scriptsize$\pm$0.011} & 0.805{\scriptsize$\pm$0.007} & \textbf{0.826}{\scriptsize$\pm$0.003} & 0.894{\scriptsize$\pm$0.004} & 0.917{\scriptsize$\pm$0.007}\\
+High-Pass Spectrum & 0.699{\scriptsize$\pm$0.013} & 0.750{\scriptsize$\pm$0.006} & 0.713{\scriptsize$\pm$0.007} & 0.724{\scriptsize$\pm$0.007} & 0.732{\scriptsize$\pm$0.006} & 0.763{\scriptsize$\pm$0.017}\\
+RGB+Freq & 0.659{\scriptsize$\pm$0.006} & 0.834{\scriptsize$\pm$0.007} & 0.708{\scriptsize$\pm$0.002} & 0.791{\scriptsize$\pm$0.007} & 0.779{\scriptsize$\pm$0.007} & 0.860{\scriptsize$\pm$0.008}\\
+\bottomrule
+\end{tabular}}

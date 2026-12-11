@@ -1,0 +1,85 @@
+\begin{appendices}
+
+\section{Supplementary tables and figures}\label{app:tables}
+
+This appendix collects the tables behind the statements of \cref{sec:results}.
+
+\subsection{Input representations under conventional fine-tuning}
+
+\Cref{tab:repr-hard,tab:repr-clean} repeat the representation study of the conference paper for pre-trained, conventionally fine-tuned models (\cref{fig:heat-repr}). RGB is the best representation for five of six families on the clean set and for four of six on \testhard{}; the exceptions are ViT-B/16, where RGB+Mag is best on both partitions, and ResNet-18, where RGB+Freq is best on \testhard{}. Purely spectral inputs remain close to chance on \testhard{} (0.50 to 0.55), as in the conference paper. The complex-spectrum input of the conference paper is not repeated here.
+
+\begin{table}[t]
+\caption{\testhard{} \gls{auc} by input representation for conventionally fine-tuned models.}\label{tab:repr-hard}
+\input{tables/tab_repr_hard}
+\end{table}
+
+\begin{table}[t]
+\caption{Clean-test \gls{auc} for the same models and representations as \cref{tab:repr-hard}.}\label{tab:repr-clean}
+\input{tables/tab_repr_clean}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_heat_repr.pdf}
+\caption{Mean \gls{auc} of conventionally fine-tuned models by representation and family on the clean test set (left) and \testhard{} (right).}\label{fig:heat-repr}
+\end{figure}
+
+\subsection{SRM and Fourier inputs under robust fine-tuning}
+
+\Cref{tab:srm} gives the full SRM results: for Xception, ResNet-18, MobileNetV3, and CLIP, RGB+SRM is within 0.015 of RGB on \testhard{}, and SRM-only inputs are lower on \testhard{} for all families. \Cref{tab:fourier-robust} shows Fourier and combined inputs under robust training, sorted by family and input.
+
+\begin{table*}[t]
+\caption{Noise-residual (SRM) inputs under robust fine-tuning.}\label{tab:srm}
+\input{tables/tab_srm}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Fourier and combined inputs under robust fine-tuning. ``Cross mean'' is the mean of the Celeb-DF and \gls{ffpp} video \gls{auc}. CLIP and DINOv3 RGB references are the first two rows.}\label{tab:fourier-robust}
+\input{tables/tab_fourier_robust}
+\end{table*}
+
+\subsection{Lateral fusion}
+
+\Cref{tab:lateral} reports Zero-Conv, FiLM, and multi-branch fusion over a frozen robust detector, and \cref{fig:lateral-delta} shows the change in cross mean against the five-seed mean of the backbone alone. $\Delta$Hard and $\Delta$Cross are the changes in \testhard{} \gls{auc} and in the cross mean. For DINOv3, the configurations change the cross mean by \numLatDinoDCmin{} to \numLatDinoDCmax{} and \testhard{} by at most 0.01 in absolute value, and FiLM and Zero-Conv perform alike; for CLIP the change in cross mean ranges from \numLatClipDCmin{} to \numLatClipDCmax{}. \Cref{tab:lateral-reverse} freezes a detector trained on a non-RGB input and adds RGB laterally: the gain is large when the frozen model is weak (DINOv3 high-pass: cross mean 0.576 to 0.655; magnitude: 0.543 to 0.673) and absent when it is an SRM-only detector, and the \testhard{} \gls{auc} of the reverse models (0.61 to 0.73) is far below that of the RGB-first models, so starting from RGB is the better default.
+
+\begin{table*}[t]
+\caption{Lateral fusion over frozen robust RGB detectors. $+$Params is the share of added parameters relative to the backbone. HP: high-pass; Mag: log-magnitude. The baseline rows are the means of the independent backbones.}\label{tab:lateral}
+\input{tables/tab_lateral}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_lateral_delta.pdf}
+\caption{Change in cross mean of each lateral-fusion configuration against the mean of its backbone alone (left) and against the added parameters (right).}\label{fig:lateral-delta}
+\end{figure}
+
+\begin{table}[t]
+\caption{Reverse lateral fusion: a frozen detector trained on a non-RGB input receives RGB through the side branch. The last two columns give the cross mean of the frozen model alone and after adding RGB; the other columns are after adding RGB.}\label{tab:lateral-reverse}
+\input{tables/tab_lateral_reverse}
+\end{table}
+
+\subsection{Ensembles}
+
+\Cref{tab:ensembles} lists, for each committee family and size, the committee and fusion rule selected on the \gls{mffi} validation set, and \cref{fig:ensemble-k} shows the effect of the committee size. Going from two to four members does not improve the clean or degraded \gls{auc}: for the spatial robust family, \testhard{} falls from \numEnsBestTestHard{} ($K=2$) to \numEnsSpatialKThreeHard{} ($K=3$), and for the conventional family it falls from \numEnsConvHard{} to \numEnsConvKThreeHard{}; only the hybrid family gains from $K=2$ to $K=3$ (\numEnsHybridKTwoHard{} to \numEnsHybridKThreeHard{}).
+
+\begin{table*}[t]
+\caption{Best validation-selected ensemble per committee family and size. $^{a}$Members: D = DINOv3, C = CLIP, M = MobileNetV3, X = Xception, R = ResNet-18; ``+SRM'' and ``+F'' denote RGB+SRM and RGB+Fourier inputs, and ``-SRM'', ``-HP'', ``-Mag'' denote SRM-only, high-pass and magnitude inputs. $^{b}$Recall of the fake class at the threshold chosen on validation.}\label{tab:ensembles}
+\input{tables/tab_ensembles}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_ensemble_k.pdf}
+\caption{\gls{auc} of the validation-selected committees of each family as the committee size $K$ grows from 2 to 4.}\label{fig:ensemble-k}
+\end{figure}
+
+\subsection{Mixture of experts}
+
+\Cref{tab:moe} shows the multi-domain \gls{moe} trained from scratch. Increasing the number of experts from 3 to 6 changes the MobileNetV3 version little (clean \gls{auc} \numMoeMobTestBest{} at best, \testhard{} \numMoeMobHardBest{} at best), and the DINOv3 version trained from scratch is worse. Since all \gls{moe} models start from random weights, they cannot compete with the pre-trained models of \cref{tab:regimes}; diversity of input domains alone does not replace pre-training.
+
+\begin{table}[t]
+\caption{Multi-domain \gls{moe} trained from scratch with the robust augmentation (experts added in the order RGB, magnitude, SRM, high-pass, phase, edge).}\label{tab:moe}
+\input{tables/tab_moe}
+\end{table}
+
+\end{appendices}

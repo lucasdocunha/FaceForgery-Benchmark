@@ -1,0 +1,27 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l ccc}
+\toprule
+Group & Model (input) & Celeb-DF (video) & FF++ c23 (video) & Mean\\
+\midrule
+Single models, robust fine-tuning & DINOv3 (RGB) & 0.657{\scriptsize$\pm$0.024} & 0.629{\scriptsize$\pm$0.008} & 0.643\\
+ & DINOv3 (RGB+SRM) & 0.755{\scriptsize$\pm$0.045} & 0.688{\scriptsize$\pm$0.037} & 0.722\\
+ & DINOv3 (SRM-only) & 0.763{\scriptsize$\pm$0.029} & 0.662{\scriptsize$\pm$0.052} & 0.712\\
+ & CLIP (RGB) & 0.668{\scriptsize$\pm$0.015} & 0.740{\scriptsize$\pm$0.013} & 0.704\\
+ & CLIP (RGB+SRM) & 0.653{\scriptsize$\pm$0.037} & 0.757{\scriptsize$\pm$0.014} & 0.705\\
+ & ViT-B/16 (RGB) & 0.674{\scriptsize$\pm$0.021} & 0.701{\scriptsize$\pm$0.016} & 0.688\\
+ & ViT-B/16 (RGB+SRM) & 0.628{\scriptsize$\pm$0.019} & 0.695{\scriptsize$\pm$0.015} & 0.661\\
+ & ResNet-18 (RGB) & 0.646{\scriptsize$\pm$0.034} & 0.662{\scriptsize$\pm$0.013} & 0.654\\
+ & ResNet-18 (SRM-only) & 0.735{\scriptsize$\pm$0.007} & 0.678{\scriptsize$\pm$0.006} & 0.706\\
+ & MobileNetV3 (RGB) & 0.688{\scriptsize$\pm$0.014} & 0.663{\scriptsize$\pm$0.012} & 0.675\\
+ & Xception (RGB) & 0.586{\scriptsize$\pm$0.031} & 0.621{\scriptsize$\pm$0.007} & 0.604\\
+ & Xception (RGB+SRM) & 0.602{\scriptsize$\pm$0.023} & 0.627{\scriptsize$\pm$0.005} & 0.615\\
+\midrule
+Added layers & CLIP + Zero-Conv(Mag) & 0.706{\scriptsize$\pm$0.034} & \textbf{0.766}{\scriptsize$\pm$0.022} & \textbf{0.736}\\
+ & DINOv3 + Zero-Conv(HP) & 0.677 & 0.654 & 0.666\\
+ & MoE MobileNetV3, $K{=}6$ & 0.702{\scriptsize$\pm$0.008} & 0.711{\scriptsize$\pm$0.025} & 0.706\\
+\midrule
+Ensembles (FF++ not evaluated) & Spatial, robust RGB, Top-2 & 0.673 & -- & --\\
+ & Hybrid (RGB+SRM / RGB+Fourier), Top-3 & 0.738 & -- & --\\
+ & Non-RGB (SRM / frequency), Top-3 & \textbf{0.768} & -- & --\\
+\bottomrule
+\end{tabular}}

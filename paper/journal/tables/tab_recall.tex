@@ -1,0 +1,20 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l l ccccc cc c}
+\toprule
+& & \multicolumn{3}{c}{Recall (fake class)} & \multicolumn{2}{c}{Celeb-DF} & \multicolumn{2}{c}{Hard / DF-40}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Group & Model & Validation & Test & Test-Hard & Recall & Specificity & Test-Hard specificity & DF-40 recall\\
+\midrule
+Single models, robust & DINOv3 RGB & 0.97 & 0.77 & 0.67 & 0.97 & 0.11 & 0.86 & 0.86\\
+ & CLIP RGB & 0.94 & 0.74 & 0.63 & 0.72 & 0.50 & 0.89 & --\\
+ & DINOv3 RGB+SRM & 0.97 & 0.74 & 0.63 & 0.96 & 0.24 & 0.90 & 0.84\\
+ & ViT-B/16 RGB & 0.90 & 0.67 & 0.62 & 0.95 & 0.14 & 0.77 & 0.80\\
+ & ResNet-18 RGB & 0.92 & 0.66 & 0.62 & 0.91 & 0.26 & 0.78 & 0.78\\
+ & MobileNetV3 RGB & 0.84 & 0.64 & 0.59 & 0.90 & 0.29 & 0.77 & 0.78\\
+ & Xception RGB & 0.80 & 0.76 & 0.75 & 0.97 & 0.08 & 0.51 & 0.90\\
+\midrule
+Ensembles & Spatial, robust RGB, Top-2 & 0.98 & 0.79 & 0.71 & 0.94 & -- & -- & 0.88\\
+ & Hybrid (RGB+SRM / RGB+Fourier), Top-3 & 0.98 & 0.79 & 0.64 & 0.97 & -- & -- & 0.84\\
+ & Non-RGB (SRM / frequency), Top-3 & 0.89 & 0.71 & 0.64 & 1.00 & -- & -- & 0.82\\
+\bottomrule
+\end{tabular}}

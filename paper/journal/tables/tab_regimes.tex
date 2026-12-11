@@ -1,0 +1,15 @@
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{l cc cc cc cc}
+\toprule
+& \multicolumn{2}{c}{Conference (scratch / frozen)} & \multicolumn{2}{c}{Fine-tuned} & \multicolumn{2}{c}{Fine-tuned + robust aug.} & \multicolumn{2}{c}{Gap (Test$-$Hard)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Model & Test & Test-Hard & Test & Test-Hard & Test & Test-Hard & Fine-tuned & Robust\\
+\midrule
+Xception & \textbf{0.884}{\scriptsize$\pm$0.009} & 0.609{\scriptsize$\pm$0.020} & 0.773{\scriptsize$\pm$0.004} & 0.630{\scriptsize$\pm$0.001} & 0.755{\scriptsize$\pm$0.001} & 0.685{\scriptsize$\pm$0.004} & 0.143 & 0.069\\
+ResNet-18 & 0.846{\scriptsize$\pm$0.020} & 0.635{\scriptsize$\pm$0.000} & 0.884{\scriptsize$\pm$0.011} & 0.665{\scriptsize$\pm$0.009} & 0.849{\scriptsize$\pm$0.008} & 0.769{\scriptsize$\pm$0.007} & 0.220 & 0.080\\
+MobileNetV3 & 0.839{\scriptsize$\pm$0.031} & 0.594{\scriptsize$\pm$0.000} & 0.847{\scriptsize$\pm$0.002} & 0.670{\scriptsize$\pm$0.005} & 0.831{\scriptsize$\pm$0.007} & 0.749{\scriptsize$\pm$0.006} & 0.177 & 0.082\\
+ViT-B/16 & 0.624{\scriptsize$\pm$0.041} & 0.608{\scriptsize$\pm$0.027} & 0.814{\scriptsize$\pm$0.009} & 0.692{\scriptsize$\pm$0.008} & 0.823{\scriptsize$\pm$0.005} & 0.764{\scriptsize$\pm$0.005} & \textbf{0.122} & \textbf{0.059}\\
+CLIP ViT-B/16 & 0.750{\scriptsize$\pm$0.004} & 0.619{\scriptsize$\pm$0.001} & 0.919{\scriptsize$\pm$0.004} & \textbf{0.749}{\scriptsize$\pm$0.010} & 0.908{\scriptsize$\pm$0.002} & \textbf{0.845}{\scriptsize$\pm$0.002} & 0.171 & 0.062\\
+DINOv3 & 0.809{\scriptsize$\pm$0.005} & \textbf{0.726}{\scriptsize$\pm$0.000} & \textbf{0.936}{\scriptsize$\pm$0.006} & 0.715{\scriptsize$\pm$0.011} & \textbf{0.927}{\scriptsize$\pm$0.010} & 0.844{\scriptsize$\pm$0.020} & 0.221 & 0.083\\
+\bottomrule
+\end{tabular}}

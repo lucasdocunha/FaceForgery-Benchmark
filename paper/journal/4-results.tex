@@ -1,0 +1,173 @@
+\section{Results}\label{sec:results}
+
+All numbers are on the full partitions. \gls{auc} is the primary metric; recall is measured at the threshold fixed on the \gls{mffi} validation set. Bold marks the best value of a column within a table. The tables and figures of this section are generated from the exported per-seed results by scripts that ship with the article; the remaining tables are in \cref{app:tables}. We organize the results in five parts: model-by-model comparison (\cref{sec:results:models}), the clean-to-degraded gap (\cref{sec:results:gap}), cross-dataset \gls{auc} (\cref{sec:results:cross}), DF-40 recall (\cref{sec:results:df40}), and an analysis of where each model and each added technique helps and why (\cref{sec:results:review}).
+
+\subsection{Model by model, with and without fine-tuning}\label{sec:results:models}
+
+\Cref{tab:regimes} compares the regimes of \cref{sec:method:ft} for the six RGB models; the last column group already includes the robust augmentation.
+
+\begin{table*}[t]
+\caption{Effect of the training regime on the RGB models (\gls{auc}). Conference: five families trained from scratch (smaller variants for ViT and CLIP) and a frozen DINOv3 with a linear head. Fine-tuned and fine-tuned with robust augmentation use pre-trained base models. The last two columns give the clean-minus-degraded gap.}\label{tab:regimes}
+\input{tables/tab_regimes}
+\end{table*}
+
+\paragraph{Pre-training pays off on the clean set, not automatically on the degraded one.}
+Conventional fine-tuning lifts the clean \gls{auc} of DINOv3 from 0.809 (frozen) to \numFtDinoTest{} and that of CLIP from 0.750 to \numFtClipTest{}, but the \testhard{} \gls{auc} of DINOv3 \emph{falls} from 0.726 to \numFtDinoHard{}: adapting the last two stages to clean images makes the model more specialized and less robust. The frozen DINOv3 was the most robust conference model, and conventional fine-tuning gives up part of that advantage. The CLIP jump is confounded by model size, because the scratch CLIP of the conference paper was a small variant, so we do not attribute it to fine-tuning alone.
+
+\paragraph{Robust augmentation closes most of the gap.}
+Adding the degradation policy raises \testhard{} \gls{auc} for every family (\cref{fig:robust-gain}): DINOv3 \numRobustGainDino{}, ResNet-18 \numRobustGainResnet{}, CLIP \numRobustGainClip{}, MobileNetV3 \numRobustGainMobilenet{}, ViT-B/16 \numRobustGainVit{}, and Xception \numRobustGainXception{}, relative to conventional fine-tuning. The clean-to-degraded gap shrinks from \numFtGapMin--\numFtGapMax{} to \numRobustGapMin--\numRobustGapMax{}. The price on clean data is small (DINOv3 \numFtDinoTest{} to \numRobustDinoTest{}; CLIP \numFtClipTest{} to \numRobustClipTest{}). CLIP (\numRobustClipHard{}) and DINOv3 (\numRobustDinoHard{}) end up equal within seed noise on the degraded set, so there the choice between the two foundation models matters less than the augmentation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_robust_gain.pdf}
+\caption{Left: gain in \testhard{} \gls{auc} from adding the robust augmentation to fine-tuning (RGB input; bars show two standard errors of the difference). Right: the underlying per-seed values (dots) and their means (black lines).}\label{fig:robust-gain}
+\end{figure}
+
+\paragraph{Fine-tuning is not uniformly beneficial.}
+Xception loses 11 points of clean \gls{auc} when fine-tuned from ImageNet weights (0.884 from scratch to \numFtXceptionTest{}) and remains the weakest family under every regime (\testhard{} \numRobustXceptionHard{} with robust augmentation). We did not tune its optimizer separately, so we only claim that the shared recipe is not appropriate for this backbone.
+
+\subsection{Reducing the clean-to-degraded gap}\label{sec:results:gap}
+
+\Cref{tab:gap} and \cref{fig:gap} put every technique on the same axes: the clean and degraded \gls{auc} and their difference. The goal is a small gap \emph{at a high level}, because a small gap is easy to reach with a weak model (the frozen DINOv3 has a gap of \numGapDinoRb{}, but a clean \gls{auc} of only 0.809).
+
+\begin{table}[t]
+\caption{Clean-to-degraded gap by technique. The conference rows are the best clean and the best degraded model of the conference paper; ``added layers'' are the best configuration of each technique.}\label{tab:gap}
+\input{tables/tab_gap}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_gap.pdf}
+\caption{Clean (circle) and degraded (square) \gls{auc} of the rows of \cref{tab:gap}; the label gives the gap.}\label{fig:gap}
+\end{figure}
+
+\paragraph{Augmentation does most of the work.}
+Moving from the conference Xception (gap \numGapConfXcep{}) to robust fine-tuning (DINOv3 \numGapDinoRb{}, CLIP \numGapClipZc{} with Zero-Conv) reduces the gap by 70\% or more while the clean \gls{auc} rises from 0.884 to 0.927. Conventional fine-tuning alone does the opposite for DINOv3 (gap \numGapDinoFt{}). Because the augmentation policy overlaps with the degradations that define \testhard{} (\cref{sec:method:aug}), these gap reductions are an upper bound on robustness to unseen corruptions.
+
+\paragraph{The extra cues change the gap little.}
+Adding SRM to DINOv3 lowers the gap to \numGapDinoSrm{} (\testhard{} \numSrmDinoHard{}), which is within the seed standard deviation of the RGB model (\testhard{} 0.844 $\pm$ 0.020). Zero-Conv on CLIP gives \testhard{} \numZcClipHard{} (\numZcClipDH{} over the five-seed baseline, against a standard deviation of 0.005 for the fused model). The mixture of experts, trained from scratch, has a gap of \numGapMoe{} at a low level (\testhard{} \numMoeMobHardKSix{}).
+
+\paragraph{Ensembles give the smallest gap and the highest levels, but not in one committee.}
+The spatial robust Top-2 committee reaches \testhard{} \numEnsBestTestHard{} with a gap of \numEnsBestGap{}, the lowest in the table. The hybrid Top-3 reaches the best clean \gls{auc} (\numEnsBestTest{}) with a larger gap (\numEnsHybridGap{}). Conventional (non-robust) committees keep a gap of 0.115 or more even at a clean \gls{auc} of 0.949, which shows that the robustness of a committee comes from its members and not from the averaging.
+
+\paragraph{Comparison with published baselines.}
+\Cref{tab:sota} places the results next to the numbers published with \gls{mffi}~\cite{miao2025mffi} and next to the conference version. The best ensembles improve the clean \gls{auc} from 0.877 to \numEnsBestTest{} and the degraded \gls{auc} from 0.720 to \numEnsBestTestHard{}; the best single models reach \numSingleBestTest{} and \numSingleBestHard{}. These baselines were trained by the dataset authors under their own recipe on the same training split, so part of our gain reflects better training practice and pre-trained weights rather than a better architecture. A detector trained on 12.5M samples reports 0.961 on the clean test set~\cite{defakerone2026}; our best clean figure, \numEnsBestTest{}, is within one point of it with about 24 times fewer training images, but the training sets and pipelines differ and that work reports no degraded-set figure. We therefore describe the result as close to the state of the art with far fewer training images, not as matching it.
+
+\begin{table}[t]
+\caption{Comparison with published \gls{mffi}-trained baselines and the conference version. $^{\dagger}$DeFakerOne is trained on 12.5M samples from several sources, so the comparison is not like for like; n/r = not reported. Our rows use the 524,429 \gls{mffi} training images only.}\label{tab:sota}
+\input{tables/tab_sota}
+\end{table}
+
+\subsection{Cross-dataset performance}\label{sec:results:cross}
+
+\Cref{tab:cross} reports the video-level \gls{auc} of \gls{mffi}-trained robust models on Celeb-DF v2 and \gls{ffpp} c23. Absolute values are far below the in-distribution ones: the best Celeb-DF value is \numXBestCeleb{} (a non-RGB ensemble; \numXSrmOnlyDinoCeleb{} for the best single model, DINOv3 SRM-only), and the best \gls{ffpp} value is \numXBestFF{} (CLIP with Zero-Conv). They are clearly above chance, but they show that a clean \gls{auc} above 0.92 does not carry over to other face-forgery sources.
+
+\begin{table}[t]
+\caption{Transfer of \gls{mffi}-trained models to Celeb-DF v2 and \gls{ffpp} c23 (video-level \gls{auc}; robust fine-tuning). ``Mean'' is the cross mean. Ensembles were not evaluated on \gls{ffpp}.}\label{tab:cross}
+\input{tables/tab_cross}
+\end{table}
+
+\paragraph{Which models transfer.}
+CLIP and DINOv3 are the best RGB models, and Xception is the worst on both datasets (Celeb-DF \numXCelebMin{}), as in the in-distribution results. Noise residuals are the most useful single change for DINOv3: RGB+SRM raises Celeb-DF from \numXDinoRgbCeleb{} to \numXDinoSrmCeleb{} (\numSrmDinoCelebGain{}) and \gls{ffpp} from \numXDinoRgbFF{} to 0.688, and SRM-only inputs have the best Celeb-DF value of their family for DINOv3, ResNet-18 (\numXSrmOnlyResnetCeleb{}), and Xception (0.745). SRM does not help every model: for CLIP and ViT-B/16 the Celeb-DF value is unchanged or lower, and the seed standard deviations are large (up to 0.045), so Celeb-DF gains below about 0.05 are not distinguishable from seed variation. The Zero-Conv(Mag) fusion on CLIP raises the cross mean from \numClipBaseCross{} to \numZcClipCross{} ($\pm$\numZcClipCrossStd{} over five seeds; \numZcClipDC{}), which is the best cross mean among the single detectors but only about two standard deviations. For DINOv3, single fusion configurations change the cross mean by \numLatDinoDCmin{} to \numLatDinoDCmax{}, within what we expect from seed variation (\cref{app:tables}). Early Fourier concatenation has family-dependent effects and a cost in-distribution: RGB+Mag raises the cross mean of DINOv3 from \numDinoBaseCross{} to \numFourierBestCross{} but lowers its \testhard{} \gls{auc} from \numDinoBaseHard{} to 0.783, and it lowers the cross mean of CLIP from \numClipBaseCross{} to 0.636 (\cref{app:tables}). Stacking more channels does not recover this (\numFourierAllNineCross{} for nine channels).
+
+\paragraph{Per forgery type.}
+\Cref{fig:ffpp-manip} splits the \gls{ffpp} results by manipulation. Deepfakes is the easiest type for every model (\gls{auc} 0.62 to 0.85; CLIP 0.85), Face2Face and NeuralTextures stay between 0.58 and 0.69 for all models, and FaceSwap depends most on the model: CLIP reaches 0.70--0.71 and ViT 0.60--0.63, whereas DINOv3 RGB (0.49), MobileNetV3 (0.46--0.50), and Xception (0.47--0.53) are at or below chance. Adding SRM to DINOv3 lifts FaceSwap from 0.49 to 0.58 and Deepfakes from 0.69 to 0.76, which accounts for most of the \gls{ffpp} gain of that model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_ffpp_manip.pdf}
+\caption{Video-level \gls{auc} on \gls{ffpp} c23, by manipulation type, for \gls{mffi}-trained robust models.}\label{fig:ffpp-manip}
+\end{figure}
+
+\paragraph{Ensembles.}
+The non-RGB committee has the best Celeb-DF value of any model (\numEnsNonRgbCeleb{}) while being poor in-distribution (\testhard{} \numEnsNonRgbHard{}), and the hybrid committee follows (\numEnsHybridCeleb{}). The spatial robust committee, best on \testhard{}, reaches only \numEnsSpatialCeleb{}. Better degraded performance and better transfer to Celeb-DF are therefore different properties here.
+
+\subsection{Recall on DF-40}\label{sec:results:df40}
+
+DF-40 has no real images in our protocol, so \cref{tab:df40} reports the recall of the fake class over all 650,549 images (micro) and its mean over the 24 techniques (macro). The values depend on the decision threshold and are meaningful only together with the evidence on false alarms of \cref{sec:results:review}. The robust RGB CLIP model is omitted because its DF-40 evaluation file was corrupted by the half-precision overflow of \cref{sec:method:protocol}. \RL{Re-run the DF-40 evaluation of the robust RGB CLIP model.} Recall for the lateral-fusion and \gls{moe} models is not reported because their exports do not contain a reliable DF-40 column.
+
+\begin{table}[t]
+\caption{Recall of the fake class on DF-40 (24 techniques, 650,549 fakes) at the threshold fixed on the \gls{mffi} validation set, for robust fine-tuning. Macro: mean over the 24 techniques. Ensembles report the micro value only.}\label{tab:df40}
+\input{tables/tab_df40}
+\end{table}
+
+\paragraph{Overall level.}
+Micro recall ranges from \numDfMicroMin{} to \numDfMicroMax{} across single models. The highest values are for Xception (\numDfXceptionMicro{} with RGB; \numDfBestSingleMicro{} with SRM-only), the lowest for ResNet-18 and MobileNetV3 with RGB (\numDfMicroMin{}), and DINOv3 with RGB reaches \numDfDinoRgbMicro{} (\numDfDinoSrmMicro{} with RGB+SRM). The ensembles reach \numEnsMaxPTwoRec{} (spatial robust) and \numEnsHybridPTwoRec{} (hybrid): above most single models, but not above the best Xception variants; for the RGB variant of Xception, the recall coincides with a very permissive operating point (\cref{sec:results:review}).
+
+\paragraph{By technique.}
+\Cref{fig:df40-tech} shows the recall of eight models on each technique, and \cref{tab:df40-paradigm} averages it by generator paradigm. Face swap and editing or text-to-image techniques are detected best (mean over models 0.84 and 0.87), whereas avatar or reenactment, GAN synthesis, and diffusion techniques are detected much less (0.65, 0.67, and 0.68). The spread across techniques is wide: the mean recall over the eight models is \numDfEasiestRec{} on \numDfEasiestTech{} and \numDfHardestRec{} on \numDfHardestTech{}. The profiles also differ across models. DINOv3 with RGB is the best at face swap (0.94) and weak on reenactment (0.61); Xception is the best on reenactment (0.90) and diffusion (0.86) but, as \cref{sec:results:review} shows for its RGB variant, with a very permissive operating point; the SRM-only DINOv3 trades face-swap recall (0.77) for reenactment (0.79) and diffusion (0.71) recall.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_df40_tech.pdf}
+\caption{DF-40 recall by technique (rows, grouped by paradigm) for eight robust \gls{mffi}-trained models.}\label{fig:df40-tech}
+\end{figure}
+
+\begin{table}[t]
+\caption{DF-40 recall by generator paradigm (mean over the techniques of the paradigm; their number is in parentheses). \RL{Check the technique-to-paradigm grouping against the DF-40 taxonomy.}}\label{tab:df40-paradigm}
+\input{tables/tab_df40_paradigm}
+\end{table}
+
+\subsection{What each model and each added technique brings}\label{sec:results:review}
+
+\paragraph{Recall is misleading without false alarms.}
+\Cref{tab:recall} shows recall on each split next to the specificity (the share of real samples classified as real) that we can measure on Celeb-DF and \testhard{}. Xception has the highest recall on \testhard{} (\numXcepHardRec{}) and Celeb-DF (\numXcepCelebRec{}) and on DF-40 (\numDfXceptionMicro{}), but its specificity is \numXcepCelebSpec{} on Celeb-DF and \numXcepHardSpec{} on \testhard{}: it labels almost everything as fake, and its \gls{auc} is the lowest of the six families. DINOv3 behaves similarly on Celeb-DF (recall \numDinoCelebRec{}, specificity \numDinoCelebSpec{}) but not on \testhard{} (specificity \numDinoHardSpec{}). CLIP has the most balanced operating point (Celeb-DF recall \numClipCelebRec{}, specificity \numClipCelebSpec{}; \testhard{} specificity \numClipHardSpec{}). Validation recall of the single models is 0.80 to 0.97, so a threshold fixed on a saturated validation set transfers poorly: their recall falls to 0.64--0.77 on the clean test and to 0.60--0.75 on \testhard{} (\cref{fig:recall-drift} shows the same for the ensembles).
+
+\begin{table*}[t]
+\caption{Recall of the fake class and specificity at the threshold fixed on the \gls{mffi} validation set (robust fine-tuning; mean over seeds). Specificity is the share of real samples classified as real; it is not available for the ensembles or for DF-40, which has no real images in our protocol.}\label{tab:recall}
+\input{tables/tab_recall}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_recall_drift.pdf}
+\caption{Recall of the fake class at the validation threshold for the best committee of three families. DF-40 contains only fake images.}\label{fig:recall-drift}
+\end{figure}
+
+\paragraph{What each added technique changes.}
+\Cref{fig:delta-heat} shows, for each technique, the change on each benchmark against the model it modifies, and \cref{tab:review} summarizes what each technique brings, where it helps, where it does not, and the reason we think this happens. The reasons are interpretations of the data, not tested causes, and are marked as such.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_delta_heat.pdf}
+\caption{Change in \gls{auc} (recall for DF-40) of each technique against the model it modifies. Gray cells are not available. Rows of the same technique are grouped.}\label{fig:delta-heat}
+\end{figure}
+
+\begin{table*}[t]
+\caption{What each technique brings, where it helps, and where it does not. ``Likely reason'' entries are interpretations, not tested causes.}\label{tab:review}
+\small
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{1.8cm}L{2.4cm}L{2.7cm}L{2.3cm}L{2.5cm}@{}}
+\toprule
+Technique & Helps & Does not help & Likely reason & Evidence\\
+\midrule
+Pre-trained fine-tuning & clean \gls{auc} of CLIP, ViT, DINOv3, ResNet-18 & clean \gls{auc} of Xception; \testhard{} of DINOv3 & specialization to clean images & \cref{tab:regimes}\\
+Robust augmentation & \testhard{} of all six families; DF-40 recall for all five evaluable families & Celeb-DF for five of six families (\cref{tab:aug-transfer}) & matches the degradations of \testhard{}; the effect on Celeb-DF has no tested cause & \cref{tab:regimes,tab:aug-transfer}\\
+Fourier channels (early concatenation) & scratch-trained CNNs (conference); cross mean of DINOv3 & clean and \testhard{} \gls{auc}; cross mean of CLIP & the first layer of a pre-trained network is changed & \cref{app:tables}\\
+SRM residuals & Celeb-DF and \gls{ffpp} for DINOv3; SRM-only on Celeb-DF for DINOv3, ResNet-18, Xception & \testhard{} (SRM-only); Celeb-DF for CLIP and ViT & residuals are not tied to \gls{mffi} appearance, but are fragile under degradation & \cref{tab:cross,app:tables}\\
+Zero-Conv / FiLM & cross mean of CLIP (\numZcClipDC{}, five seeds) & DINOv3 (changes within seed noise) & identity start keeps the pre-trained path; the side cue adds little beyond it & \cref{app:tables}\\
+Mixture of experts & mid-level \gls{auc} with experts that see different cues & competing with pre-trained models & router concentrates on few experts (see below) & \cref{app:tables}\\
+Ensembles & \testhard{} and clean \gls{auc}; Celeb-DF for non-RGB committees & one committee for all benchmarks; larger $K$ & members with different cues make different errors & \cref{tab:gap,tab:cross}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Augmentation trades transfer for degraded-set accuracy.}
+\Cref{tab:aug-transfer} shows that the robust policy raises \testhard{} \gls{auc} for all six families and DF-40 recall for the five that can be evaluated, but lowers the Celeb-DF \gls{auc} of five of six (by 0.03 to 0.09; MobileNetV3 gains 0.015). We do not know why. One possibility is that the augmentations remove cues that transfer to Celeb-DF in the same way that they remove cues that \testhard{} destroys; we did not test this.
+
+\begin{table}[t]
+\caption{Conventional versus robust fine-tuning (RGB input): \testhard{} \gls{auc}, Celeb-DF \gls{auc}, and DF-40 recall.}\label{tab:aug-transfer}
+\input{tables/tab_aug_transfer}
+\end{table}
+
+\paragraph{Where the models differ.}
+DINOv3 has the best clean \gls{auc} and the best face-swap recall on DF-40; CLIP has the best \testhard{} \gls{auc} among the RGB models (tied with DINOv3), the best \gls{ffpp} value among single RGB models, and the most balanced operating point; ViT-B/16 has the smallest gap (\numRobustGapMin{}) at a lower level; ResNet-18 and MobileNetV3 are mid-level and benefit from SRM-only inputs on Celeb-DF; Xception transfers worst and over-flags.
+
+\paragraph{The router concentrates on few experts and shifts across datasets.}
+\Cref{fig:router} shows the router weights of the \gls{moe} models. For MobileNetV3 with $K{=}6$, the RGB and SRM experts take \numRouterKSixTopTwo{} of the weight and no other expert exceeds \numRouterKSixOtherMax{}, even though magnitude, phase, edge, and high-pass experts exist. With $K{=}3$, the SRM expert takes \numRouterKThreeSrmSFourTwo{} of the weight for seed 42 and \numRouterKThreeSrmSOneTwoThree{} for seed 123, while the RGB expert takes \numRouterKThreeRgbSFourTwo{} and \numRouterKThreeRgbSOneTwoThree{}, so the allocation changes with the seed. For DINOv3 with $K{=}6$ the weights are spread over the edge (\numRouterDinoKSixEdge{}), magnitude (\numRouterDinoKSixMag{}), and RGB (\numRouterDinoKSixRgb{}) experts, that is, the router favors weak experts over the RGB one. Across the five evaluation sets, the largest change of any expert's mean weight has a median of \numRouterSpreadMedian{} (maximum \numRouterSpreadMax{}), and the leading expert changes in \numRouterFlips{} of \numRouterModels{} runs. The router therefore does not behave like a stable specialization mechanism, which agrees with the causes discussed in \cref{sec:method:moe} and with the low accuracy of the \gls{moe} (\cref{app:tables}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_router.pdf}
+\caption{Router weights of the multi-domain \gls{moe}. Left: mean weight of each expert on the clean test set. Right: largest change of any expert's mean weight across the five evaluation sets.}\label{fig:router}
+\end{figure}
