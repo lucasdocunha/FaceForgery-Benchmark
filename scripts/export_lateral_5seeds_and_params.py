@@ -671,12 +671,12 @@ def main() -> None:
         )
     eff_md.extend([
         "",
-        "### Destaques Científicos",
-        "- **DINOv3 Zero-Conv (+0,70% de parâmetros / +617k sobre 87,57M):** entrega **+2,43 pp na média dos 5 benchmarks** (`78,51%` em `seed 42`, com **+4,87 pp** no DF-40 e **+2,97 pp** no FF++).",
-        "- **Zero-Conv vs. FiLM no DINOv3:** o Zero-Conv adiciona **41% menos parâmetros extras** (`+0,70%` vs. `+1,20%`) e obtém maior média geral (`78,51%` vs. `78,14%`), enquanto o FiLM tem leve vantagem sob degradação pesada (`Test-Hard`: `84,82%` vs. `84,36%`).",
-        "- **CLIP Zero-Conv + FFT Magnitude em 5 sementes completas (+1,18% de parâmetros / +1,01M sobre 85,80M):** sobe a média dos 5 benchmarks de `79,45 ± 0,44%` (baseline CLIP RGB† 5 seeds) para **`80,87 ± 1,39%` (+1,43 pp pareado)**, com ganhos fortes em **Celeb-DF (+3,79 pp)** e **FF++ (+2,67 pp)**.",
-        "- **CLIP FiLM + FFT High-Pass em 5 sementes completas (+1,28% de parâmetros / +1,10M):** atinge **`80,34 ± 0,55%` (+0,90 pp pareado)** com baixíssima variância entre sementes.",
-        "- **Fusão Lateral vs. Ensemble Top-2:** enquanto um Ensemble de 2 backbones exige **+97,98% de parâmetros** (~173M) e **2× FLOPs**, a Fusão Lateral atua em **~0,7% a 1,9% de overhead** (~0,6M–1,7M) com checkpoints portáteis de apenas **2,4–6,4 MB**.",
+        "### Destaques Científicos (Campanha Completa 140/140 — 28 configs × 5 seeds)",
+        "- **Campeão absoluto — CLIP Zero-Conv + FFT Magnitude (5/5 seeds, +1,18% params / +1,01M):** Média 5 AUC de **`80,87 ± 1,39%`** (**+1,43 pp** pareado sobre CLIP RGB† `79,45 ± 0,44%`, 5/5 vitórias), seguido por **CLIP FiLM + FFT High-Pass** (**`80,34 ± 0,55%`**, +0,90 pp, 5/5 vitórias, `p = 0,035`) e **CLIP Zero-Conv + SRM** (**`80,22 ± 0,64%`**, +0,77 pp, 5/5 vitórias, `p = 0,037`).",
+        "- **DINOv3 ConvNeXt-Base (5/5 seeds em 100% das 13 configs, 0 colapsos):** todas as 10/10 configs single-branch superaram o baseline (`76,73 ± 1,00%`), lideradas por **Zero-Conv + SRM** (**`77,37 ± 0,96%`**, +0,64 pp com apenas **+0,71% params**); já o **Multi-Branch MB4 (4 ramos desacoplados, +1,89% params)** alcançou **`78,13 ± 2,14%` (+1,40 pp)** — melhor média geral no DINOv3.",
+        "- **Contraste arquitetural ConvNeXt vs. ViT no Multi-Branch:** enquanto o ConvNeXt (DINOv3) absorveu 4 ramos estáveis com ganho máximo (`78,13%`), empilhar 3–4 ramos no CLIP ViT-B/16 desestabilizou as camadas Transformer (`64,60%` / `63,64%`), confirmando que ViTs congelados favorecem **1 ramo lateral focado**.",
+        "- **Assimetria de direção confirmada em 5 seeds (Tier 4, 25/25):** injetar RGB em backbones Freq-only (`+0,71% params`) recupera **+8,42 pp** (`fft_mag+rgb`: `65,88%`) e **+7,42 pp** (`fft_hp+rgb`: `65,89%`), mas permanece >12 pp abaixo de manter o backbone RGB congelado; em backbones `srm_only` o efeito médio é neutro (`-0,26 pp` na ResNet-18, `+0,18 pp` no DINOv3).",
+        "- **Fusão Lateral vs. Ensemble Top-2:** enquanto um Ensemble de 2 backbones exige **+97,98% de parâmetros** (~173M) e **2× FLOPs**, a Fusão Lateral atua em **+0,70% a +1,89% de overhead** (~0,6M–1,7M) com checkpoints portáteis de apenas **2,4–6,4 MB**.",
     ])
     (TABLES_DIR / "eficiencia_parametros_fusao_lateral.md").write_text("\n".join(eff_md) + "\n", encoding="utf-8")
 

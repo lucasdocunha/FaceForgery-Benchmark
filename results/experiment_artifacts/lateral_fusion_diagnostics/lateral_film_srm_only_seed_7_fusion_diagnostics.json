@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "family": "dino",
+    "base_mode": "rgb",
+    "fusion_mode": "film",
+    "aux_mode": "srm_only",
+    "seed": 7,
+    "base_checkpoint": "/media/ssd2/lucas.ocunha/models-tcc/dino/none/finetune_robust/seed_7/weights/best.pth",
+    "freeze_head": false,
+    "best_epoch": 6,
+    "ep0_val_auc": 0.9921170144991803,
+    "best_val_auc": 0.9919327835708267,
+    "trainable_params_m": 1.06
+  },
+  "test_clean": {
+    "stage_0": {
+      "mean_abs_delta_gamma": 0.046953824035983006,
+      "mean_abs_beta": 0.014135649199183004,
+      "rel_modulation_ratio": 0.17481216413639686
+    },
+    "stage_1": {
+      "mean_abs_delta_gamma": 0.07990174508235914,
+      "mean_abs_beta": 0.017954982630158097,
+      "rel_modulation_ratio": 0.31944898875084504
+    },
+    "stage_2": {
+      "mean_abs_delta_gamma": 0.3929843323193018,
+      "mean_abs_beta": 0.638412645578108,
+      "rel_modulation_ratio": 0.2771283069382842
+    },
+    "stage_3": {
+      "mean_abs_delta_gamma": 0.061513862252812634,
+      "mean_abs_beta": 0.03239535575177799,
+      "rel_modulation_ratio": 0.0703132299515793
+    }
+  },
+  "test_hard": {
+    "stage_0": {
+      "mean_abs_delta_gamma": 0.04726513228268397,
+      "mean_abs_beta": 0.013973542250198546,
+      "rel_modulation_ratio": 0.17190407998276971
+    },
+    "stage_1": {
+      "mean_abs_delta_gamma": 0.08000074476530253,
+      "mean_abs_beta": 0.018000279882757753,
+      "rel_modulation_ratio": 0.3071233484201443
+    },
+    "stage_2": {
+      "mean_abs_delta_gamma": 0.3942094486993465,
+      "mean_abs_beta": 0.646617945404431,
+      "rel_modulation_ratio": 0.2737870823989953
+    },
+    "stage_3": {
+      "mean_abs_delta_gamma": 0.061349596311013645,
+      "mean_abs_beta": 0.03228741684563362,
+      "rel_modulation_ratio": 0.07196402618276201
+    }
+  },
+  "df40": {
+    "stage_0": {
+      "mean_abs_delta_gamma": 0.04707136279095359,
+      "mean_abs_beta": 0.013999973189653238,
+      "rel_modulation_ratio": 0.17423094826969876
+    },
+    "stage_1": {
+      "mean_abs_delta_gamma": 0.0799638086603378,
+      "mean_abs_beta": 0.01797715479181503,
+      "rel_modulation_ratio": 0.32040210876519604
+    },
+    "stage_2": {
+      "mean_abs_delta_gamma": 0.39250150523450117,
+      "mean_abs_beta": 0.6351675173548806,
+      "rel_modulation_ratio": 0.2692050574477391
+    },
+    "stage_3": {
+      "mean_abs_delta_gamma": 0.061173873509835365,
+      "mean_abs_beta": 0.03214455164251048,
+      "rel_modulation_ratio": 0.06832824958925848
+    }
+  },
+  "celeb_df": {
+    "stage_0": {
+      "mean_abs_delta_gamma": 0.04815654582805462,
+      "mean_abs_beta": 0.014127884009323218,
+      "rel_modulation_ratio": 0.172975188148528
+    },
+    "stage_1": {
+      "mean_abs_delta_gamma": 0.0801453972108269,
+      "mean_abs_beta": 0.018023909442366474,
+      "rel_modulation_ratio": 0.3001808274513353
+    },
+    "stage_2": {
+      "mean_abs_delta_gamma": 0.39055662805662805,
+      "mean_abs_beta": 0.621844584539897,
+      "rel_modulation_ratio": 0.25864584590170525
+    },
+    "stage_3": {
+      "mean_abs_delta_gamma": 0.06077480635280928,
+      "mean_abs_beta": 0.03185772202343247,
+      "rel_modulation_ratio": 0.07080248583544482
+    }
+  },
+  "ffpp": {
+    "stage_0": {
+      "mean_abs_delta_gamma": 0.04725379871186756,
+      "mean_abs_beta": 0.014166118803478423,
+      "rel_modulation_ratio": 0.171764404296875
+    },
+    "stage_1": {
+      "mean_abs_delta_gamma": 0.07997291201636905,
+      "mean_abs_beta": 0.017973307291666667,
+      "rel_modulation_ratio": 0.3116928943452381
+    },
+    "stage_2": {
+      "mean_abs_delta_gamma": 0.39193085007440476,
+      "mean_abs_beta": 0.6317869233630953,
+      "rel_modulation_ratio": 0.25788162667410713
+    },
+    "stage_3": {
+      "mean_abs_delta_gamma": 0.06132821219308036,
+      "mean_abs_beta": 0.03225977725074405,
+      "rel_modulation_ratio": 0.0696201171875
+    }
+  }
+}

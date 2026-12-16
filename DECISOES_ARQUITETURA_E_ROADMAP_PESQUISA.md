@@ -1,6 +1,6 @@
 # Decisões Arquiteturais, Metodológicas e Roadmap de Pesquisa (5 Sementes)
 
-> **Última atualização:** 2026-12-11 | **Branch:** `feat/moe-multidomain-scratch` *(unificada)*  
+> **Última atualização:** 2026-12-16 | **Branch:** `feat/moe-multidomain-scratch` *(unificada)*  
 > **Documentos relacionados:** [CATALOGO_COMPLETO_EXPERIMENTOS_E_RESULTADOS.md](CATALOGO_COMPLETO_EXPERIMENTOS_E_RESULTADOS.md) · [AUDITORIA_E_REVOCACAO_COMPLETA.md](AUDITORIA_E_REVOCACAO_COMPLETA.md) · [tables/eficiencia_parametros_fusao_lateral.md](tables/eficiencia_parametros_fusao_lateral.md) · [tables/tabela_consolidada_fusao_lateral_5seeds.md](tables/tabela_consolidada_fusao_lateral_5seeds.md)
 
 Este documento registra todas as **explicações técnicas, decisões arquiteturais, correções forenses e prioridades de execução** tomadas para levar o benchmark do TCC/pesquisa ao nível de reprodutibilidade científica para publicação.
@@ -49,16 +49,16 @@ Uma dúvida frequente esclarecida na arquitetura:
 
 Fonte completa gerada automaticamente por [`scripts/export_lateral_5seeds_and_params.py`](scripts/export_lateral_5seeds_and_params.py): [`tables/eficiencia_parametros_fusao_lateral.md`](tables/eficiencia_parametros_fusao_lateral.md).
 
-| Backbone Base (Congelado) | Mecanismo Lateral | Base (M) | **+Params Novos** | **% sobre Base** | Peso Salvo (`best.pth`) | Melhor Resultado Observado (Média 5 Benchmarks) |
+| Backbone Base (Congelado) | Mecanismo Lateral | Base (M) | **+Params Novos** | **% sobre Base** | Peso Salvo (`best.pth`) | Melhor Resultado Observado (Média 5 Benchmarks, 5/5 seeds) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **DINOv3 ConvNeXt-B RGB†** | Zero-Conv (1 ramo) | 87,57M | +0,617M (617k) | **+0,70%** | 2,4 MB | `fft_highpass` (s42): **78,51%** (**+2,43 pp**) |
-| **DINOv3 ConvNeXt-B RGB†** | FiLM (1 ramo) | 87,57M | +1,054M (1,05M) | **+1,20%** | 4,0 MB | `fft_highpass` (s42): **78,14%** (**+2,06 pp**) |
-| **DINOv3 ConvNeXt-B RGB†** | Multi-Branch MB2 / MB3 / MB4 | 87,57M | +0,830M / +1,244M / +1,659M | **+0,95% / +1,42% / +1,89%** | 3,2–6,4 MB | `mb2_hp_srm` (s42): **77,92%** (**+1,84 pp**) |
-| **CLIP ViT-B/16 RGB†** | Zero-Conv (1 ramo) | 85,80M | +1,010M (1,01M) | **+1,18%** | 3,9 MB | `fft_mag` (**5/5 seeds**): **80,87 ± 1,39%** (**+1,43 pp**) |
-| **CLIP ViT-B/16 RGB†** | FiLM (1 ramo) | 85,80M | +1,098M (1,10M) | **+1,28%** | 4,2 MB | `fft_highpass` (**5/5 seeds**): **80,34 ± 0,55%** (**+0,90 pp**) |
-| **CLIP ViT-B/16 RGB†** | Multi-Branch MB2 / MB3 / MB4 | 85,80M | +1,422M / +2,133M / +2,843M | **+1,66% / +2,49% / +3,31%** | — | *Na fila SLURM (5 seeds)* |
-| **DINOv3 Freq/SRM† (Inverso)** | Zero-Conv RGB (1 ramo) | 87,57M | +0,618M (618k) | **+0,71%** | 2,4 MB | `fft_mag+rgb` (s42): **65,46%** (**+8,14 pp**) |
-| **ResNet-18 SRM† (Inverso)** | Zero-Conv RGB (1 ramo) | 11,18M | +0,443M (443k) | **+3,96%** | 1,7 MB | `srm+rgb` (s42): **71,73%** (-0,10 pp) |
+| **DINOv3 ConvNeXt-B RGB†** | Zero-Conv (1 ramo) | 87,57M | +0,617M (617k) | **+0,70%** | 2,4 MB | `srm_only` (**5/5**): **77,37 ± 0,96%** (**+0,64 pp**) |
+| **DINOv3 ConvNeXt-B RGB†** | FiLM (1 ramo) | 87,57M | +1,054M (1,05M) | **+1,20%** | 4,0 MB | `fft_highpass` (**5/5**): **77,18 ± 0,86%** (**+0,45 pp**) |
+| **DINOv3 ConvNeXt-B RGB†** | Multi-Branch MB2 / MB3 / MB4 | 87,57M | +0,830M / +1,244M / +1,659M | **+0,95% / +1,42% / +1,89%** | 3,2–6,4 MB | `mb4_4ramos` (**5/5**): **78,13 ± 2,14%** (**+1,40 pp**) |
+| **CLIP ViT-B/16 RGB†** | Zero-Conv (1 ramo) | 85,80M | +1,010M (1,01M) | **+1,18%** | 3,9 MB | `fft_mag` (**5/5**): **80,87 ± 1,39%** (**+1,43 pp**) |
+| **CLIP ViT-B/16 RGB†** | FiLM (1 ramo) | 85,80M | +1,098M (1,10M) | **+1,28%** | 4,2 MB | `fft_highpass` (**5/5**): **80,34 ± 0,55%** (**+0,90 pp**) |
+| **CLIP ViT-B/16 RGB†** | Multi-Branch MB2 / MB3 / MB4 | 85,80M | +1,422M / +2,133M / +2,843M | **+1,66% / +2,49% / +3,31%** | 5,5–10,9 MB | `mb2` (**5/5**): `78,48 ± 8,51%` *(instável em ViT)* |
+| **DINOv3 Freq/SRM† (Inverso)** | Zero-Conv RGB (1 ramo) | 87,57M | +0,618M (618k) | **+0,71%** | 2,4 MB | `fft_mag+rgb` (**5/5**): **65,88 ± 0,92%** (**+8,42 pp**) |
+| **ResNet-18 SRM† (Inverso)** | Zero-Conv RGB (1 ramo) | 11,18M | +0,443M (443k) | **+3,96%** | 1,7 MB | `srm+rgb` (**5/5**): **71,15 ± 0,87%** (-0,26 pp) |
 | *Referência: Ensemble Top-2* | *DINOv3 + CLIP completos* | *87,57M* | *+85,80M* | ***+97,98%*** | *~660 MB* | *2× FLOPs / 2× memória em inferência* |
 
 - **Decisão de armazenamento:** como `best.pth` salva apenas o `trainable_state_dict` (1,7–6,4 MB/seed), toda a campanha de 140 runs de Fusão Lateral consome **< 0,7 GB** em disco. Monitoramento do disco raiz (`/` com 27 GB livres, 97% ocupado, vs. `/media/ssd2` com 297 GB livres): caso sejam feitos retreinos de modelos completos no futuro, `models/ffpp_trained/` (38 GB) e `models/dino/` (19 GB) podem ser migrados para `/media/ssd2` com symlink.
@@ -82,14 +82,14 @@ Fonte completa gerada automaticamente por [`scripts/export_lateral_5seeds_and_pa
 
 ### 4.1 Campanha 5-Seeds no MFFI (em ordem de execução nas 2× RTX 3090)
 
-| Bloco | Escopo | Status Atual (2026-12-11 15:15) | Restante | Tempo Real Estimado (2 GPUs) |
+| Bloco | Escopo | Status Atual (2026-12-16 10:36) | Restante | Tempo Real Estimado (2 GPUs) |
 | :--- | :--- | :--- | :---: | :---: |
 | **Bloco 1 — Tier 1** | Fusão Lateral: CLIP RGB† (7 configs: 5 ZC + 2 FiLM) | **35/35 — 100% CONCLUÍDO ✅** | 0 jobs | **Concluído** |
-| **Bloco 1 — Tier 2** | Fusão Lateral: DINOv3 RGB† (10 configs: 5 ZC + 5 FiLM) | **41/50** *(6/10 configs já em 5/5!)* | 9 jobs *(rodando)* | **~11 horas** |
-| **Bloco 1 — Tier 3** | Fusão Lateral: Multi-Branch MB2/MB3/MB4 (3 CLIP + 3 DINO) | 3/30 | 27 jobs *(na fila)* | **~2,2 dias** |
-| **Bloco 1 — Tier 4** | Fusão Lateral: Direção Inversa (5 configs Freq/SRM + RGB) | 5/25 | 20 jobs *(na fila)* | **~1,2 dia** |
-| **Bloco 2 (MFFI)** | **Só avaliações (0 treinos):** avaliar `dino/srm_only s2024` e `resnet/srm_only s7` (já possuem `best.pth` no `ssd2`) + FF++ das 3 seeds locais + reavaliar os **17 arquivos com `NaN` (FP16)** do DF-40 P2 (incl. 5× `clip_rgb_robust` e 5× `xception_complex`) | Pendente | 0 treinos (só inferência) | **~2 horas** |
-| **Bloco 3 (MFFI)** | **Fechar 100% MFFI Principal + Fourier Robusto em 5/5:** `clip/srm_only` (2), `vit/srm_only` (2), `xception/srm_only` (2), `mobilenet/srm_only` (1), `dino/magnitude` em `bfloat16` (`s42, s123` = 2) *(+ opcional `resnet/phase/scratch s2025`)* | Pendente | 9 treinos *(+1 opc.)* | **~16 horas** (~0,7 dia) |
+| **Bloco 1 — Tier 2** | Fusão Lateral: DINOv3 RGB† (10 configs: 5 ZC + 5 FiLM) | **50/50 — 100% CONCLUÍDO ✅** | 0 jobs | **Concluído** |
+| **Bloco 1 — Tier 3** | Fusão Lateral: Multi-Branch MB2/MB3/MB4 (3 CLIP + 3 DINO) | **30/30 — 100% CONCLUÍDO ✅** | 0 jobs | **Concluído** |
+| **Bloco 1 — Tier 4** | Fusão Lateral: Direção Inversa (5 configs Freq/SRM + RGB) | **25/25 — 100% CONCLUÍDO ✅** | 0 jobs | **Concluído** |
+| **Bloco 2 (MFFI)** | **Só avaliações (0 treinos):** Bloco 2B (`15/17` DF-40 P2 NaN recuperados ✅) + Bloco 2A (`751`, 2 `srm_only` ssd2) | **2B concluído**; 2A na fila (`751`) | 1 job (~15 min) | **~15 min** |
+| **Bloco 3 (MFFI)** | **Fechar 100% MFFI Principal + Fourier Robusto em 5/5:** 7 `srm_only` + 2 `dino/magnitude` `bfloat16` | **4/9 concluídos**, 2 rodando | 5 jobs | **~12–15 horas** |
 | **Total MFFI Core** | **Blocos 1 + 2 + 3 completos em 5 seeds** | — | **115 jobs + inferências** | **~7,5 a 8 dias** |
 
 - **Itens opcionais MFFI (decisão em aberto):**
