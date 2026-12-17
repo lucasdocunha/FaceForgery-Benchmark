@@ -163,7 +163,9 @@ class Trainer:
         criterion = self._criterion()
         optimizer = self._optimizer()
         scheduler = ReduceLROnPlateau(optimizer, mode="max", patience=self.config.scheduler_patience)
-        scaler = torch.amp.GradScaler("cuda", enabled=self.device.type == "cuda")
+        use_cuda = self.device.type == "cuda"
+        amp_dtype = torch.bfloat16 if (use_cuda and torch.cuda.is_bf16_supported()) else torch.float16
+        scaler = torch.amp.GradScaler("cuda", enabled=(use_cuda and amp_dtype == torch.float16))
         best_score, best_threshold_value, stale, history = -float("inf"), .5, 0, []
 
         task_tag = f"{self.config.model_family}/{self.config.fourier_mode}/{self.config.regime}/seed_{self.config.seed}"
@@ -183,7 +185,7 @@ class Trainer:
                 x, y = sanitize_inputs(x.to(self.device)), y.to(self.device)
                 optimizer.zero_grad(set_to_none=True)
                 x, y_a, y_b, lam = apply_mixup_or_cutmix(x, y, self.config.mixup_alpha, self.config.cutmix_alpha)
-                with torch.amp.autocast("cuda", enabled=self.device.type == "cuda"):
+                with torch.amp.autocast("cuda", dtype=amp_dtype, enabled=use_cuda):
                     logits = sanitize_logits(self.model(x))
                     loss = mixup_loss(criterion, logits, y_a, y_b, lam)
                 scaler.scale(loss).backward()

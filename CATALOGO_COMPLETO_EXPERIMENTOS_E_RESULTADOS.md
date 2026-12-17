@@ -1,7 +1,7 @@
 # Catálogo Completo de Experimentos e Resultados — TCC & Pesquisa em Detecção de Deepfakes
 
-> **Última consolidação:** 2026-12-16 | **Branch:** `feat/moe-multidomain-scratch` *(unificada)*  
-> **Escopo:** Inventário unificado de **LITERALMENTE TODOS os 626 modelos treinados/concluídos** (incluindo **140/140 da Fusão Lateral em 5 seeds**, mais 100 avaliações MFFI→FF++, 306 avaliações DF-40 P2 e 4 grupos de Ensembles) com **ROC-AUC, Revocação calibrada (Recall), Test-Hard integral (181.947 imagens) e eficiência de parâmetros** (veja também [AUDITORIA_E_REVOCACAO_COMPLETA.md](AUDITORIA_E_REVOCACAO_COMPLETA.md) e [DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md](DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md)).
+> **Última consolidação:** 2026-12-17 | **Branch:** `feat/moe-multidomain-scratch` *(unificada)*  
+> **Escopo:** Inventário unificado de **LITERALMENTE TODOS os 635 modelos treinados/concluídos** (incluindo **140/140 da Fusão Lateral**, **18 Ensembles da Fusão Lateral em 5 seeds × 5 benchmarks**, **30/30 SRM-Only nas 6 famílias**, **43 Fourier Robusto em `bfloat16`**, 100 avaliações MFFI→FF++, 319+ avaliações DF-40 P2 com NaNs corrigidos e 4 grupos de Ensembles base) com **ROC-AUC, Revocação calibrada (Recall), Test-Hard integral (181.947 imagens) e eficiência de parâmetros** (veja também [AUDITORIA_E_REVOCACAO_COMPLETA.md](AUDITORIA_E_REVOCACAO_COMPLETA.md) e [DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md](DECISOES_ARQUITETURA_E_ROADMAP_PESQUISA.md)).
 
 ---
 
@@ -10,10 +10,10 @@
 | # | Campanha / Frente de Pesquisa | Escala (Runs) | Benchmarks Avaliados | Arquivos Principais no Git |
 | :-: | :--- | :---: | :--- | :--- |
 | **1** | **Benchmark Principal MFFI (6 famílias × representações × regimes)** | **316 runs** (65 configs, até 5–6 seeds) | MFFI Val/Test (182k), Test-Hard (182k), Celeb-DF v2, DF-40 P1 (calibrado) & P2 (650k) | `tables/benchmark_mffi_316_modelos_por_semente.csv`, `tables/tabela_consolidada_mffi_65_configs_auc_e_revocacao.*` |
-| **2** | **Avaliação Exaustiva no DF-40 Protocolo 2 (24 geradores, 650k fakes)** | **306 arquivos** *(17 com NaN FP16 filtrados na auditoria)* | DF-40 P2 (revocação por técnica e por paradigma) | `tables/df40_all_fakes_seeds_summary_by_paradigm.csv`, `tables/df40_all_fakes_seeds_summary_by_technique.csv`, `tables/df40_all_fakes_models/` |
-| **3** | **Ensembles Sistemáticos (4 grupos × 8 métodos de fusão)** | **Top-2 a Top-5** em 4 categorias + Super-Ensembles corrigidos | MFFI Val/Test/Hard, Celeb-DF Vídeo/Frame, DF-40 P1 & P2 (**AUC + Revocação**) | `tables/benchmark_4groups_top2_top4.*`, `tables/benchmark_4groups_top2_top4_com_revocacao.md`, `tables/tabela_super_ensembles_top2_top5.*` |
+| **2** | **Avaliação Exaustiva no DF-40 Protocolo 2 (24 geradores, 650k fakes)** | **319 arquivos** *(15/17 NaNs FP16 recuperados em `bfloat16` + 13 novos Fourier Robusto)* | DF-40 P2 (revocação por técnica e por paradigma) | `tables/df40_all_fakes_seeds_summary_by_paradigm.csv`, `tables/df40_all_fakes_seeds_summary_by_technique.csv`, `tables/df40_all_fakes_models/` |
+| **3** | **Ensembles Sistemáticos (4 grupos base + 18 Ensembles com Fusão Lateral em 5 seeds)** | **Top-2 a Top-8** em 5 seeds × 5 benchmarks *(novo recorde geral: **82,17%**!)* | MFFI Clean/Hard 182k, Celeb-DF Vídeo, DF-40 P1, FF++ Vídeo (**AUC + Revocação + `p`-valor pareado**) | `tables/tabela_consolidada_ensembles_fusao_lateral_5seeds.*`, `tables/benchmark_ensembles_fusao_lateral_por_semente.csv`, `tables/benchmark_4groups_top2_top4_com_revocacao.md` |
 | **4** | **Benchmark Bidirecional FaceForensics++ c23 (5 seeds, Test-Hard INTEGRAL 181.947)** | **100 avaliações** MFFI→FF++ (`bfloat16` + revocação) + **90 runs** FF++→Cross (100% integral) | FF++ c23 (4 manipulações), Celeb-DF v2, DF-40 P1, MFFI Clean/Hard 182k | `tables/tabela_consolidada_mffi_on_ffpp_5seeds.*`, `tables/benchmark_mffi_models_on_ffpp_test.*`, `tables/benchmark_ffpp_models_cross_dataset.csv`, `tables/tabela_consolidada_ffpp_cross_dataset_5seeds.*` |
-| **5** | **Fourier + SRM sob Treinamento Robusto (5 seeds, Test-Hard INTEGRAL 181.947)** | **43 runs** (8 configs × 5 seeds + 3 extras SRM-only) | MFFI Clean (182k), Test-Hard (182k), DF-40 P1, Celeb-DF Vídeo, FF++ Vídeo (**AUC + Revocação**) | `tables/tabela_consolidada_fourier_robust_5seeds.*`, `tables/benchmark_fourier_robust_por_semente.csv`, `results/tables/fourier_robust_5seeds.tex` |
+| **5** | **Fourier + SRM Robusto & SRM-Only Completo (5 seeds, `bfloat16`, Test-Hard INTEGRAL 181.947)** | **43 runs Fourier** (`dino/magnitude` recuperado em `bfloat16`) + **30/30 `srm_only`** (6 famílias × 5 seeds ✅) | MFFI Clean (182k), Test-Hard (182k), DF-40 P1, Celeb-DF Vídeo, FF++ Vídeo (**AUC + Revocação**) | `tables/tabela_consolidada_fourier_robust_5seeds.*`, `tables/tabela_consolidada_srm_only_6familias_5seeds.*`, `tables/benchmark_srm_only_6familias_30runs.csv` |
 | **6** | **Fusão Lateral sobre Backbones Congelados (Zero-Conv, FiLM, Multi-Branch — 5 Seeds Completo)** | **140/140 runs — 100% CONCLUÍDO ✅** *(28 configs × 5 seeds: T1 35/35, T2 50/50, T3 30/30, T4 25/25)* | MFFI Clean/Hard (integral 182k), DF-40 P1, Celeb-DF Vídeo, FF++ Vídeo (**AUC + Revocação + % Parâmetros + Diagnósticos**) | `tables/benchmark_fusao_lateral_por_semente.csv`, `tables/tabela_consolidada_fusao_lateral_5seeds.*`, `tables/eficiencia_parametros_fusao_lateral.*`, `tables/diagnostico_fusao_lateral.csv` |
 | **7** | **MoE Multidomínio do Zero (`scratch_robust`, K=3..6)** | **10 runs reais** (DINO/MobileNet) + **1 piloto** `moe_frequency` | MFFI Clean/Hard, DF-40 P1, Celeb-DF Vídeo, FF++ Vídeo (**AUC + Revocação** + routing weights) | `tables/resultados_fusao_lateral_e_moe_com_revocacao.md`, `tables/diagnostico_moe_routing_weights.csv` |
 | **8** | **Treino no DF-40 → Cross-Dataset (`df40_trained`)** | **2 runs** (`dino_srm`, `resnet_srm`, seed 42) | DF-40 Test, Celeb-DF v2, MFFI Clean/Hard | `tables/benchmark_df40_trained_cross_dataset.csv`, `results/experiment_artifacts/df40_trained/` |
@@ -75,7 +75,9 @@
 | **DINOv3 `srm_fourier_all` (9ch)** | 5 | 77,27 / 70,54 | 70,38 / 67,41 | 58,56 / 80,28 | 66,07 / 99,18 | 67,58 / 95,36 | 67,97 / 82,55 |
 | **Xception `concat` (4ch)** | 5 | 73,97 / 77,77 | 68,42 / 75,39 | 68,66 / 85,72 | 56,99 / 98,59 | 61,25 / 99,61 | 65,86 / 87,41 |
 | **DINOv3 `srm_only_fourier_all` (6ch s/ RGB)** | 5 | 68,49 / 82,83 | 59,11 / 81,18 | 54,45 / 91,71 | 66,10 / 100,00 | 64,54 / 96,32 | 62,54 / 90,41 |
-| **DINOv3 `magnitude` (1ch)** | 5 | 61,17 / 94,05 | 54,70 / 93,86 | 52,86 / 97,88 | 53,28 / 100,00 | 53,50 / 99,46 | 55,10 / 97,05 |
+| **DINOv3 `magnitude` (1ch, `bfloat16` 5/5 ✅)** | 5 | 68,87 / 90,18 | 57,79 / 89,85 | 52,69 / 96,33 | 55,75 / 100,00 | 56,15 / 99,46 | **58,25** / 95,17 |
+
+- **SRM-Only (`finetune_robust`) 100% fechado nas 6 famílias × 5 seeds (30/30 runs):** `tables/tabela_consolidada_srm_only_6familias_5seeds.md` — **ResNet-18** (`71,51 ± 1,07%`) > **MobileNet** (`70,76 ± 2,00%`) > **DINOv3** (`68,92 ± 3,42%`) > **Xception** (`67,15 ± 0,65%`, Celeb-DF `74,81%`) >> **ViT** (`55,28%`) e **CLIP** (`54,62%`).
 
 ---
 
@@ -116,6 +118,11 @@
 | **ResNet-18 SRM† (Inverso)** | Zero-Conv RGB (1 ramo) | 11,18M | +0,443M (443k) | **+3,96%** | 1,7 MB | `srm+rgb` (**5s**): **71,15%** (-0,26 pp) |
 | *Referência: Ensemble Top-2* | *DINOv3 + CLIP completos* | *87,57M* | *+85,80M* | ***+97,98%*** | *~660 MB* | *2× FLOPs / 2× memória em inferência* |
 
+- **Ensembles com Fusão Lateral (5 seeds × 5 benchmarks integrais — `tables/tabela_consolidada_ensembles_fusao_lateral_5seeds.md`):**
+  - **Novo recorde geral:** `Top-2 Campeões (CLIP ZC-Mag + DINO MB4, logit)` = **82,17 ± 1,29%** (**+1,08 pp** sobre Ensemble Base `CLIP RGB† + DINO RGB†` = `81,09%`).
+  - **Vitória estatisticamente significativa (5/5 seeds):** `Top-4 Lateral` = **82,12 ± 0,94%** (Hard **88,31%**, `+1,03 pp`, `p = 0,0457`) e `Top-8 Lateral` = **81,99 ± 0,86%** (`+0,90 pp`, `p = 0,0117`, Revocação Média 5 = `82,17%`).
+  - **1 único backbone batendo 2 backbones:** `CLIP-Only Lateral Top-4` (1 único CLIP + 4 ramos = `+4,82%` params) = **81,25 ± 1,30%** (FF++ **76,99%**), superando o Ensemble Base de 2 backbones (`81,09%`, `+98%` params)!
+  - **Híbrido com Especialista SRM (`Top-3 Híbrido`):** Celeb-DF Vídeo atinge **75,09 ± 2,86%** (`+5,87 pp` acima do Ensemble Base).
 - **MoE Multidomínio do Zero (10 runs reais):** detalhado em `tables/resultados_fusao_lateral_e_moe_com_revocacao.md` e `tables/diagnostico_moe_routing_weights.csv` (Test-Hard integral 181.947 imagens).
 
 ---

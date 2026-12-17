@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+clip_concat_robust_seed_123,clip,concat,Difusão,DiT,31885,25751,80.76,44.77,0.4682,44.6
+clip_concat_robust_seed_123,clip,concat,Difusão,SiT,31885,26989,84.64,50.42,0.516,42.7
+clip_concat_robust_seed_123,clip,concat,Difusão,ddim,31885,11956,37.5,20.27,0.2218,42.6
+clip_concat_robust_seed_123,clip,concat,Difusão,sd2.1,53474,53395,99.85,98.74,0.9774,102.9
+clip_concat_robust_seed_123,clip,concat,Difusão,pixart,31885,31696,99.41,96.07,0.9386,154.0
+clip_concat_robust_seed_123,clip,concat,Difusão,RDDM,17738,13820,77.91,31.2,0.3616,24.3
+clip_concat_robust_seed_123,clip,concat,Difusão,CollabDiff,1000,444,44.4,29.1,0.3033,3.8
+clip_concat_robust_seed_123,clip,concat,Síntese GAN,StyleGAN2,31885,28487,89.34,66.93,0.6616,42.4
+clip_concat_robust_seed_123,clip,concat,Síntese GAN,StyleGAN3,31885,29523,92.59,72.7,0.7075,42.6
+clip_concat_robust_seed_123,clip,concat,Síntese GAN,StyleGANXL,31885,21322,66.87,37.56,0.3968,42.9
+clip_concat_robust_seed_123,clip,concat,Síntese GAN,VQGAN,31885,27484,86.2,59.79,0.6013,42.9
+clip_concat_robust_seed_123,clip,concat,Síntese GAN,stargan,1984,981,49.45,29.03,0.3132,4.5
+clip_concat_robust_seed_123,clip,concat,Síntese GAN,starganv2,2000,569,28.45,12.6,0.1488,4.1
+clip_concat_robust_seed_123,clip,concat,Troca Facial,deepfacelab,3122,2597,83.18,43.88,0.4549,5.8
+clip_concat_robust_seed_123,clip,concat,Troca Facial,faceswap,24634,22831,92.68,66.16,0.6493,33.3
+clip_concat_robust_seed_123,clip,concat,Troca Facial,mobileswap,47522,39006,82.08,47.19,0.486,62.9
+clip_concat_robust_seed_123,clip,concat,Troca Facial,blendface,24790,20978,84.62,50.47,0.5159,34.3
+clip_concat_robust_seed_123,clip,concat,Troca Facial,uniface,24346,22330,91.72,71.68,0.7025,33.3
+clip_concat_robust_seed_123,clip,concat,Edição / T2I,MidJourney,635,343,54.02,40.31,0.4109,6.6
+clip_concat_robust_seed_123,clip,concat,Edição / T2I,whichfaceisreal,1001,911,91.01,79.22,0.7795,7.6
+clip_concat_robust_seed_123,clip,concat,Edição / T2I,styleclip,2824,2273,80.49,65.86,0.6582,10.5
+clip_concat_robust_seed_123,clip,concat,Edição / T2I,e4e,60123,57305,95.31,84.87,0.8301,177.7
+clip_concat_robust_seed_123,clip,concat,Avatares & Reencenação,heygen,1605,552,34.39,15.76,0.1847,3.7
+clip_concat_robust_seed_123,clip,concat,Avatares & Reencenação,cdf_reenactment,128671,105624,82.09,53.21,0.5402,167.7

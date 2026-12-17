@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+resnet_concat_robust_seed_42,resnet,concat,Difusão,DiT,31885,21995,68.98,57.48,0.5766,31.3
+resnet_concat_robust_seed_42,resnet,concat,Difusão,SiT,31885,24117,75.64,65.11,0.6377,30.1
+resnet_concat_robust_seed_42,resnet,concat,Difusão,ddim,31885,2846,8.93,6.15,0.0946,30.1
+resnet_concat_robust_seed_42,resnet,concat,Difusão,sd2.1,53474,53292,99.66,99.36,0.9874,96.3
+resnet_concat_robust_seed_42,resnet,concat,Difusão,pixart,31885,31264,98.05,96.02,0.9307,148.6
+resnet_concat_robust_seed_42,resnet,concat,Difusão,RDDM,17738,13227,74.57,62.35,0.6093,15.7
+resnet_concat_robust_seed_42,resnet,concat,Difusão,CollabDiff,1000,165,16.5,13.1,0.1635,2.8
+resnet_concat_robust_seed_42,resnet,concat,Síntese GAN,StyleGAN2,31885,31248,98.0,95.1,0.9038,32.3
+resnet_concat_robust_seed_42,resnet,concat,Síntese GAN,StyleGAN3,31885,31607,99.13,97.99,0.949,30.2
+resnet_concat_robust_seed_42,resnet,concat,Síntese GAN,StyleGANXL,31885,29203,91.59,86.15,0.8155,33.8
+resnet_concat_robust_seed_42,resnet,concat,Síntese GAN,VQGAN,31885,10592,33.22,24.96,0.2955,30.0
+resnet_concat_robust_seed_42,resnet,concat,Síntese GAN,stargan,1984,1090,54.94,44.76,0.4621,2.0
+resnet_concat_robust_seed_42,resnet,concat,Síntese GAN,starganv2,2000,68,3.4,1.6,0.0342,1.9
+resnet_concat_robust_seed_42,resnet,concat,Troca Facial,deepfacelab,3122,2271,72.74,62.17,0.6128,3.2
+resnet_concat_robust_seed_42,resnet,concat,Troca Facial,faceswap,24634,20735,84.17,73.97,0.7057,20.9
+resnet_concat_robust_seed_42,resnet,concat,Troca Facial,mobileswap,47522,43399,91.32,84.86,0.815,41.4
+resnet_concat_robust_seed_42,resnet,concat,Troca Facial,blendface,24790,19895,80.25,69.84,0.6748,20.8
+resnet_concat_robust_seed_42,resnet,concat,Troca Facial,uniface,24346,21653,88.94,81.98,0.7803,22.4
+resnet_concat_robust_seed_42,resnet,concat,Edição / T2I,MidJourney,635,512,80.63,74.8,0.7531,5.7
+resnet_concat_robust_seed_42,resnet,concat,Edição / T2I,whichfaceisreal,1001,766,76.52,70.23,0.7053,6.2
+resnet_concat_robust_seed_42,resnet,concat,Edição / T2I,styleclip,2824,1326,46.95,40.79,0.425,7.6
+resnet_concat_robust_seed_42,resnet,concat,Edição / T2I,e4e,60123,38499,64.03,55.67,0.5652,150.8
+resnet_concat_robust_seed_42,resnet,concat,Avatares & Reencenação,heygen,1605,441,27.48,20.19,0.2487,2.0
+resnet_concat_robust_seed_42,resnet,concat,Avatares & Reencenação,cdf_reenactment,128671,110477,85.86,78.03,0.7533,110.7

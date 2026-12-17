@@ -1,25 +1,25 @@
 model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
-clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,DiT,31885,20765,65.12,48.55,0.4885,129.1
-clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,SiT,31885,21131,66.27,49.13,0.4938,125.6
-clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,ddim,31885,9179,28.79,19.56,0.2085,124.6
-clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,sd2.1,53474,52628,98.42,96.7,,204.4
-clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,pixart,31885,29960,93.96,89.44,,128.9
-clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,RDDM,17738,15043,84.81,69.36,0.6801,71.0
-clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,CollabDiff,1000,432,43.2,32.2,0.3321,6.6
-clip_concat_freq_seed_2024,clip,concat_frequency,Síntese GAN,StyleGAN2,31885,19942,62.54,45.45,0.4586,124.6
-clip_concat_freq_seed_2024,clip,concat_frequency,Síntese GAN,StyleGAN3,31885,21204,66.5,48.58,0.4902,123.8
-clip_concat_freq_seed_2024,clip,concat_frequency,Síntese GAN,StyleGANXL,31885,25397,79.65,66.71,0.6595,123.6
-clip_concat_freq_seed_2024,clip,concat_frequency,Síntese GAN,VQGAN,31885,23611,74.05,57.37,0.5702,125.6
-clip_concat_freq_seed_2024,clip,concat_frequency,Síntese GAN,stargan,1984,1164,58.67,46.47,0.4661,10.1
-clip_concat_freq_seed_2024,clip,concat_frequency,Síntese GAN,starganv2,2000,157,7.85,5.5,0.0609,10.2
-clip_concat_freq_seed_2024,clip,concat_frequency,Troca Facial,deepfacelab,3122,2159,69.15,52.24,0.519,15.1
-clip_concat_freq_seed_2024,clip,concat_frequency,Troca Facial,faceswap,24634,18946,76.91,60.83,0.5997,97.5
-clip_concat_freq_seed_2024,clip,concat_frequency,Troca Facial,mobileswap,47522,36887,77.62,62.23,0.6117,183.7
-clip_concat_freq_seed_2024,clip,concat_frequency,Troca Facial,blendface,24790,18357,74.05,57.97,0.5693,99.6
-clip_concat_freq_seed_2024,clip,concat_frequency,Troca Facial,uniface,24346,16308,66.98,50.48,0.5057,96.9
-clip_concat_freq_seed_2024,clip,concat_frequency,Edição / T2I,MidJourney,635,556,87.56,85.35,0.8432,8.3
-clip_concat_freq_seed_2024,clip,concat_frequency,Edição / T2I,whichfaceisreal,1001,687,68.63,61.74,0.6111,10.9
-clip_concat_freq_seed_2024,clip,concat_frequency,Edição / T2I,styleclip,2824,1706,60.41,51.49,0.5098,18.0
-clip_concat_freq_seed_2024,clip,concat_frequency,Edição / T2I,e4e,60123,43511,72.37,58.72,0.5788,236.3
-clip_concat_freq_seed_2024,clip,concat_frequency,Avatares & Reencenação,heygen,1605,694,43.24,29.53,0.3082,8.2
-clip_concat_freq_seed_2024,clip,concat_frequency,Avatares & Reencenação,cdf_reenactment,128671,88771,68.99,53.35,0.5342,486.3
+clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,DiT,31885,20703,64.93,48.32,0.4865,59.6
+clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,SiT,31885,21085,66.13,48.97,0.4927,57.9
+clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,ddim,31885,9147,28.69,19.41,0.2081,57.3
+clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,sd2.1,53474,52637,98.43,96.63,0.9579,136.7
+clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,pixart,31885,29965,93.98,89.47,0.8824,173.0
+clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,RDDM,17738,15070,84.96,69.82,0.684,32.1
+clip_concat_freq_seed_2024,clip,concat_frequency,Difusão,CollabDiff,1000,429,42.9,32.5,0.3325,4.8
+clip_concat_freq_seed_2024,clip,concat_frequency,Síntese GAN,StyleGAN2,31885,19857,62.28,45.18,0.4562,57.6
+clip_concat_freq_seed_2024,clip,concat_frequency,Síntese GAN,StyleGAN3,31885,21098,66.17,48.14,0.487,56.9
+clip_concat_freq_seed_2024,clip,concat_frequency,Síntese GAN,StyleGANXL,31885,25295,79.33,66.51,0.6577,58.5
+clip_concat_freq_seed_2024,clip,concat_frequency,Síntese GAN,VQGAN,31885,23560,73.89,57.3,0.5694,58.1
+clip_concat_freq_seed_2024,clip,concat_frequency,Síntese GAN,stargan,1984,1212,61.09,48.69,0.4895,5.5
+clip_concat_freq_seed_2024,clip,concat_frequency,Síntese GAN,starganv2,2000,161,8.05,5.7,0.0614,5.2
+clip_concat_freq_seed_2024,clip,concat_frequency,Troca Facial,deepfacelab,3122,2159,69.15,52.47,0.5187,7.9
+clip_concat_freq_seed_2024,clip,concat_frequency,Troca Facial,faceswap,24634,18893,76.69,60.68,0.5986,43.0
+clip_concat_freq_seed_2024,clip,concat_frequency,Troca Facial,mobileswap,47522,36814,77.47,62.23,0.6112,98.7
+clip_concat_freq_seed_2024,clip,concat_frequency,Troca Facial,blendface,24790,18298,73.81,57.58,0.5675,50.5
+clip_concat_freq_seed_2024,clip,concat_frequency,Troca Facial,uniface,24346,16205,66.56,50.09,0.5025,49.8
+clip_concat_freq_seed_2024,clip,concat_frequency,Edição / T2I,MidJourney,635,557,87.72,85.51,0.8451,7.2
+clip_concat_freq_seed_2024,clip,concat_frequency,Edição / T2I,whichfaceisreal,1001,685,68.43,61.44,0.6026,8.3
+clip_concat_freq_seed_2024,clip,concat_frequency,Edição / T2I,styleclip,2824,1709,60.52,51.52,0.5085,12.0
+clip_concat_freq_seed_2024,clip,concat_frequency,Edição / T2I,e4e,60123,43267,71.96,58.23,0.5752,217.2
+clip_concat_freq_seed_2024,clip,concat_frequency,Avatares & Reencenação,heygen,1605,691,43.05,29.6,0.3066,4.9
+clip_concat_freq_seed_2024,clip,concat_frequency,Avatares & Reencenação,cdf_reenactment,128671,88490,68.77,53.18,0.5324,215.5

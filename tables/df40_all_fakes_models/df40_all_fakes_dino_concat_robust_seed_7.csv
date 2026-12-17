@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+dino_concat_robust_seed_7,dino,concat,Difusão,DiT,31885,28918,90.69,62.29,0.5778,39.6
+dino_concat_robust_seed_7,dino,concat,Difusão,SiT,31885,30249,94.87,70.25,0.6321,38.5
+dino_concat_robust_seed_7,dino,concat,Difusão,ddim,31885,4080,12.8,4.69,0.068,38.1
+dino_concat_robust_seed_7,dino,concat,Difusão,sd2.1,53474,53305,99.68,98.29,0.9267,101.4
+dino_concat_robust_seed_7,dino,concat,Difusão,pixart,31885,31868,99.95,99.26,0.9049,152.6
+dino_concat_robust_seed_7,dino,concat,Difusão,RDDM,17738,12339,69.56,37.51,0.384,21.6
+dino_concat_robust_seed_7,dino,concat,Difusão,CollabDiff,1000,298,29.8,15.7,0.1724,3.9
+dino_concat_robust_seed_7,dino,concat,Síntese GAN,StyleGAN2,31885,31884,100.0,99.39,0.8301,38.5
+dino_concat_robust_seed_7,dino,concat,Síntese GAN,StyleGAN3,31885,31885,100.0,99.99,0.8844,38.3
+dino_concat_robust_seed_7,dino,concat,Síntese GAN,StyleGANXL,31885,31676,99.34,98.04,0.8692,38.5
+dino_concat_robust_seed_7,dino,concat,Síntese GAN,VQGAN,31885,19736,61.9,32.26,0.3342,38.4
+dino_concat_robust_seed_7,dino,concat,Síntese GAN,stargan,1984,1319,66.48,42.04,0.4022,4.1
+dino_concat_robust_seed_7,dino,concat,Síntese GAN,starganv2,2000,101,5.05,0.95,0.03,4.0
+dino_concat_robust_seed_7,dino,concat,Troca Facial,deepfacelab,3122,3019,96.7,78.09,0.6781,5.3
+dino_concat_robust_seed_7,dino,concat,Troca Facial,faceswap,24634,24293,98.62,88.24,0.7649,29.8
+dino_concat_robust_seed_7,dino,concat,Troca Facial,mobileswap,47522,47272,99.47,94.24,0.8312,56.2
+dino_concat_robust_seed_7,dino,concat,Troca Facial,blendface,24790,24341,98.19,90.14,0.7915,30.4
+dino_concat_robust_seed_7,dino,concat,Troca Facial,uniface,24346,24122,99.08,95.09,0.8606,30.1
+dino_concat_robust_seed_7,dino,concat,Edição / T2I,MidJourney,635,621,97.8,95.91,0.8913,6.4
+dino_concat_robust_seed_7,dino,concat,Edição / T2I,whichfaceisreal,1001,989,98.8,96.3,0.8643,7.5
+dino_concat_robust_seed_7,dino,concat,Edição / T2I,styleclip,2824,2574,91.15,78.97,0.72,8.7
+dino_concat_robust_seed_7,dino,concat,Edição / T2I,e4e,60123,58415,97.16,91.43,0.7991,162.0
+dino_concat_robust_seed_7,dino,concat,Avatares & Reencenação,heygen,1605,1033,64.36,45.05,0.4257,3.4
+dino_concat_robust_seed_7,dino,concat,Avatares & Reencenação,cdf_reenactment,128671,127645,99.2,92.07,0.8153,150.2

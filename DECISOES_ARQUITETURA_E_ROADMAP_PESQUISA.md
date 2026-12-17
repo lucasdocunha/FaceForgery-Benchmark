@@ -1,6 +1,6 @@
 # Decisões Arquiteturais, Metodológicas e Roadmap de Pesquisa (5 Sementes)
 
-> **Última atualização:** 2026-12-16 | **Branch:** `feat/moe-multidomain-scratch` *(unificada)*  
+> **Última atualização:** 2026-12-17 | **Branch:** `feat/moe-multidomain-scratch` *(unificada)*  
 > **Documentos relacionados:** [CATALOGO_COMPLETO_EXPERIMENTOS_E_RESULTADOS.md](CATALOGO_COMPLETO_EXPERIMENTOS_E_RESULTADOS.md) · [AUDITORIA_E_REVOCACAO_COMPLETA.md](AUDITORIA_E_REVOCACAO_COMPLETA.md) · [tables/eficiencia_parametros_fusao_lateral.md](tables/eficiencia_parametros_fusao_lateral.md) · [tables/tabela_consolidada_fusao_lateral_5seeds.md](tables/tabela_consolidada_fusao_lateral_5seeds.md)
 
 Este documento registra todas as **explicações técnicas, decisões arquiteturais, correções forenses e prioridades de execução** tomadas para levar o benchmark do TCC/pesquisa ao nível de reprodutibilidade científica para publicação.
@@ -82,14 +82,13 @@ Fonte completa gerada automaticamente por [`scripts/export_lateral_5seeds_and_pa
 
 ### 4.1 Campanha 5-Seeds no MFFI (em ordem de execução nas 2× RTX 3090)
 
-| Bloco | Escopo | Status Atual (2026-12-16 10:36) | Restante | Tempo Real Estimado (2 GPUs) |
+| Bloco | Escopo | Status Atual (2026-12-17 10:36) | Restante | Tempo Real Estimado (2 GPUs) |
 | :--- | :--- | :--- | :---: | :---: |
-| **Bloco 1 — Tier 1** | Fusão Lateral: CLIP RGB† (7 configs: 5 ZC + 2 FiLM) | **35/35 — 100% CONCLUÍDO ✅** | 0 jobs | **Concluído** |
-| **Bloco 1 — Tier 2** | Fusão Lateral: DINOv3 RGB† (10 configs: 5 ZC + 5 FiLM) | **50/50 — 100% CONCLUÍDO ✅** | 0 jobs | **Concluído** |
-| **Bloco 1 — Tier 3** | Fusão Lateral: Multi-Branch MB2/MB3/MB4 (3 CLIP + 3 DINO) | **30/30 — 100% CONCLUÍDO ✅** | 0 jobs | **Concluído** |
-| **Bloco 1 — Tier 4** | Fusão Lateral: Direção Inversa (5 configs Freq/SRM + RGB) | **25/25 — 100% CONCLUÍDO ✅** | 0 jobs | **Concluído** |
-| **Bloco 2 (MFFI)** | **Só avaliações (0 treinos):** Bloco 2B (`15/17` DF-40 P2 NaN recuperados ✅) + Bloco 2A (`751`, 2 `srm_only` ssd2) | **2B concluído**; 2A na fila (`751`) | 1 job (~15 min) | **~15 min** |
-| **Bloco 3 (MFFI)** | **Fechar 100% MFFI Principal + Fourier Robusto em 5/5:** 7 `srm_only` + 2 `dino/magnitude` `bfloat16` | **4/9 concluídos**, 2 rodando | 5 jobs | **~12–15 horas** |
+| **Bloco 1 — Tier 1..4** | Fusão Lateral completa (28 configs × 5 seeds) | **140/140 — 100% CONCLUÍDO ✅** | 0 jobs | **Concluído** |
+| **Bloco 2 (MFFI)** | Bloco 2A (2 `srm_only` ssd2) + Bloco 2B (15/17 DF-40 P2 NaN recuperados em `bfloat16`) | **100% CONCLUÍDO ✅** | 0 jobs | **Concluído** |
+| **Bloco 3 (MFFI)** | 7 `srm_only` faltantes (fecha **30/30 nas 6 famílias**) + 2 `dino/magnitude` `bfloat16` (`58,25%`) | **9/9 — 100% CONCLUÍDO ✅** | 0 jobs | **Concluído** |
+| **Ensembles Laterais** | `752` (5 seeds × 5 benchmarks: **82,17%** recorde, `p=0,012–0,046`) + `753` (DF-40 P2 650k) | **`752` concluído ✅**; `753` rodando (7h) | 1 job | **Em conclusão** |
+| **Fourier DF-40 P2** | `754..762`: avaliação DF-40 P2 (650k) dos 8 modelos Fourier Robusto | **13/40 CSVs concluídos**, `756` rodando | 7 jobs | **~3–4 horas** |
 | **Total MFFI Core** | **Blocos 1 + 2 + 3 completos em 5 seeds** | — | **115 jobs + inferências** | **~7,5 a 8 dias** |
 
 - **Itens opcionais MFFI (decisão em aberto):**

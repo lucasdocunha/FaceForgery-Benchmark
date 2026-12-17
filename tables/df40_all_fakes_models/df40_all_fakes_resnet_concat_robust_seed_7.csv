@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+resnet_concat_robust_seed_7,resnet,concat,Difusão,DiT,31885,22530,70.66,66.53,0.6542,31.8
+resnet_concat_robust_seed_7,resnet,concat,Difusão,SiT,31885,24654,77.32,73.53,0.7106,32.2
+resnet_concat_robust_seed_7,resnet,concat,Difusão,ddim,31885,3182,9.98,8.8,0.1202,30.4
+resnet_concat_robust_seed_7,resnet,concat,Difusão,sd2.1,53474,53175,99.44,99.35,0.9897,95.1
+resnet_concat_robust_seed_7,resnet,concat,Difusão,pixart,31885,31329,98.26,97.81,0.9571,149.0
+resnet_concat_robust_seed_7,resnet,concat,Difusão,RDDM,17738,9179,51.75,47.66,0.4958,15.7
+resnet_concat_robust_seed_7,resnet,concat,Difusão,CollabDiff,1000,137,13.7,12.8,0.1492,2.8
+resnet_concat_robust_seed_7,resnet,concat,Síntese GAN,StyleGAN2,31885,31518,98.85,98.49,0.9637,29.2
+resnet_concat_robust_seed_7,resnet,concat,Síntese GAN,StyleGAN3,31885,31794,99.71,99.57,0.9821,27.3
+resnet_concat_robust_seed_7,resnet,concat,Síntese GAN,StyleGANXL,31885,29385,92.16,90.55,0.8645,32.3
+resnet_concat_robust_seed_7,resnet,concat,Síntese GAN,VQGAN,31885,11484,36.02,32.63,0.3715,32.5
+resnet_concat_robust_seed_7,resnet,concat,Síntese GAN,stargan,1984,1040,52.42,48.59,0.4961,2.0
+resnet_concat_robust_seed_7,resnet,concat,Síntese GAN,starganv2,2000,25,1.25,1.1,0.0216,2.0
+resnet_concat_robust_seed_7,resnet,concat,Troca Facial,deepfacelab,3122,2173,69.6,65.15,0.6489,3.2
+resnet_concat_robust_seed_7,resnet,concat,Troca Facial,faceswap,24634,21202,86.07,82.81,0.782,21.3
+resnet_concat_robust_seed_7,resnet,concat,Troca Facial,mobileswap,47522,44704,94.07,92.44,0.8873,39.8
+resnet_concat_robust_seed_7,resnet,concat,Troca Facial,blendface,24790,21335,86.06,83.06,0.7842,21.7
+resnet_concat_robust_seed_7,resnet,concat,Troca Facial,uniface,24346,21828,89.66,87.43,0.8362,22.1
+resnet_concat_robust_seed_7,resnet,concat,Edição / T2I,MidJourney,635,471,74.17,71.81,0.7243,5.7
+resnet_concat_robust_seed_7,resnet,concat,Edição / T2I,whichfaceisreal,1001,497,49.65,46.95,0.4876,6.0
+resnet_concat_robust_seed_7,resnet,concat,Edição / T2I,styleclip,2824,1203,42.6,40.69,0.422,7.6
+resnet_concat_robust_seed_7,resnet,concat,Edição / T2I,e4e,60123,37900,63.04,60.55,0.6067,146.2
+resnet_concat_robust_seed_7,resnet,concat,Avatares & Reencenação,heygen,1605,391,24.36,21.56,0.2553,2.1
+resnet_concat_robust_seed_7,resnet,concat,Avatares & Reencenação,cdf_reenactment,128671,112295,87.27,84.56,0.8119,108.3

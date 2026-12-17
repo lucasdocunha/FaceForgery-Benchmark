@@ -375,8 +375,8 @@ def eval_test_d(model, family, fourier_mode, regime, seed, output_dir, image_siz
         print(f"   ⚠️  Diretório test_d não encontrado em {test_d_dir}. Pulando...")
         return None
 
-    # Se data_limit estiver ativo ou para benchmark rápido, limitar a 5.000 amostras
-    eff_limit = data_limit if data_limit is not None else 5000
+    # Avaliação integral nas 181.947 imagens (nunca truncar a 5.000 quando data_limit=None)
+    eff_limit = data_limit
     ds = RobustFourierDataset(test_d_csv, test_d_dir, fourier_mode=fourier_mode, image_size=image_size, is_train=False, data_limit=eff_limit)
     loader = DataLoader(ds, batch_size=batch_size, shuffle=False, num_workers=num_workers, pin_memory=True)
     metrics = evaluate_classifier(
