@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+xception_concat_robust_seed_42,xception,concat,Difusão,DiT,31885,28898,90.63,75.83,0.6527,57.8
+xception_concat_robust_seed_42,xception,concat,Difusão,SiT,31885,29542,92.65,79.89,0.6774,65.2
+xception_concat_robust_seed_42,xception,concat,Difusão,ddim,31885,20471,64.2,46.72,0.4865,65.2
+xception_concat_robust_seed_42,xception,concat,Difusão,sd2.1,53474,53348,99.76,99.21,0.941,162.5
+xception_concat_robust_seed_42,xception,concat,Difusão,pixart,31885,31537,98.91,95.87,0.8381,209.0
+xception_concat_robust_seed_42,xception,concat,Difusão,RDDM,17738,16999,95.83,78.94,0.6479,36.2
+xception_concat_robust_seed_42,xception,concat,Difusão,CollabDiff,1000,680,68.0,54.5,0.5365,5.5
+xception_concat_robust_seed_42,xception,concat,Síntese GAN,StyleGAN2,31885,31262,98.05,94.44,0.8262,67.0
+xception_concat_robust_seed_42,xception,concat,Síntese GAN,StyleGAN3,31885,31532,98.89,96.58,0.8629,69.1
+xception_concat_robust_seed_42,xception,concat,Síntese GAN,StyleGANXL,31885,28626,89.78,78.61,0.6899,65.9
+xception_concat_robust_seed_42,xception,concat,Síntese GAN,VQGAN,31885,23629,74.11,52.8,0.5262,69.7
+xception_concat_robust_seed_42,xception,concat,Síntese GAN,stargan,1984,970,48.89,27.42,0.3777,5.2
+xception_concat_robust_seed_42,xception,concat,Síntese GAN,starganv2,2000,534,26.7,16.25,0.2685,5.3
+xception_concat_robust_seed_42,xception,concat,Troca Facial,deepfacelab,3122,2742,87.83,74.18,0.6451,7.7
+xception_concat_robust_seed_42,xception,concat,Troca Facial,faceswap,24634,22943,93.14,81.18,0.6846,48.9
+xception_concat_robust_seed_42,xception,concat,Troca Facial,mobileswap,47522,44446,93.53,83.24,0.7049,93.0
+xception_concat_robust_seed_42,xception,concat,Troca Facial,blendface,24790,22643,91.34,77.9,0.6667,48.7
+xception_concat_robust_seed_42,xception,concat,Troca Facial,uniface,24346,23257,95.53,86.21,0.7328,50.9
+xception_concat_robust_seed_42,xception,concat,Edição / T2I,MidJourney,635,507,79.84,69.92,0.673,8.3
+xception_concat_robust_seed_42,xception,concat,Edição / T2I,whichfaceisreal,1001,786,78.52,68.73,0.6502,6.9
+xception_concat_robust_seed_42,xception,concat,Edição / T2I,styleclip,2824,2309,81.76,69.9,0.6516,12.1
+xception_concat_robust_seed_42,xception,concat,Edição / T2I,e4e,60123,57842,96.21,91.23,0.8076,280.8
+xception_concat_robust_seed_42,xception,concat,Avatares & Reencenação,heygen,1605,1467,91.4,79.69,0.6812,4.6
+xception_concat_robust_seed_42,xception,concat,Avatares & Reencenação,cdf_reenactment,128671,121254,94.24,82.52,0.6995,228.0

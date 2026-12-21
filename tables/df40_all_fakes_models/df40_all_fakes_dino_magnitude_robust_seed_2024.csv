@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+dino_magnitude_robust_seed_2024,dino,magnitude,Difusão,DiT,31885,31703,99.43,47.16,0.484,74.9
+dino_magnitude_robust_seed_2024,dino,magnitude,Difusão,SiT,31885,31820,99.8,59.94,0.5545,74.6
+dino_magnitude_robust_seed_2024,dino,magnitude,Difusão,ddim,31885,31800,99.73,74.11,0.6584,75.4
+dino_magnitude_robust_seed_2024,dino,magnitude,Difusão,sd2.1,53474,53329,99.73,62.98,0.5854,164.5
+dino_magnitude_robust_seed_2024,dino,magnitude,Difusão,pixart,31885,31818,99.79,61.01,0.5548,202.8
+dino_magnitude_robust_seed_2024,dino,magnitude,Difusão,RDDM,17738,17460,98.43,7.72,0.169,43.4
+dino_magnitude_robust_seed_2024,dino,magnitude,Difusão,CollabDiff,1000,997,99.7,85.8,0.7686,4.7
+dino_magnitude_robust_seed_2024,dino,magnitude,Síntese GAN,StyleGAN2,31885,31822,99.8,76.13,0.64,75.1
+dino_magnitude_robust_seed_2024,dino,magnitude,Síntese GAN,StyleGAN3,31885,31824,99.81,82.91,0.6821,74.6
+dino_magnitude_robust_seed_2024,dino,magnitude,Síntese GAN,StyleGANXL,31885,31550,98.95,79.87,0.6724,74.4
+dino_magnitude_robust_seed_2024,dino,magnitude,Síntese GAN,VQGAN,31885,31875,99.97,70.32,0.6184,78.3
+dino_magnitude_robust_seed_2024,dino,magnitude,Síntese GAN,stargan,1984,1136,57.26,3.12,0.1049,5.4
+dino_magnitude_robust_seed_2024,dino,magnitude,Síntese GAN,starganv2,2000,1940,97.0,35.2,0.3794,5.5
+dino_magnitude_robust_seed_2024,dino,magnitude,Troca Facial,deepfacelab,3122,3122,100.0,66.82,0.5865,8.4
+dino_magnitude_robust_seed_2024,dino,magnitude,Troca Facial,faceswap,24634,24473,99.35,54.03,0.5234,60.3
+dino_magnitude_robust_seed_2024,dino,magnitude,Troca Facial,mobileswap,47522,46474,97.79,36.01,0.4101,113.3
+dino_magnitude_robust_seed_2024,dino,magnitude,Troca Facial,blendface,24790,24553,99.04,55.93,0.5353,59.1
+dino_magnitude_robust_seed_2024,dino,magnitude,Troca Facial,uniface,24346,24276,99.71,73.03,0.6535,58.4
+dino_magnitude_robust_seed_2024,dino,magnitude,Edição / T2I,MidJourney,635,634,99.84,81.26,0.7179,7.6
+dino_magnitude_robust_seed_2024,dino,magnitude,Edição / T2I,whichfaceisreal,1001,997,99.6,81.32,0.7224,9.2
+dino_magnitude_robust_seed_2024,dino,magnitude,Edição / T2I,styleclip,2824,2813,99.61,85.45,0.7496,14.0
+dino_magnitude_robust_seed_2024,dino,magnitude,Edição / T2I,e4e,60123,60099,99.96,97.63,0.8578,271.5
+dino_magnitude_robust_seed_2024,dino,magnitude,Avatares & Reencenação,heygen,1605,1503,93.64,43.68,0.4538,5.3
+dino_magnitude_robust_seed_2024,dino,magnitude,Avatares & Reencenação,cdf_reenactment,128671,128478,99.85,64.56,0.5918,300.0

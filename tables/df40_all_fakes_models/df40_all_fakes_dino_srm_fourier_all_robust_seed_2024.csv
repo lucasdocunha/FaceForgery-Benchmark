@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Difusão,DiT,31885,27269,85.52,27.45,0.3676,196.1
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Difusão,SiT,31885,27937,87.62,29.77,0.3855,195.9
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Difusão,ddim,31885,6568,20.6,7.46,0.1152,192.4
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Difusão,sd2.1,53474,53133,99.36,92.86,0.838,353.0
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Difusão,pixart,31885,31268,98.06,84.61,0.7306,360.2
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Difusão,RDDM,17738,15093,85.09,15.67,0.299,112.0
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Difusão,CollabDiff,1000,671,67.1,43.3,0.4306,11.1
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Síntese GAN,StyleGAN2,31885,29185,91.53,42.85,0.4542,200.0
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Síntese GAN,StyleGAN3,31885,30393,95.32,56.91,0.5425,199.8
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Síntese GAN,StyleGANXL,31885,29356,92.07,51.52,0.5085,195.0
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Síntese GAN,VQGAN,31885,28894,90.62,50.9,0.5148,205.5
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Síntese GAN,stargan,1984,1048,52.82,20.06,0.2601,14.9
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Síntese GAN,starganv2,2000,146,7.3,2.1,0.0505,14.9
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Troca Facial,deepfacelab,3122,2900,92.89,32.06,0.4079,23.3
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Troca Facial,faceswap,24634,22984,93.3,38.25,0.4426,155.5
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Troca Facial,mobileswap,47522,45726,96.22,50.9,0.5131,279.1
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Troca Facial,blendface,24790,22802,91.98,33.59,0.4116,158.0
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Troca Facial,uniface,24346,21595,88.7,41.17,0.447,151.2
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Edição / T2I,MidJourney,635,610,96.06,84.09,0.7779,13.6
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Edição / T2I,whichfaceisreal,1001,848,84.72,71.93,0.6766,17.5
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Edição / T2I,styleclip,2824,2092,74.08,52.27,0.5018,32.9
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Edição / T2I,e4e,60123,56812,94.49,75.85,0.6919,640.7
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Avatares & Reencenação,heygen,1605,949,59.13,33.83,0.3554,13.8
+dino_srm_fourier_all_robust_seed_2024,dino,srm_fourier_all,Avatares & Reencenação,cdf_reenactment,128671,118283,91.93,36.71,0.4328,770.5

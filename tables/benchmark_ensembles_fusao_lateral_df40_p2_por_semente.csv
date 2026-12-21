@@ -1,0 +1,231 @@
+ensemble_id,categoria,descricao,custo,regra,seed,val_threshold,df40_p2_micro_650k,df40_p2_macro_24tec,difusao_macro,gan_macro,troca_facial_macro,edicao_t2i_macro,avatares_macro
+ind_base_clip,Individual (Base),CLIP ViT-B/16 RGB† (base),1 backbone (85.8M),arith,42,0.83,74.84,69.68,61.18,67.89,76.77,84.16,58.07
+ind_base_dino,Individual (Base),DINOv3 ConvNeXt-B RGB† (base),1 backbone (87.6M),arith,42,0.32,80.67,70.68,53.17,67.75,89.02,88.91,58.39
+ind_clip_zc_mag,Individual (Lateral),CLIP Zero-Conv + FFT Mag,1 backbone (+1.18%),arith,42,0.86,83.55,76.13,66.23,74.48,87.98,85.13,68.06
+ind_dino_mb4,Individual (Lateral),DINOv3 MB4 (4 ramos),1 backbone (+1.89%),arith,42,0.54,74.24,65.27,49.4,68.72,82.04,74.23,50.56
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),arith,42,0.49,84.61,75.89,61.59,74.86,90.39,89.06,66.41
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),geom,42,0.14,86.85,77.11,63.37,74.4,94.02,89.79,65.67
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),logit,42,0.35,86.96,78.04,63.85,77.41,92.44,90.56,68.47
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),arith,42,0.86,82.31,75.62,65.71,72.97,86.83,87.01,67.48
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),geom,42,0.85,82.64,75.93,66.15,73.21,87.2,87.05,67.95
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),logit,42,0.87,83.16,76.71,66.68,74.04,87.45,88.87,68.69
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),arith,42,0.78,84.28,77.38,68.47,74.11,88.45,88.49,68.47
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),geom,42,0.78,83.86,76.87,67.92,73.64,88.06,88.08,67.48
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),logit,42,0.86,82.79,76.26,66.32,73.19,86.95,89.46,67.11
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),arith,42,0.79,82.73,76.24,67.13,72.44,86.85,89.44,66.61
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),geom,42,0.79,82.11,75.39,66.42,71.63,86.23,88.28,65.24
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),logit,42,0.86,81.77,75.64,65.64,72.02,85.74,90.54,66.45
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),arith,42,0.47,77.72,68.08,52.19,69.3,88.27,76.28,53.13
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),geom,42,0.38,78.26,68.58,52.85,69.9,89.03,76.07,53.51
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),logit,42,0.51,76.85,67.18,51.39,68.55,87.45,75.02,52.04
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),arith,42,0.5,88.75,79.78,66.57,79.92,94.28,90.22,68.45
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),geom,42,0.31,86.08,76.78,63.9,76.39,94.13,84.75,63.7
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),logit,42,0.65,85.06,75.55,60.36,77.26,91.47,86.41,62.13
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),arith,42,0.5,87.44,77.49,63.18,78.07,94.25,87.39,64.08
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),geom,42,0.26,84.98,74.75,61.57,74.09,94.87,80.94,60.17
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),logit,42,0.62,84.59,74.23,58.81,75.38,92.25,84.12,59.93
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),arith,42,0.5,90.82,82.35,69.01,81.53,95.95,94.96,72.28
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),geom,42,0.4,84.43,75.17,61.76,72.5,94.65,85.15,61.52
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),logit,42,0.77,84.98,75.44,59.53,75.27,92.33,89.32,61.65
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),arith,42,0.5,90.4,80.98,67.94,80.17,96.4,91.22,70.06
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),geom,42,0.33,87.71,77.81,65.13,75.47,96.72,86.19,65.19
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),logit,42,0.72,85.76,75.44,60.0,75.86,93.48,85.84,62.32
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),arith,42,0.5,88.3,79.27,64.97,79.57,94.28,91.22,67.01
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),geom,42,0.27,86.22,76.59,63.24,75.97,95.0,85.15,62.0
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),logit,42,0.61,86.18,76.72,61.25,77.63,92.7,89.4,62.81
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),arith,42,0.5,88.84,79.53,65.48,79.39,94.84,91.81,66.32
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),geom,42,0.3,86.14,76.4,63.05,75.18,95.27,85.25,61.95
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),logit,42,0.67,85.37,75.54,59.66,76.44,92.3,88.46,60.64
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),arith,42,0.5,88.8,79.71,65.55,79.14,94.92,92.97,66.46
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),geom,42,0.32,85.65,76.11,62.47,74.41,95.16,86.06,61.39
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),logit,42,0.65,85.98,76.46,60.62,76.79,92.88,90.4,61.96
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,arith,42,0.38,89.76,81.47,69.5,78.41,95.5,93.79,72.83
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,geom,42,0.2,90.25,81.16,69.76,76.91,97.0,92.51,71.58
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,logit,42,0.47,86.39,76.91,61.73,76.13,92.84,90.55,65.33
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,arith,42,0.43,89.01,80.53,67.14,78.67,95.08,93.65,70.34
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,geom,42,0.22,88.38,78.72,65.68,76.4,96.41,89.43,65.68
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,logit,42,0.53,86.34,76.83,60.96,76.91,93.05,90.82,63.67
+ind_base_clip,Individual (Base),CLIP ViT-B/16 RGB† (base),1 backbone (85.8M),arith,123,0.83,80.34,74.13,66.27,71.42,81.57,87.02,65.32
+ind_base_dino,Individual (Base),DINOv3 ConvNeXt-B RGB† (base),1 backbone (87.6M),arith,123,0.05,76.38,69.3,51.91,71.37,84.45,89.88,44.99
+ind_clip_zc_mag,Individual (Lateral),CLIP Zero-Conv + FFT Mag,1 backbone (+1.18%),arith,123,0.87,79.37,72.99,63.81,69.47,83.45,90.26,55.03
+ind_dino_mb4,Individual (Lateral),DINOv3 MB4 (4 ramos),1 backbone (+1.89%),arith,123,0.3,76.18,68.23,51.17,70.21,83.93,87.36,44.47
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),arith,123,0.5,78.99,70.68,55.24,72.01,84.4,89.2,49.4
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),geom,123,0.06,88.84,80.6,68.02,79.5,95.04,95.11,62.82
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),logit,123,0.35,82.99,74.93,60.13,76.12,88.13,91.83,56.32
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),arith,123,0.86,79.35,73.22,63.67,69.82,82.72,90.85,57.84
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),geom,123,0.86,79.22,73.06,63.5,69.67,82.54,90.83,57.46
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),logit,123,0.87,79.8,73.92,64.38,70.3,83.13,91.38,60.2
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),arith,123,0.84,81.0,74.87,65.91,70.71,84.7,91.5,60.96
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),geom,123,0.85,80.34,74.18,65.07,70.1,84.06,91.09,59.71
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),logit,123,0.89,80.02,74.17,64.57,69.75,83.72,91.6,62.23
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),arith,123,0.8,80.78,75.01,66.2,70.71,84.44,92.15,60.91
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),geom,123,0.79,80.59,74.74,66.05,70.49,84.25,91.93,59.75
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),logit,123,0.86,80.12,74.52,65.25,70.07,83.63,92.35,61.88
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),arith,123,0.44,76.26,68.68,50.4,70.92,86.02,85.52,48.85
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),geom,123,0.37,76.92,68.86,50.76,70.9,86.92,85.34,47.97
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),logit,123,0.54,73.94,66.53,48.29,69.45,83.16,83.65,45.73
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),arith,123,0.5,85.05,76.92,62.67,77.22,90.78,95.41,54.24
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),geom,123,0.22,86.89,78.02,64.32,76.96,94.41,93.02,58.15
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),logit,123,0.63,81.45,73.14,57.6,73.62,87.71,93.32,49.25
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),arith,123,0.5,86.5,78.15,62.14,80.46,93.0,94.17,58.05
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),geom,123,0.27,84.97,75.77,59.53,76.13,95.16,88.29,58.03
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),logit,123,0.66,82.62,73.98,56.37,76.9,89.82,91.68,51.84
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),arith,123,0.5,87.33,80.51,64.9,80.01,93.19,97.4,71.16
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),geom,123,0.33,83.39,75.74,59.74,72.9,93.46,90.93,65.64
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),logit,123,0.72,82.2,74.63,57.0,74.45,89.11,94.3,61.28
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),arith,123,0.5,86.81,78.97,63.54,79.55,93.28,95.62,62.16
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),geom,123,0.27,85.2,76.83,61.43,74.74,95.31,90.25,63.97
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),logit,123,0.68,82.53,74.29,57.18,75.24,89.94,92.85,55.01
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),arith,123,0.5,85.73,77.68,62.17,78.64,91.79,95.32,58.47
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),geom,123,0.23,86.7,77.85,62.78,77.24,95.2,92.23,60.33
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),logit,123,0.67,81.62,73.31,56.24,74.74,88.25,92.99,51.98
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),arith,123,0.5,86.64,78.91,63.47,79.09,92.89,96.23,62.84
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),geom,123,0.24,86.89,78.39,63.28,76.76,95.74,92.83,63.85
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),logit,123,0.7,82.09,73.82,56.58,74.61,89.17,93.18,54.71
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),arith,123,0.5,86.17,78.52,62.69,78.89,92.58,96.23,62.22
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),geom,123,0.26,85.75,77.43,61.81,75.71,95.18,92.29,63.2
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),logit,123,0.69,81.9,73.79,56.41,74.68,89.03,93.32,54.78
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,arith,123,0.39,86.28,78.23,64.05,76.07,92.83,96.92,60.43
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,geom,123,0.17,89.56,80.67,67.03,77.76,96.62,96.71,65.22
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,logit,123,0.44,84.42,75.77,59.99,75.0,91.05,95.93,54.84
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,arith,123,0.42,87.78,80.11,65.56,79.38,93.75,97.42,64.49
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,geom,123,0.22,87.08,77.94,61.84,76.61,95.7,94.03,61.66
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,logit,123,0.53,83.97,75.48,58.49,75.81,90.79,95.04,56.62
+ind_base_clip,Individual (Base),CLIP ViT-B/16 RGB† (base),1 backbone (85.8M),arith,2024,0.53,83.96,77.99,70.53,76.55,85.08,88.25,70.18
+ind_base_dino,Individual (Base),DINOv3 ConvNeXt-B RGB† (base),1 backbone (87.6M),arith,2024,0.04,86.16,76.55,66.31,69.72,92.87,93.6,58.01
+ind_clip_zc_mag,Individual (Lateral),CLIP Zero-Conv + FFT Mag,1 backbone (+1.18%),arith,2024,0.85,84.76,78.18,68.38,74.52,89.77,91.53,67.75
+ind_dino_mb4,Individual (Lateral),DINOv3 MB4 (4 ramos),1 backbone (+1.89%),arith,2024,0.53,75.26,66.41,53.82,67.08,80.98,79.26,46.25
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),arith,2024,0.48,83.66,74.03,61.19,72.81,87.26,88.4,60.83
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),geom,2024,0.08,91.74,82.93,75.76,77.01,95.38,95.82,68.94
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),logit,2024,0.25,87.85,78.59,67.27,75.79,91.49,92.63,66.28
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),arith,2024,0.63,84.64,78.67,71.12,74.81,88.09,92.29,65.84
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),geom,2024,0.65,83.09,77.12,69.43,73.63,86.09,91.63,63.1
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),logit,2024,0.71,84.81,78.62,70.15,74.7,88.86,92.57,66.57
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),arith,2024,0.62,85.22,79.33,71.0,74.66,89.43,94.09,67.8
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),geom,2024,0.52,85.98,80.08,72.69,75.33,89.97,93.95,67.77
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),logit,2024,0.73,83.57,77.49,68.13,73.04,87.88,93.56,65.53
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),arith,2024,0.65,84.94,78.52,69.12,74.0,89.18,94.05,67.25
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),geom,2024,0.51,86.9,80.46,72.35,75.42,91.08,94.61,69.09
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),logit,2024,0.63,87.22,80.97,71.87,76.47,91.37,95.04,72.18
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),arith,2024,0.56,75.92,67.56,52.89,66.49,83.22,83.69,50.7
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),geom,2024,0.39,79.21,70.62,56.4,68.92,86.98,86.24,53.37
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),logit,2024,0.57,76.0,67.7,52.92,66.47,83.37,83.93,51.46
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),arith,2024,0.5,89.34,80.69,69.39,78.93,94.47,94.3,63.82
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),geom,2024,0.3,87.31,78.45,68.65,75.84,94.32,89.56,58.62
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),logit,2024,0.69,84.81,75.31,61.73,74.75,90.83,90.45,55.45
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),arith,2024,0.5,88.77,80.31,67.79,77.95,94.49,95.18,66.01
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),geom,2024,0.3,86.41,78.02,66.13,74.18,94.24,91.71,63.19
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),logit,2024,0.65,85.35,76.43,61.9,74.93,91.91,92.98,59.98
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),arith,2024,0.5,87.35,78.94,65.07,76.26,92.58,95.94,67.34
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),geom,2024,0.25,88.41,80.29,69.28,75.05,94.55,95.5,68.42
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),logit,2024,0.66,83.51,74.64,59.33,72.29,89.27,93.81,60.41
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),arith,2024,0.51,89.86,80.91,68.78,78.36,95.29,95.05,66.77
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),geom,2024,0.42,85.91,76.53,63.5,73.5,93.64,90.78,59.95
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),logit,2024,0.72,86.2,76.5,61.94,75.02,92.37,92.58,60.08
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),arith,2024,0.5,86.93,78.07,65.09,76.6,92.26,94.21,60.11
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),geom,2024,0.24,88.37,79.84,69.91,76.22,94.98,92.56,62.2
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),logit,2024,0.57,85.78,76.71,63.15,75.45,91.48,93.17,58.15
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),arith,2024,0.5,87.29,78.58,64.89,76.26,92.96,95.8,63.08
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),geom,2024,0.27,87.67,79.15,67.87,74.83,94.84,93.78,63.16
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),logit,2024,0.63,84.65,75.61,60.73,73.75,90.77,94.03,58.53
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),arith,2024,0.5,87.55,78.54,64.15,76.1,93.47,96.09,63.74
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),geom,2024,0.26,89.0,80.23,68.94,75.77,95.55,94.83,65.63
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),logit,2024,0.63,85.15,75.85,60.58,73.83,91.5,94.27,59.4
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,arith,2024,0.4,90.08,82.72,72.39,76.67,94.48,97.29,78.47
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,geom,2024,0.23,89.51,80.31,68.94,74.34,95.64,95.75,68.82
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,logit,2024,0.49,86.86,77.78,64.18,74.38,92.25,95.19,64.54
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,arith,2024,0.41,89.83,82.42,70.96,79.24,93.96,97.26,73.49
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,geom,2024,0.21,89.76,80.98,70.28,76.11,95.81,95.41,67.13
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,logit,2024,0.52,85.4,76.3,61.95,74.16,91.02,94.44,59.91
+ind_base_clip,Individual (Base),CLIP ViT-B/16 RGB† (base),1 backbone (85.8M),arith,7,0.81,79.08,72.35,63.84,69.03,80.97,87.5,60.29
+ind_base_dino,Individual (Base),DINOv3 ConvNeXt-B RGB† (base),1 backbone (87.6M),arith,7,0.13,82.78,73.19,60.04,71.0,94.39,78.56,62.09
+ind_clip_zc_mag,Individual (Lateral),CLIP Zero-Conv + FFT Mag,1 backbone (+1.18%),arith,7,0.85,82.37,77.01,66.38,71.31,87.38,95.53,68.31
+ind_dino_mb4,Individual (Lateral),DINOv3 MB4 (4 ramos),1 backbone (+1.89%),arith,7,0.19,80.33,71.95,62.41,73.42,90.61,71.49,55.16
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),arith,7,0.5,83.36,73.92,61.81,70.81,89.02,87.45,60.81
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),geom,7,0.11,91.2,81.99,72.65,77.91,96.66,90.89,72.39
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),logit,7,0.33,87.53,78.41,67.23,75.4,92.4,89.93,68.53
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),arith,7,0.81,81.95,76.2,66.28,70.86,86.85,93.92,64.94
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),geom,7,0.81,81.79,76.03,66.11,70.65,86.69,93.91,64.42
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),logit,7,0.82,82.34,76.71,66.66,71.23,87.16,94.8,66.05
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),arith,7,0.75,84.01,78.26,68.33,72.75,89.2,95.1,68.48
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),geom,7,0.82,81.69,75.77,65.18,70.43,86.74,93.9,65.13
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),logit,7,0.85,81.88,76.06,65.31,70.69,86.67,94.86,65.69
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),arith,7,0.78,83.61,77.64,67.63,71.64,88.96,94.97,67.65
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),geom,7,0.78,83.13,77.08,67.0,71.13,88.53,94.46,66.9
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),logit,7,0.87,81.55,75.43,64.62,69.61,86.34,94.7,64.85
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),arith,7,0.44,79.1,70.64,57.31,71.71,91.13,73.38,57.37
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),geom,7,0.31,80.82,72.22,59.94,72.84,92.7,74.34,57.92
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),logit,7,0.47,78.05,69.55,56.08,70.88,90.21,71.91,56.32
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),arith,7,0.5,86.9,79.53,67.16,77.35,92.88,94.33,66.31
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),geom,7,0.2,88.5,80.45,71.31,78.14,96.66,85.98,67.73
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),logit,7,0.54,85.92,78.41,65.68,76.43,92.13,93.67,64.04
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),arith,7,0.5,89.91,82.23,69.78,80.01,95.83,95.71,71.54
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),geom,7,0.27,89.09,81.08,71.48,78.14,97.59,87.45,69.57
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),logit,7,0.64,86.87,78.81,64.93,76.92,93.78,94.04,65.17
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),arith,7,0.5,89.01,80.9,67.26,78.35,95.24,95.24,71.76
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),geom,7,0.22,89.04,81.12,70.39,76.65,97.69,89.34,74.18
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),logit,7,0.65,85.98,77.41,62.5,75.27,93.06,92.95,65.86
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),arith,7,0.5,89.57,81.7,68.05,79.11,95.78,95.81,73.86
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),geom,7,0.24,88.78,80.98,69.75,76.74,97.68,89.67,73.92
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),logit,7,0.67,86.22,77.95,62.66,75.52,93.8,93.82,67.35
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),arith,7,0.5,88.16,80.42,68.18,78.22,94.41,94.78,66.2
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),geom,7,0.23,89.02,80.94,71.65,78.14,97.4,87.46,67.65
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),logit,7,0.57,86.73,78.77,65.73,76.89,93.23,93.94,63.51
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),arith,7,0.5,88.7,80.92,67.96,78.54,95.07,95.18,69.51
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),geom,7,0.23,89.28,81.24,71.26,77.88,97.78,88.21,70.94
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),logit,7,0.63,86.2,77.91,63.66,75.94,93.26,93.49,64.17
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),arith,7,0.5,89.01,81.08,68.01,78.37,95.39,95.31,70.75
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),geom,7,0.25,88.62,80.55,70.03,76.98,97.61,87.97,70.52
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),logit,7,0.66,85.95,77.48,62.83,75.43,93.23,93.45,63.63
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,arith,7,0.35,89.8,81.59,70.73,78.42,95.55,94.27,68.87
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,geom,7,0.16,90.42,80.61,71.86,77.15,97.66,86.99,66.21
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,logit,7,0.38,86.68,78.0,64.86,75.61,93.1,93.58,62.32
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,arith,7,0.41,89.8,81.74,70.13,78.94,95.63,95.64,68.26
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,geom,7,0.19,90.57,81.49,72.21,78.08,98.14,89.05,67.42
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,logit,7,0.49,86.57,77.95,64.22,75.91,93.29,94.05,61.6
+ind_base_clip,Individual (Base),CLIP ViT-B/16 RGB† (base),1 backbone (85.8M),arith,2025,0.8,77.55,71.76,64.0,67.07,80.19,86.35,62.71
+ind_base_dino,Individual (Base),DINOv3 ConvNeXt-B RGB† (base),1 backbone (87.6M),arith,2025,0.23,81.23,73.87,58.86,71.09,88.7,95.29,54.77
+ind_clip_zc_mag,Individual (Lateral),CLIP Zero-Conv + FFT Mag,1 backbone (+1.18%),arith,2025,0.89,78.18,72.57,62.57,66.25,84.02,91.55,59.96
+ind_dino_mb4,Individual (Lateral),DINOv3 MB4 (4 ramos),1 backbone (+1.89%),arith,2025,0.64,77.02,70.04,54.89,69.83,85.11,87.45,51.22
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),arith,2025,0.5,81.46,73.75,61.4,69.68,88.03,90.66,59.62
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),geom,2025,0.12,89.1,80.72,69.73,77.09,95.53,93.52,67.52
+ens_base_top2,Ensemble Base,BASE Top-2 (CLIP RGB† + DINO RGB†),2 backbones (173.4M),logit,2025,0.36,85.45,77.96,65.94,74.9,91.7,92.45,65.91
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),arith,2025,0.86,78.63,72.82,63.88,67.29,83.44,88.91,61.98
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),geom,2025,0.86,78.48,72.65,63.74,67.15,83.25,88.74,61.7
+ens_clip_same_2,Same-Backbone Lateral,CLIP-Only Lateral Top-2 (ZC-Mag + FiLM-HP),1 backbone (+2.46%),logit,2025,0.89,77.98,72.33,62.85,66.6,82.53,90.12,61.61
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),arith,2025,0.78,80.14,74.19,65.55,68.59,85.12,89.7,62.89
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),geom,2025,0.77,80.06,74.09,65.44,68.52,85.03,89.54,62.87
+ens_clip_same_3,Same-Backbone Lateral,CLIP-Only Lateral Top-3 (Mag+FiLM+SRM),1 backbone (+3.64%),logit,2025,0.81,80.5,74.82,65.93,69.02,85.45,91.01,64.39
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),arith,2025,0.82,79.3,73.27,64.22,67.33,84.47,89.68,61.97
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),geom,2025,0.78,80.38,74.38,65.64,68.53,85.65,89.91,63.29
+ens_clip_same_4,Same-Backbone Lateral,CLIP-Only Lateral Top-4 (4 ramos),1 backbone (+4.82%),logit,2025,0.84,80.21,74.59,65.22,68.39,85.42,91.8,64.49
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),arith,2025,0.58,82.36,74.2,58.64,72.08,90.86,93.64,54.49
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),geom,2025,0.48,84.08,75.73,60.61,73.32,92.61,94.21,56.68
+ens_dino_same_3,Same-Backbone Lateral,DINO-Only Lateral Top-3 (MB4+SRM+FiLM),1 backbone (+3.80%),logit,2025,0.6,82.12,74.03,58.38,72.02,90.55,93.6,54.4
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),arith,2025,0.51,88.48,81.68,69.69,78.54,95.51,96.48,68.89
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),geom,2025,0.41,85.66,78.49,66.72,73.99,94.31,93.76,63.04
+ens_cross_top2_mb4,Cross-Backbone Lateral,Top-2 Campeões (CLIP ZC-Mag + DINO MB4),2 backbones (+1.54%),logit,2025,0.69,84.5,77.46,63.76,74.22,92.62,95.13,61.85
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),arith,2025,0.5,90.6,83.15,70.96,80.67,96.65,98.13,69.61
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),geom,2025,0.39,87.32,78.91,66.26,74.39,95.96,95.17,61.63
+ens_cross_top2_srm,Cross-Backbone Lateral,Top-2 Single-Branch (CLIP Mag + DINO SRM),2 backbones (+0.94%),logit,2025,0.75,84.93,76.74,62.0,73.47,93.31,95.79,58.66
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),arith,2025,0.51,90.05,81.88,70.21,79.62,96.01,95.67,66.62
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),geom,2025,0.39,87.67,78.81,67.49,74.52,95.6,92.84,61.23
+ens_cross_top2_flm,Cross-Backbone Lateral,Top-2 FiLM (CLIP FiLM-HP + DINO FiLM-HP),2 backbones (+1.24%),logit,2025,0.74,85.24,76.75,63.01,74.7,92.61,93.4,58.08
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),arith,2025,0.5,91.06,84.44,72.9,82.3,96.75,98.52,72.39
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),geom,2025,0.46,86.08,78.52,65.36,73.71,95.06,95.66,63.38
+ens_cross_top2_ph,Cross-Backbone Lateral,Top-2 Hard-Opt (CLIP Mag + DINO FiLM-Phase),2 backbones (+1.19%),logit,2025,0.78,84.68,77.26,62.39,74.2,92.85,96.36,61.3
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),arith,2025,0.51,89.5,82.08,69.96,79.21,95.99,96.6,69.3
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),geom,2025,0.43,85.74,77.43,65.22,72.96,94.54,92.5,60.66
+ens_cross_top4,Cross-Backbone Lateral,Top-4 Lateral (CLIP Mag+FiLM + DINO MB4+SRM),2 backbones (+2.53%),logit,2025,0.73,84.65,76.66,62.52,73.82,92.65,94.29,59.46
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),arith,2025,0.51,89.25,81.42,68.94,78.75,95.77,96.84,66.43
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),geom,2025,0.36,88.29,79.74,68.03,75.61,96.21,94.26,62.96
+ens_cross_top6,Cross-Backbone Lateral,Top-6 Lateral (3 CLIP Lat + 3 DINO Lat),2 backbones (+3.72%),logit,2025,0.72,84.79,76.49,62.03,73.87,92.7,94.59,58.27
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),arith,2025,0.5,90.35,83.09,71.02,80.49,96.31,98.0,70.23
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),geom,2025,0.42,86.75,78.3,65.81,73.61,95.25,94.32,61.64
+ens_cross_top8,Cross-Backbone Lateral,Top-8 Lateral (4 CLIP Lat + 4 DINO Lat),2 backbones (+4.91%),logit,2025,0.72,85.5,77.49,63.02,74.69,93.14,95.76,60.86
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,arith,2025,0.43,87.63,79.91,66.46,75.63,95.51,96.89,66.89
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,geom,2025,0.25,90.13,81.27,68.07,76.46,97.75,96.66,69.88
+ens_hybrid_top3_srm,Lateral + SRM Especialista,Top-3 Híbrido (CLIP ZC-Mag + DINO MB4 + DINO SRM-only),3 backbones,logit,2025,0.52,85.38,77.46,62.21,73.75,93.74,96.4,63.44
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,arith,2025,0.48,88.07,80.22,66.79,76.32,95.59,97.0,66.94
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,geom,2025,0.33,88.01,78.97,65.54,74.57,96.37,95.1,63.49
+ens_hybrid_top5_srm,Lateral + SRM Especialista,Top-5 Híbrido (CLIP Mag+FiLM + DINO MB4+SRM + DINO SRM-only),3 backbones,logit,2025,0.63,85.2,76.94,61.94,73.66,93.29,95.75,60.79
