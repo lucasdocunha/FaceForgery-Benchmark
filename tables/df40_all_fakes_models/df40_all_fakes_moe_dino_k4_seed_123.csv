@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+moe_dino_k4_seed_123,dino,moe_k4,Difusão,DiT,31885,21541,67.56,78.21,0.6769,152.3
+moe_dino_k4_seed_123,dino,moe_k4,Difusão,SiT,31885,24145,75.73,84.36,0.7162,152.8
+moe_dino_k4_seed_123,dino,moe_k4,Difusão,ddim,31885,12165,38.15,46.69,0.4822,153.1
+moe_dino_k4_seed_123,dino,moe_k4,Difusão,sd2.1,53474,53165,99.42,99.66,0.9741,254.2
+moe_dino_k4_seed_123,dino,moe_k4,Difusão,pixart,31885,27535,86.36,91.48,0.7883,162.3
+moe_dino_k4_seed_123,dino,moe_k4,Difusão,RDDM,17738,7704,43.43,57.97,0.5827,87.0
+moe_dino_k4_seed_123,dino,moe_k4,Difusão,CollabDiff,1000,240,24.0,30.1,0.3785,8.3
+moe_dino_k4_seed_123,dino,moe_k4,Síntese GAN,StyleGAN2,31885,30133,94.51,95.97,0.8935,152.2
+moe_dino_k4_seed_123,dino,moe_k4,Síntese GAN,StyleGAN3,31885,31436,98.59,99.51,0.9276,152.7
+moe_dino_k4_seed_123,dino,moe_k4,Síntese GAN,StyleGANXL,31885,25531,80.07,86.65,0.744,152.5
+moe_dino_k4_seed_123,dino,moe_k4,Síntese GAN,VQGAN,31885,23138,72.57,81.85,0.7059,152.5
+moe_dino_k4_seed_123,dino,moe_k4,Síntese GAN,stargan,1984,470,23.69,31.05,0.3978,12.4
+moe_dino_k4_seed_123,dino,moe_k4,Síntese GAN,starganv2,2000,46,2.3,3.5,0.1236,12.8
+moe_dino_k4_seed_123,dino,moe_k4,Troca Facial,deepfacelab,3122,2448,78.41,87.64,0.7325,18.6
+moe_dino_k4_seed_123,dino,moe_k4,Troca Facial,faceswap,24634,14220,57.73,67.79,0.6235,118.3
+moe_dino_k4_seed_123,dino,moe_k4,Troca Facial,mobileswap,47522,42408,89.24,93.85,0.8218,225.2
+moe_dino_k4_seed_123,dino,moe_k4,Troca Facial,blendface,24790,19630,79.19,87.26,0.7448,120.3
+moe_dino_k4_seed_123,dino,moe_k4,Troca Facial,uniface,24346,19893,81.71,88.9,0.764,118.6
+moe_dino_k4_seed_123,dino,moe_k4,Edição / T2I,MidJourney,635,629,99.06,99.53,0.9699,9.4
+moe_dino_k4_seed_123,dino,moe_k4,Edição / T2I,whichfaceisreal,1001,827,82.62,86.71,0.8426,10.8
+moe_dino_k4_seed_123,dino,moe_k4,Edição / T2I,styleclip,2824,1686,59.7,66.82,0.6513,19.1
+moe_dino_k4_seed_123,dino,moe_k4,Edição / T2I,e4e,60123,54385,90.46,93.8,0.8306,286.8
+moe_dino_k4_seed_123,dino,moe_k4,Avatares & Reencenação,heygen,1605,890,55.45,66.54,0.6041,10.3
+moe_dino_k4_seed_123,dino,moe_k4,Avatares & Reencenação,cdf_reenactment,128671,104306,81.06,88.82,0.7628,604.6

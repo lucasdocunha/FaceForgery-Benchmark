@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Difusão,DiT,31885,15160,47.55,54.95,0.5679,1255.4
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Difusão,SiT,31885,18164,56.97,65.03,0.6352,1255.4
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Difusão,ddim,31885,9209,28.88,32.92,0.3695,1254.9
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Difusão,sd2.1,53474,52840,98.81,99.23,0.9778,2104.4
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Difusão,pixart,31885,29409,92.23,94.86,0.8963,1259.4
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Difusão,RDDM,17738,287,1.62,2.57,0.1502,698.3
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Difusão,CollabDiff,1000,304,30.4,33.9,0.3779,41.3
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Síntese GAN,StyleGAN2,31885,28913,90.68,94.13,0.8586,1254.3
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Síntese GAN,StyleGAN3,31885,30727,96.37,98.03,0.911,1253.9
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Síntese GAN,StyleGANXL,31885,28957,90.82,94.18,0.8638,1253.8
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Síntese GAN,VQGAN,31885,5457,17.11,21.27,0.2911,1253.4
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Síntese GAN,stargan,1984,568,28.63,35.64,0.4041,78.9
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Síntese GAN,starganv2,2000,109,5.45,7.45,0.1205,79.3
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Troca Facial,deepfacelab,3122,2105,67.42,74.66,0.7036,123.5
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Troca Facial,faceswap,24634,16823,68.29,75.75,0.7035,968.3
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Troca Facial,mobileswap,47522,37977,79.91,85.04,0.7902,1866.7
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Troca Facial,blendface,24790,15588,62.88,70.33,0.6702,974.1
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Troca Facial,uniface,24346,19899,81.73,86.72,0.8033,956.4
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Edição / T2I,MidJourney,635,556,87.56,90.24,0.8847,30.0
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Edição / T2I,whichfaceisreal,1001,712,71.13,73.43,0.7301,44.2
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Edição / T2I,styleclip,2824,1873,66.32,70.25,0.6978,114.2
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Edição / T2I,e4e,60123,54297,90.31,92.69,0.8862,2362.3
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Avatares & Reencenação,heygen,1605,692,43.12,49.97,0.5286,64.1
+lateral_resnet_srm_only_zero_conv_rgb_seed_2025,resnet,zero_conv,Avatares & Reencenação,cdf_reenactment,128671,88340,68.66,75.72,0.7216,5046.1

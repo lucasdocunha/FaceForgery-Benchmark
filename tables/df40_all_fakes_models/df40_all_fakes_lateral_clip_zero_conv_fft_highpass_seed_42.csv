@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Difusão,DiT,31885,21657,67.92,81.17,0.7994,1518.3
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Difusão,SiT,31885,23540,73.83,85.41,0.838,1535.7
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Difusão,ddim,31885,10710,33.59,44.08,0.4548,1551.6
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Difusão,sd2.1,53474,52931,98.98,99.62,0.9938,2669.4
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Difusão,pixart,31885,31355,98.34,99.42,0.9879,1615.3
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Difusão,RDDM,17738,7277,41.02,70.28,0.68,910.3
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Difusão,CollabDiff,1000,390,39.0,50.5,0.5147,52.6
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Síntese GAN,StyleGAN2,31885,30956,97.09,99.14,0.9822,1675.2
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Síntese GAN,StyleGAN3,31885,31494,98.77,99.78,0.9885,1688.9
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Síntese GAN,StyleGANXL,31885,16715,52.42,71.32,0.7018,1692.9
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Síntese GAN,VQGAN,31885,27501,86.25,94.5,0.923,1682.3
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Síntese GAN,stargan,1984,1266,63.81,74.8,0.7458,103.9
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Síntese GAN,starganv2,2000,506,25.3,32.2,0.3274,104.9
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Troca Facial,deepfacelab,3122,2323,74.41,85.81,0.8405,163.5
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Troca Facial,faceswap,24634,22055,89.53,95.75,0.9402,1277.8
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Troca Facial,mobileswap,47522,35265,74.21,86.33,0.8451,2439.7
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Troca Facial,blendface,24790,22248,89.75,95.17,0.936,1264.4
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Troca Facial,uniface,24346,23288,95.65,97.69,0.9703,1237.4
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Edição / T2I,MidJourney,635,587,92.44,95.75,0.9527,35.2
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Edição / T2I,whichfaceisreal,1001,987,98.6,99.1,0.9889,53.1
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Edição / T2I,styleclip,2824,2544,90.08,94.12,0.9343,144.3
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Edição / T2I,e4e,60123,58080,96.6,98.37,0.9768,3023.3
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Avatares & Reencenação,heygen,1605,880,54.83,68.29,0.6704,80.9
+lateral_clip_zero_conv_fft_highpass_seed_42,clip,zero_conv,Avatares & Reencenação,cdf_reenactment,128671,98831,76.81,86.38,0.8523,6310.5

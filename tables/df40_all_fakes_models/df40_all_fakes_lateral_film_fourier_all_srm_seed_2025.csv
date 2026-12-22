@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+lateral_film_fourier_all_srm_seed_2025,dino,film,Difusão,DiT,31885,21349,66.96,70.77,0.7075,1255.4
+lateral_film_fourier_all_srm_seed_2025,dino,film,Difusão,SiT,31885,24894,78.07,80.95,0.7895,1255.4
+lateral_film_fourier_all_srm_seed_2025,dino,film,Difusão,ddim,31885,4745,14.88,16.24,0.197,1254.9
+lateral_film_fourier_all_srm_seed_2025,dino,film,Difusão,sd2.1,53474,53009,99.13,99.25,0.9894,2104.4
+lateral_film_fourier_all_srm_seed_2025,dino,film,Difusão,pixart,31885,31870,99.95,99.96,0.9959,1259.4
+lateral_film_fourier_all_srm_seed_2025,dino,film,Difusão,RDDM,17738,4163,23.47,24.9,0.3085,698.3
+lateral_film_fourier_all_srm_seed_2025,dino,film,Difusão,CollabDiff,1000,421,42.1,43.5,0.4396,41.3
+lateral_film_fourier_all_srm_seed_2025,dino,film,Síntese GAN,StyleGAN2,31885,31881,99.99,99.99,0.9794,1254.3
+lateral_film_fourier_all_srm_seed_2025,dino,film,Síntese GAN,StyleGAN3,31885,31885,100.0,100.0,0.9908,1253.9
+lateral_film_fourier_all_srm_seed_2025,dino,film,Síntese GAN,StyleGANXL,31885,31442,98.61,99.2,0.9369,1253.8
+lateral_film_fourier_all_srm_seed_2025,dino,film,Síntese GAN,VQGAN,31885,15305,48.0,50.41,0.522,1253.4
+lateral_film_fourier_all_srm_seed_2025,dino,film,Síntese GAN,stargan,1984,1574,79.33,81.6,0.7863,78.9
+lateral_film_fourier_all_srm_seed_2025,dino,film,Síntese GAN,starganv2,2000,233,11.65,12.45,0.1459,79.3
+lateral_film_fourier_all_srm_seed_2025,dino,film,Troca Facial,deepfacelab,3122,2623,84.02,85.52,0.8452,123.5
+lateral_film_fourier_all_srm_seed_2025,dino,film,Troca Facial,faceswap,24634,22250,90.32,92.28,0.8848,968.3
+lateral_film_fourier_all_srm_seed_2025,dino,film,Troca Facial,mobileswap,47522,44838,94.35,95.52,0.9295,1866.7
+lateral_film_fourier_all_srm_seed_2025,dino,film,Troca Facial,blendface,24790,22890,92.34,93.49,0.9159,974.1
+lateral_film_fourier_all_srm_seed_2025,dino,film,Troca Facial,uniface,24346,23594,96.91,97.24,0.967,956.4
+lateral_film_fourier_all_srm_seed_2025,dino,film,Edição / T2I,MidJourney,635,634,99.84,99.84,0.9876,30.0
+lateral_film_fourier_all_srm_seed_2025,dino,film,Edição / T2I,whichfaceisreal,1001,998,99.7,99.8,0.9945,44.2
+lateral_film_fourier_all_srm_seed_2025,dino,film,Edição / T2I,styleclip,2824,2697,95.5,96.0,0.9517,114.2
+lateral_film_fourier_all_srm_seed_2025,dino,film,Edição / T2I,e4e,60123,51784,86.13,87.46,0.8507,2362.3
+lateral_film_fourier_all_srm_seed_2025,dino,film,Avatares & Reencenação,heygen,1605,362,22.55,23.93,0.2611,64.1
+lateral_film_fourier_all_srm_seed_2025,dino,film,Avatares & Reencenação,cdf_reenactment,128671,114302,88.83,90.6,0.8837,5046.1

@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Difusão,DiT,31885,19780,62.04,48.78,0.5114,1155.9
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Difusão,SiT,31885,20891,65.52,52.62,0.5304,1156.1
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Difusão,ddim,31885,2017,6.33,3.83,0.192,1156.4
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Difusão,sd2.1,53474,52368,97.93,96.24,0.891,1938.8
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Difusão,pixart,31885,19822,62.17,51.38,0.5311,1161.8
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Difusão,RDDM,17738,15641,88.18,78.07,0.6519,644.2
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Difusão,CollabDiff,1000,263,26.3,20.3,0.3075,38.2
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Síntese GAN,StyleGAN2,31885,22369,70.16,58.53,0.5614,1156.8
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Síntese GAN,StyleGAN3,31885,23418,73.45,60.89,0.5721,1157.1
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Síntese GAN,StyleGANXL,31885,20783,65.18,52.03,0.5207,1157.2
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Síntese GAN,VQGAN,31885,20692,64.9,52.91,0.5376,1157.9
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Síntese GAN,stargan,1984,473,23.84,16.23,0.3291,72.9
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Síntese GAN,starganv2,2000,144,7.2,5.85,0.1741,73.4
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Troca Facial,deepfacelab,3122,2113,67.68,57.66,0.5422,114.3
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Troca Facial,faceswap,24634,13436,54.54,43.72,0.4811,894.9
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Troca Facial,mobileswap,47522,40368,84.95,75.99,0.6605,1726.5
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Troca Facial,blendface,24790,18658,75.26,62.61,0.5739,901.4
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Troca Facial,uniface,24346,16397,67.35,54.81,0.5425,885.5
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Edição / T2I,MidJourney,635,615,96.85,93.07,0.8246,28.1
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Edição / T2I,whichfaceisreal,1001,835,83.42,79.02,0.7524,41.1
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Edição / T2I,styleclip,2824,1578,55.88,48.02,0.5214,105.4
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Edição / T2I,e4e,60123,49742,82.73,75.89,0.6928,2189.0
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Avatares & Reencenação,heygen,1605,1255,78.19,65.79,0.5943,59.4
+lateral_dino_fft_mag_zero_conv_rgb_seed_2024,dino,zero_conv,Avatares & Reencenação,cdf_reenactment,128671,88600,68.86,56.91,0.5561,4682.0

@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+lateral_film_srm_only_seed_2025,dino,film,Difusão,DiT,31885,22969,72.04,83.09,0.807,1255.4
+lateral_film_srm_only_seed_2025,dino,film,Difusão,SiT,31885,25773,80.83,89.75,0.8642,1255.4
+lateral_film_srm_only_seed_2025,dino,film,Difusão,ddim,31885,4120,12.92,17.86,0.214,1254.9
+lateral_film_srm_only_seed_2025,dino,film,Difusão,sd2.1,53474,53038,99.18,99.48,0.9911,2104.4
+lateral_film_srm_only_seed_2025,dino,film,Difusão,pixart,31885,31867,99.94,99.98,0.9959,1259.4
+lateral_film_srm_only_seed_2025,dino,film,Difusão,RDDM,17738,3499,19.73,25.16,0.3114,698.3
+lateral_film_srm_only_seed_2025,dino,film,Difusão,CollabDiff,1000,490,49.0,55.2,0.5519,41.3
+lateral_film_srm_only_seed_2025,dino,film,Síntese GAN,StyleGAN2,31885,31872,99.96,100.0,0.9755,1254.3
+lateral_film_srm_only_seed_2025,dino,film,Síntese GAN,StyleGAN3,31885,31885,100.0,100.0,0.9874,1253.9
+lateral_film_srm_only_seed_2025,dino,film,Síntese GAN,StyleGANXL,31885,31608,99.13,99.89,0.965,1253.8
+lateral_film_srm_only_seed_2025,dino,film,Síntese GAN,VQGAN,31885,16208,50.83,59.07,0.6029,1253.4
+lateral_film_srm_only_seed_2025,dino,film,Síntese GAN,stargan,1984,1576,79.44,87.2,0.8348,78.9
+lateral_film_srm_only_seed_2025,dino,film,Síntese GAN,starganv2,2000,232,11.6,15.3,0.1833,79.3
+lateral_film_srm_only_seed_2025,dino,film,Troca Facial,deepfacelab,3122,2595,83.12,89.01,0.8763,123.5
+lateral_film_srm_only_seed_2025,dino,film,Troca Facial,faceswap,24634,22234,90.26,95.57,0.9199,968.3
+lateral_film_srm_only_seed_2025,dino,film,Troca Facial,mobileswap,47522,43992,92.57,96.38,0.9411,1866.7
+lateral_film_srm_only_seed_2025,dino,film,Troca Facial,blendface,24790,22992,92.75,95.63,0.9414,974.1
+lateral_film_srm_only_seed_2025,dino,film,Troca Facial,uniface,24346,23555,96.75,97.81,0.9736,956.4
+lateral_film_srm_only_seed_2025,dino,film,Edição / T2I,MidJourney,635,629,99.06,100.0,0.9815,30.0
+lateral_film_srm_only_seed_2025,dino,film,Edição / T2I,whichfaceisreal,1001,999,99.8,99.8,0.9938,44.2
+lateral_film_srm_only_seed_2025,dino,film,Edição / T2I,styleclip,2824,2747,97.27,98.55,0.9743,114.2
+lateral_film_srm_only_seed_2025,dino,film,Edição / T2I,e4e,60123,54399,90.48,94.02,0.9123,2362.3
+lateral_film_srm_only_seed_2025,dino,film,Avatares & Reencenação,heygen,1605,538,33.52,39.13,0.409,64.1
+lateral_film_srm_only_seed_2025,dino,film,Avatares & Reencenação,cdf_reenactment,128671,116438,90.49,94.89,0.9268,5046.1

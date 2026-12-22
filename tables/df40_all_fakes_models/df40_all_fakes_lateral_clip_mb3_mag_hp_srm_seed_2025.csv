@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Difusão,DiT,31885,15993,50.16,65.44,0.5653,1255.4
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Difusão,SiT,31885,19922,62.48,75.76,0.6096,1255.4
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Difusão,ddim,31885,14149,44.38,52.65,0.5314,1254.9
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Difusão,sd2.1,53474,50035,93.57,96.41,0.7901,2104.4
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Difusão,pixart,31885,26438,82.92,90.16,0.696,1259.4
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Difusão,RDDM,17738,1189,6.7,10.46,0.2747,698.3
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Difusão,CollabDiff,1000,721,72.1,78.7,0.6916,41.3
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Síntese GAN,StyleGAN2,31885,28137,88.25,92.8,0.7306,1254.3
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Síntese GAN,StyleGAN3,31885,29521,92.59,95.52,0.7737,1253.9
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Síntese GAN,StyleGANXL,31885,28991,90.92,94.9,0.777,1253.8
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Síntese GAN,VQGAN,31885,21725,68.14,79.83,0.6291,1253.4
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Síntese GAN,stargan,1984,119,6.0,8.47,0.2622,78.9
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Síntese GAN,starganv2,2000,152,7.6,12.55,0.317,79.3
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Troca Facial,deepfacelab,3122,2369,75.88,85.33,0.6659,123.5
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Troca Facial,faceswap,24634,14072,57.12,70.32,0.5871,968.3
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Troca Facial,mobileswap,47522,26406,55.57,68.15,0.5889,1866.7
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Troca Facial,blendface,24790,13722,55.35,68.46,0.5771,974.1
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Troca Facial,uniface,24346,16918,69.49,79.18,0.6377,956.4
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Edição / T2I,MidJourney,635,516,81.26,86.46,0.7389,30.0
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Edição / T2I,whichfaceisreal,1001,665,66.43,73.23,0.6449,44.2
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Edição / T2I,styleclip,2824,2119,75.04,80.88,0.7161,114.2
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Edição / T2I,e4e,60123,55961,93.08,95.61,0.8038,2362.3
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Avatares & Reencenação,heygen,1605,934,58.19,69.1,0.6061,64.1
+lateral_clip_mb3_mag_hp_srm_seed_2025,clip,multibranch_zero_conv,Avatares & Reencenação,cdf_reenactment,128671,87251,67.81,79.38,0.6315,5046.1

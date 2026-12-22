@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+lateral_film_fft_highpass_seed_7,dino,film,Difusão,DiT,31885,22064,69.2,66.77,0.672,1246.5
+lateral_film_fft_highpass_seed_7,dino,film,Difusão,SiT,31885,24806,77.8,75.45,0.7482,1247.2
+lateral_film_fft_highpass_seed_7,dino,film,Difusão,ddim,31885,4111,12.89,11.8,0.1485,1248.1
+lateral_film_fft_highpass_seed_7,dino,film,Difusão,sd2.1,53474,53296,99.67,99.62,0.9939,2095.0
+lateral_film_fft_highpass_seed_7,dino,film,Difusão,pixart,31885,31789,99.7,99.6,0.9883,1254.6
+lateral_film_fft_highpass_seed_7,dino,film,Difusão,RDDM,17738,6490,36.59,33.71,0.3875,697.6
+lateral_film_fft_highpass_seed_7,dino,film,Difusão,CollabDiff,1000,86,8.6,8.2,0.0981,41.2
+lateral_film_fft_highpass_seed_7,dino,film,Síntese GAN,StyleGAN2,31885,31874,99.97,99.95,0.9848,1256.5
+lateral_film_fft_highpass_seed_7,dino,film,Síntese GAN,StyleGAN3,31885,31885,100.0,100.0,0.9964,1258.5
+lateral_film_fft_highpass_seed_7,dino,film,Síntese GAN,StyleGANXL,31885,31870,99.95,99.94,0.9875,1259.9
+lateral_film_fft_highpass_seed_7,dino,film,Síntese GAN,VQGAN,31885,14030,44.0,42.0,0.4401,1259.7
+lateral_film_fft_highpass_seed_7,dino,film,Síntese GAN,stargan,1984,1624,81.85,79.94,0.7693,79.0
+lateral_film_fft_highpass_seed_7,dino,film,Síntese GAN,starganv2,2000,81,4.05,3.85,0.0459,79.6
+lateral_film_fft_highpass_seed_7,dino,film,Troca Facial,deepfacelab,3122,2599,83.25,81.61,0.8056,124.3
+lateral_film_fft_highpass_seed_7,dino,film,Troca Facial,faceswap,24634,22988,93.32,91.89,0.8875,973.1
+lateral_film_fft_highpass_seed_7,dino,film,Troca Facial,mobileswap,47522,45242,95.2,94.47,0.9279,1871.9
+lateral_film_fft_highpass_seed_7,dino,film,Troca Facial,blendface,24790,23618,95.27,94.56,0.933,975.7
+lateral_film_fft_highpass_seed_7,dino,film,Troca Facial,uniface,24346,23677,97.25,97.02,0.9638,957.7
+lateral_film_fft_highpass_seed_7,dino,film,Edição / T2I,MidJourney,635,630,99.21,98.9,0.9647,30.2
+lateral_film_fft_highpass_seed_7,dino,film,Edição / T2I,whichfaceisreal,1001,897,89.61,88.91,0.8766,44.0
+lateral_film_fft_highpass_seed_7,dino,film,Edição / T2I,styleclip,2824,1910,67.63,65.93,0.6627,113.8
+lateral_film_fft_highpass_seed_7,dino,film,Edição / T2I,e4e,60123,28941,48.14,46.15,0.4807,2363.5
+lateral_film_fft_highpass_seed_7,dino,film,Avatares & Reencenação,heygen,1605,622,38.75,37.26,0.3918,64.1
+lateral_film_fft_highpass_seed_7,dino,film,Avatares & Reencenação,cdf_reenactment,128671,117471,91.3,90.33,0.8934,5041.2

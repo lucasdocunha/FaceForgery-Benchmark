@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Difusão,DiT,31885,20279,63.6,78.79,0.7801,1518.3
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Difusão,SiT,31885,22289,69.9,83.26,0.8223,1535.7
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Difusão,ddim,31885,10289,32.27,43.27,0.4455,1551.6
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Difusão,sd2.1,53474,53032,99.17,99.67,0.9949,2669.4
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Difusão,pixart,31885,31071,97.45,99.16,0.985,1615.3
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Difusão,RDDM,17738,7580,42.73,74.99,0.7197,910.3
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Difusão,CollabDiff,1000,354,35.4,48.6,0.4877,52.6
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Síntese GAN,StyleGAN2,31885,30769,96.5,99.1,0.9821,1675.2
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Síntese GAN,StyleGAN3,31885,31093,97.52,99.58,0.9846,1688.9
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Síntese GAN,StyleGANXL,31885,14142,44.35,62.72,0.6375,1692.9
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Síntese GAN,VQGAN,31885,27216,85.36,94.64,0.9266,1682.3
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Síntese GAN,stargan,1984,1224,61.69,73.54,0.738,103.9
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Síntese GAN,starganv2,2000,436,21.8,30.3,0.3062,104.9
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Troca Facial,deepfacelab,3122,2204,70.6,83.06,0.8227,163.5
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Troca Facial,faceswap,24634,20667,83.9,93.65,0.918,1277.8
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Troca Facial,mobileswap,47522,33406,70.3,84.61,0.8316,2439.7
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Troca Facial,blendface,24790,20990,84.67,93.3,0.9154,1264.4
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Troca Facial,uniface,24346,22800,93.65,97.38,0.9638,1237.4
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Edição / T2I,MidJourney,635,563,88.66,94.17,0.9314,35.2
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Edição / T2I,whichfaceisreal,1001,974,97.3,99.1,0.9849,53.1
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Edição / T2I,styleclip,2824,2499,88.49,93.52,0.9259,144.3
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Edição / T2I,e4e,60123,57852,96.22,98.33,0.9769,3023.3
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Avatares & Reencenação,heygen,1605,856,53.33,69.6,0.6829,80.9
+lateral_clip_zero_conv_fourier_all_srm_seed_42,clip,zero_conv,Avatares & Reencenação,cdf_reenactment,128671,93864,72.95,84.27,0.8347,6310.5

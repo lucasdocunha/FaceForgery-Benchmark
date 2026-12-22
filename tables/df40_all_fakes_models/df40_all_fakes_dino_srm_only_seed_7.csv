@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+dino_srm_only_seed_7,dino,srm_only,Difusão,DiT,31885,21713,68.1,15.4,0.2736,1246.5
+dino_srm_only_seed_7,dino,srm_only,Difusão,SiT,31885,24138,75.7,19.26,0.3074,1247.2
+dino_srm_only_seed_7,dino,srm_only,Difusão,ddim,31885,6417,20.13,6.72,0.1158,1248.1
+dino_srm_only_seed_7,dino,srm_only,Difusão,sd2.1,53474,53067,99.24,90.01,0.8076,2095.0
+dino_srm_only_seed_7,dino,srm_only,Difusão,pixart,31885,30822,96.67,70.49,0.638,1254.6
+dino_srm_only_seed_7,dino,srm_only,Difusão,RDDM,17738,1712,9.65,0.05,0.078,697.6
+dino_srm_only_seed_7,dino,srm_only,Difusão,CollabDiff,1000,341,34.1,17.7,0.2051,41.2
+dino_srm_only_seed_7,dino,srm_only,Síntese GAN,StyleGAN2,31885,26380,82.73,21.85,0.3352,1256.5
+dino_srm_only_seed_7,dino,srm_only,Síntese GAN,StyleGAN3,31885,30999,97.22,50.44,0.5082,1258.5
+dino_srm_only_seed_7,dino,srm_only,Síntese GAN,StyleGANXL,31885,27021,84.75,33.06,0.4002,1259.9
+dino_srm_only_seed_7,dino,srm_only,Síntese GAN,VQGAN,31885,15736,49.35,17.67,0.2554,1259.7
+dino_srm_only_seed_7,dino,srm_only,Síntese GAN,stargan,1984,546,27.52,5.9,0.1373,79.0
+dino_srm_only_seed_7,dino,srm_only,Síntese GAN,starganv2,2000,32,1.6,0.65,0.0231,79.6
+dino_srm_only_seed_7,dino,srm_only,Troca Facial,deepfacelab,3122,2438,78.09,20.24,0.3247,124.3
+dino_srm_only_seed_7,dino,srm_only,Troca Facial,faceswap,24634,20664,83.88,34.63,0.4032,973.1
+dino_srm_only_seed_7,dino,srm_only,Troca Facial,mobileswap,47522,42556,89.55,35.35,0.4141,1871.9
+dino_srm_only_seed_7,dino,srm_only,Troca Facial,blendface,24790,16760,67.61,19.34,0.293,975.7
+dino_srm_only_seed_7,dino,srm_only,Troca Facial,uniface,24346,20787,85.38,44.29,0.4606,957.7
+dino_srm_only_seed_7,dino,srm_only,Edição / T2I,MidJourney,635,626,98.58,92.6,0.7774,30.2
+dino_srm_only_seed_7,dino,srm_only,Edição / T2I,whichfaceisreal,1001,493,49.25,28.87,0.2975,44.0
+dino_srm_only_seed_7,dino,srm_only,Edição / T2I,styleclip,2824,1143,40.47,20.43,0.2366,113.8
+dino_srm_only_seed_7,dino,srm_only,Edição / T2I,e4e,60123,49638,82.56,53.23,0.5012,2363.5
+dino_srm_only_seed_7,dino,srm_only,Avatares & Reencenação,heygen,1605,406,25.3,6.98,0.1391,64.1
+dino_srm_only_seed_7,dino,srm_only,Avatares & Reencenação,cdf_reenactment,128671,106619,82.86,33.57,0.404,5041.2

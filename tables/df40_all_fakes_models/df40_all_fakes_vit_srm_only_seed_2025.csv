@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+vit_srm_only_seed_2025,vit,srm_only,Difusão,DiT,31885,31736,99.53,1.58,0.204,1255.4
+vit_srm_only_seed_2025,vit,srm_only,Difusão,SiT,31885,31820,99.8,2.14,0.2105,1255.4
+vit_srm_only_seed_2025,vit,srm_only,Difusão,ddim,31885,31531,98.89,15.68,0.3044,1254.9
+vit_srm_only_seed_2025,vit,srm_only,Difusão,sd2.1,53474,53420,99.9,32.72,0.4391,2104.4
+vit_srm_only_seed_2025,vit,srm_only,Difusão,pixart,31885,31796,99.72,5.97,0.2514,1259.4
+vit_srm_only_seed_2025,vit,srm_only,Difusão,RDDM,17738,17326,97.68,0.0,0.1141,698.3
+vit_srm_only_seed_2025,vit,srm_only,Difusão,CollabDiff,1000,988,98.8,37.7,0.4189,41.3
+vit_srm_only_seed_2025,vit,srm_only,Síntese GAN,StyleGAN2,31885,31626,99.19,0.36,0.1805,1254.3
+vit_srm_only_seed_2025,vit,srm_only,Síntese GAN,StyleGAN3,31885,31666,99.31,0.33,0.185,1253.9
+vit_srm_only_seed_2025,vit,srm_only,Síntese GAN,StyleGANXL,31885,31175,97.77,0.3,0.174,1253.8
+vit_srm_only_seed_2025,vit,srm_only,Síntese GAN,VQGAN,31885,31769,99.64,1.37,0.1962,1253.4
+vit_srm_only_seed_2025,vit,srm_only,Síntese GAN,stargan,1984,1658,83.57,0.86,0.1309,78.9
+vit_srm_only_seed_2025,vit,srm_only,Síntese GAN,starganv2,2000,1762,88.1,8.0,0.2127,79.3
+vit_srm_only_seed_2025,vit,srm_only,Troca Facial,deepfacelab,3122,3122,100.0,5.32,0.2358,123.5
+vit_srm_only_seed_2025,vit,srm_only,Troca Facial,faceswap,24634,24506,99.48,1.78,0.2074,968.3
+vit_srm_only_seed_2025,vit,srm_only,Troca Facial,mobileswap,47522,47448,99.84,5.35,0.2475,1866.7
+vit_srm_only_seed_2025,vit,srm_only,Troca Facial,blendface,24790,24664,99.49,1.15,0.2066,974.1
+vit_srm_only_seed_2025,vit,srm_only,Troca Facial,uniface,24346,24223,99.49,1.1,0.205,956.4
+vit_srm_only_seed_2025,vit,srm_only,Edição / T2I,MidJourney,635,633,99.69,48.35,0.479,30.0
+vit_srm_only_seed_2025,vit,srm_only,Edição / T2I,whichfaceisreal,1001,993,99.2,34.07,0.4114,44.2
+vit_srm_only_seed_2025,vit,srm_only,Edição / T2I,styleclip,2824,2803,99.26,27.69,0.3762,114.2
+vit_srm_only_seed_2025,vit,srm_only,Edição / T2I,e4e,60123,60071,99.91,7.08,0.2485,2362.3
+vit_srm_only_seed_2025,vit,srm_only,Avatares & Reencenação,heygen,1605,1581,98.5,4.3,0.2456,64.1
+vit_srm_only_seed_2025,vit,srm_only,Avatares & Reencenação,cdf_reenactment,128671,128594,99.94,1.51,0.2073,5046.1

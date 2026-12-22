@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+lateral_film_fft_mag_seed_123,dino,film,Difusão,DiT,31885,17340,54.38,52.86,0.5527,1486.6
+lateral_film_fft_mag_seed_123,dino,film,Difusão,SiT,31885,21068,66.07,64.47,0.6546,1486.2
+lateral_film_fft_mag_seed_123,dino,film,Difusão,ddim,31885,2056,6.45,6.0,0.0848,1480.3
+lateral_film_fft_mag_seed_123,dino,film,Difusão,sd2.1,53474,52993,99.1,99.06,0.9884,2470.5
+lateral_film_fft_mag_seed_123,dino,film,Difusão,pixart,31885,31537,98.91,98.77,0.9773,1469.1
+lateral_film_fft_mag_seed_123,dino,film,Difusão,RDDM,17738,2296,12.94,11.99,0.1666,813.6
+lateral_film_fft_mag_seed_123,dino,film,Difusão,CollabDiff,1000,167,16.7,16.3,0.1871,47.4
+lateral_film_fft_mag_seed_123,dino,film,Síntese GAN,StyleGAN2,31885,31840,99.86,99.83,0.9834,1457.3
+lateral_film_fft_mag_seed_123,dino,film,Síntese GAN,StyleGAN3,31885,31884,100.0,99.99,0.9906,1450.3
+lateral_film_fft_mag_seed_123,dino,film,Síntese GAN,StyleGANXL,31885,31640,99.23,99.01,0.9682,1448.7
+lateral_film_fft_mag_seed_123,dino,film,Síntese GAN,VQGAN,31885,10522,33.0,31.73,0.3479,1443.4
+lateral_film_fft_mag_seed_123,dino,film,Síntese GAN,stargan,1984,1645,82.91,81.7,0.7927,90.5
+lateral_film_fft_mag_seed_123,dino,film,Síntese GAN,starganv2,2000,68,3.4,3.2,0.0465,91.1
+lateral_film_fft_mag_seed_123,dino,film,Troca Facial,deepfacelab,3122,2435,77.99,76.97,0.7632,141.8
+lateral_film_fft_mag_seed_123,dino,film,Troca Facial,faceswap,24634,21064,85.51,84.29,0.8214,1111.6
+lateral_film_fft_mag_seed_123,dino,film,Troca Facial,mobileswap,47522,41699,87.75,86.77,0.8566,2137.9
+lateral_film_fft_mag_seed_123,dino,film,Troca Facial,blendface,24790,21663,87.39,86.37,0.8555,1105.5
+lateral_film_fft_mag_seed_123,dino,film,Troca Facial,uniface,24346,23257,95.53,95.09,0.944,1089.1
+lateral_film_fft_mag_seed_123,dino,film,Edição / T2I,MidJourney,635,632,99.53,99.37,0.9843,32.7
+lateral_film_fft_mag_seed_123,dino,film,Edição / T2I,whichfaceisreal,1001,986,98.5,98.2,0.973,48.2
+lateral_film_fft_mag_seed_123,dino,film,Edição / T2I,styleclip,2824,2121,75.11,74.36,0.7335,127.8
+lateral_film_fft_mag_seed_123,dino,film,Edição / T2I,e4e,60123,36379,60.51,59.17,0.5969,2690.6
+lateral_film_fft_mag_seed_123,dino,film,Avatares & Reencenação,heygen,1605,363,22.62,21.56,0.2507,72.5
+lateral_film_fft_mag_seed_123,dino,film,Avatares & Reencenação,cdf_reenactment,128671,108034,83.96,82.88,0.8218,5753.2

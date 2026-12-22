@@ -1,0 +1,25 @@
+model_name,family,mode,paradigma,tecnica,n_amostras_total,acertos_threshold_val,taxa_acerto_pct,taxa_acerto_05_pct,prob_fake_media,tempo_s
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Difusão,DiT,31885,25189,79.0,91.8,0.8893,1246.5
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Difusão,SiT,31885,26883,84.31,94.17,0.9159,1247.2
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Difusão,ddim,31885,13412,42.06,53.7,0.5511,1248.1
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Difusão,sd2.1,53474,53145,99.38,99.71,0.9955,2095.0
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Difusão,pixart,31885,31679,99.35,99.85,0.9947,1254.6
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Difusão,RDDM,17738,8129,45.83,77.5,0.7392,697.6
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Difusão,CollabDiff,1000,318,31.8,43.8,0.4436,41.2
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Síntese GAN,StyleGAN2,31885,31341,98.29,99.64,0.9893,1256.5
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Síntese GAN,StyleGAN3,31885,31018,97.28,99.48,0.984,1258.5
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Síntese GAN,StyleGANXL,31885,21674,67.98,81.88,0.8066,1259.9
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Síntese GAN,VQGAN,31885,28762,90.21,96.47,0.948,1259.7
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Síntese GAN,stargan,1984,1219,61.44,72.88,0.7343,79.0
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Síntese GAN,starganv2,2000,477,23.85,33.15,0.3365,79.6
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Troca Facial,deepfacelab,3122,2488,79.69,92.63,0.895,124.3
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Troca Facial,faceswap,24634,23306,94.61,98.34,0.9693,973.1
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Troca Facial,mobileswap,47522,39215,82.52,92.82,0.9051,1871.9
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Troca Facial,blendface,24790,22800,91.97,96.87,0.9533,975.7
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Troca Facial,uniface,24346,23566,96.8,97.99,0.9774,957.7
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Edição / T2I,MidJourney,635,534,84.09,90.87,0.9034,30.2
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Edição / T2I,whichfaceisreal,1001,968,96.7,98.1,0.9764,44.0
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Edição / T2I,styleclip,2824,2465,87.29,91.86,0.9128,113.8
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Edição / T2I,e4e,60123,58557,97.4,98.86,0.9838,2363.5
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Avatares & Reencenação,heygen,1605,776,48.35,65.17,0.6392,64.1
+lateral_clip_film_fourier_all_srm_seed_7,clip,film,Avatares & Reencenação,cdf_reenactment,128671,107097,83.23,92.18,0.9064,5041.2
